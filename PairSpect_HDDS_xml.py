@@ -35,8 +35,14 @@ psmagpipe_radius = (2.8*inches/2, 2.9*inches/2)
 pspipe2_length = None            # set below (was 460.0)
 pspipe2_radius = (3.5 - 0.127, 3.5)   # KFM pipe: stainless, OD 7.0 cm, wall 1.27 mm (was iron 4.0"/4.2")
 pspipe2_wall_start = None        # set below (was 480.0)
-pspipe2_wall_size = (16.1, 240.0, 60.0)
-pspipe2_pwall_size = (16.1, 240.0, 10.0)
+pspipe2_wall_size = (16.1, 300.0, 8*inches)    # take 6: 8" lead, 3 m square (was 240 x 240 x 60 cm)
+pspipe2_pwall_size = (16.1, 300.0, 4*inches)   # take 6: 4" polyethylene, 3 m square (was 240 x 240 x 10 cm)
+pspipe2_wall_origin_thickness = 60.0 + 10.0    # take-5 lead + poly thickness: fixes the wall's upstream face below
+# take 6 (M. Bashkanov, rtj 2026-12-07, LEDGER.md): a second lead donut right after the PS
+# magnet, and a 4" lead wall, 3 m square, around the exit pipe, 10 cm upstream of DET5
+det5_wall_thickness = 4*inches
+det5_wall_size = 300.0
+det5_wall_gap = 10.0               # from the downstream face of that wall to the DET5 plane
 pspipe2_donut_size = (3.5, 15.0, 20.0)   # inner radius = OD of the pipe through it (was 3.0)
 
 # KFM relocation (M. Bashkanov, P. Degtiarenko, rtj 2026-11-21, LEDGER.md): the flux monitor
@@ -69,7 +75,7 @@ kfm_zmax = kfm_hall_z + 351.5 - ps_hall_z
 # (since 2026-11-21 kfm_zmin/kfm_zmax are the OLD KFM extent, used only to keep the
 #  shielding origin, DET5 and the downstream end of pipe 4 where they were)
 # shielding: poly wall downstream face 1 cm upstream of the KFM entrance
-pspipe2_wall_start = round(kfm_zmin - 1.0 - (psmagnet_start + psmagnet_length) - pspipe2_wall_size[2] - pspipe2_pwall_size[2] + klf_wall_shift, 4)
+pspipe2_wall_start = round(kfm_zmin - 1.0 - (psmagnet_start + psmagnet_length) - pspipe2_wall_origin_thickness + klf_wall_shift, 4)
 pspipe2_length = pspipe2_wall_start      # KFM pipe runs through the donut to the wall face
 pspipe3_start = pspipe2_wall_start
 pspipe3_length = round(port_zmin_lass + lass_hall_z - ps_hall_z - (psmagnet_start + psmagnet_length) - pspipe3_start, 4)
@@ -78,7 +84,11 @@ pspipe2_offset = psmagnet_start + psmagnet_length
 pspipe3_end = pspipe3_start + pspipe3_length
 pspipe3a_length = pspipe2_wall_size[2] + pspipe2_pwall_size[2] + 1.0   # through lead + poly, 1 cm beyond
 pspipe4a_start = pspipe3_start + pspipe3a_length
-pspipe4a_length = round(det5_z - 0.2 - pspipe2_offset - pspipe4a_start, 6)
+det5_wall_end = round(det5_z - det5_wall_gap - pspipe2_offset, 6)        # in PairPipe2 coordinates
+det5_wall_start = round(det5_wall_end - det5_wall_thickness, 6)
+pspipe4a_length = round(det5_wall_start - pspipe4a_start, 6)                # pipe 4a up to the DET5 wall
+pspipe4w_length = det5_wall_thickness                                       # inside the DET5 wall
+pspipe4c_length = round(det5_z - 0.2 - pspipe2_offset - det5_wall_end, 6)   # DET5 wall to the DET5 gap
 pspipe3b_start = round(kfm_zmax + 0.5 - pspipe2_offset, 6)
 pspipe3b_length = round(pspipe3_end - pspipe3b_start, 6)
 
@@ -181,13 +191,16 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
 
   <composition name="PairPipe2">
     <posXYZ volume="PairPipe2Tube" X_Y_Z="0.0  0.0  {pspipe2_length/2}" /> 
-    <posXYZ volume="LWAD" X_Y_Z="0.0  0.0  {pspipe2_wall_start + pspipe2_wall_size[2]/2}" />
+    <posXYZ volume="LWAD" X_Y_Z="0.0  0.0  {round(pspipe2_wall_start + pspipe2_wall_size[2]/2, 6)}" />
     <posXYZ volume="LDAD" X_Y_Z="0.0  0.0  {pspipe2_wall_start - pspipe2_donut_size[2]/2}" />
-    <posXYZ volume="LPAD" X_Y_Z="0.0  0.0  {pspipe2_wall_start + pspipe2_wall_size[2] + pspipe2_pwall_size[2]/2}" />
+    <posXYZ volume="LDAD" X_Y_Z="0.0  0.0  {pspipe2_donut_size[2]/2}" /> <!-- take 6: second donut, right after the PS magnet -->
+    <posXYZ volume="LPAD" X_Y_Z="0.0  0.0  {round(pspipe2_wall_start + pspipe2_wall_size[2] + pspipe2_pwall_size[2]/2, 6)}" />
     <!-- collimator: pipe through the lead and poly walls, then the exit pipe to the target,
          all with the same bore, interrupted only by the DET5 virtual-detector plane (0.4 cm gap) -->
     <posXYZ volume="PairPipe3Tube" X_Y_Z="0.0  0.0  {round(pspipe3_start + pspipe3a_length/2, 6)}" />
     <posXYZ volume="PairPipe4aTube" X_Y_Z="0.0  0.0  {round(pspipe4a_start + pspipe4a_length/2, 6)}" />
+    <posXYZ volume="DET5LeadWall" X_Y_Z="0.0  0.0  {round(det5_wall_start + det5_wall_thickness/2, 6)}" /> <!-- take 6 -->
+    <posXYZ volume="PairPipe4cTube" X_Y_Z="0.0  0.0  {round(det5_wall_end + pspipe4c_length/2, 6)}" />
     <posXYZ volume="PairPipe4Tube" X_Y_Z="0.0  0.0  {round(pspipe3b_start + pspipe3b_length/2, 6)}" />
   </composition>
   <composition name="PairPipe2Tube" envelope="HPO2" >
@@ -205,6 +218,15 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
   <composition name="PairPipe4Tube" envelope="HPO4" >
     <posXYZ volume="HPI4" X_Y_Z="0.0  0.0  0.0" />
   </composition>
+  <composition name="DET5LeadWall" envelope="LWD5" >
+    <posXYZ volume="PairPipe4wTube" X_Y_Z="0.0  0.0  0.0" />
+  </composition>
+  <composition name="PairPipe4wTube" envelope="HPR4" >
+    <posXYZ volume="HPT4" X_Y_Z="0.0  0.0  0.0" />
+  </composition>
+  <composition name="PairPipe4cTube" envelope="HPU4" >
+    <posXYZ volume="HPV4" X_Y_Z="0.0  0.0  0.0" />
+  </composition>
 
   <tubs name="HPO2" Rio_Z="0.0  {pspipe2_radius[1]}  {round(pspipe2_length, 6)}" material="StainlessSteel" comment="KFM beam pipe, OD 7 cm, through the flux monitor and the lead donut" /> 
   <tubs name="HPI2" Rio_Z="0.0  {round(pspipe2_radius[0], 6)}  {round(pspipe2_length, 6)}" material="Vacuum" /> 
@@ -215,6 +237,11 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
   <tubs name="HPQ4" Rio_Z="0.0  {pspipe4_bore}  {pspipe4a_length}" material="Vacuum" /> 
   <tubs name="HPO4" Rio_Z="0.0  {pspipe3_radius[1]}  {pspipe3b_length}" material="Iron" comment="collimator, DET5 gap to the target entrance port" /> 
   <tubs name="HPI4" Rio_Z="0.0  {pspipe4_bore}  {pspipe3b_length}" material="Vacuum" /> 
+  <box name="LWD5" X_Y_Z="{det5_wall_size}  {det5_wall_size}  {det5_wall_thickness}" material="Lead" comment="take 6: lead wall 10 cm upstream of DET5, around the exit pipe (touching it)" />
+  <tubs name="HPR4" Rio_Z="0.0  {pspipe3_radius[1]}  {pspipe4w_length}" material="Iron" comment="collimator, inside the DET5 lead wall" />
+  <tubs name="HPT4" Rio_Z="0.0  {pspipe4_bore}  {pspipe4w_length}" material="Vacuum" />
+  <tubs name="HPU4" Rio_Z="0.0  {pspipe3_radius[1]}  {pspipe4c_length}" material="Iron" comment="collimator, DET5 lead wall to the DET5 gap" />
+  <tubs name="HPV4" Rio_Z="0.0  {pspipe4_bore}  {pspipe4c_length}" material="Vacuum" />
 
   <pgon name="LWAD" segments="4" profile="-45 360" material="Lead">
     <polyplane Rio_Z="{pspipe2_wall_size[0]/2}  {pspipe2_wall_size[1]/2}  {-pspipe2_wall_size[2]/2}" />

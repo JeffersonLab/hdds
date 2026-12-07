@@ -36,7 +36,7 @@
   <box  name="CAVE" X_Y_Z="450 270 1250" material="Air" />
   <composition name="collimatorCave" envelope="CAVE">
     <posXYZ volume="collimatorStack" X_Y_Z="0.0  -35.0  -625.0" />
-    <posXYZ volume="DET3" X_Y_Z="0.0  132.0  0.0" />
+    <posXYZ volume="DET3" X_Y_Z="0.0  132.0  -42.09" />
   </composition>
  
   <composition name="collimatorStack">
@@ -57,8 +57,12 @@
     <posXYZ volume="BeamPipe3"     X_Y_Z="0.0  0.0  593.8" />
     <posXYZ volume="sweepMagnet1"  X_Y_Z="0.0  0.0  612.6" />
     <posXYZ volume="BeamPipe4"     X_Y_Z="0.0  0.0  968.2" />
+    <posXYZ volume="shieldingWallFrontLead" X_Y_Z="0.0  0.0  1002.36" />
     <posXYZ volume="shieldingWall" X_Y_Z="0.0  0.0  1004.9" />
-    <posXYZ volume="BeamPipe5"     X_Y_Z="0.0  0.0  1133.17" />
+    <posXYZ volume="shieldingWallBackLead" X_Y_Z="0.0  0.0  1143.3300000000002" />
+    <posXYZ volume="shieldingWallBackPoly" X_Y_Z="0.0  0.0  1158.57" />
+    <posXYZ volume="BeamPipe5"     X_Y_Z="0.0  0.0  1163.65" />
+    <posXYZ volume="caveExitLead"  X_Y_Z="0.0  0.0  1247.46" />
   </composition>
   
 <!-- Beam Pipe 0 -->
@@ -171,12 +175,12 @@
 
   <composition name="ConcreteWall1">
     <posXYZ volume="ConcreteWall1BeamBox" X_Y_Z="-45.69999999999999
-                                                 35.0  55.5" />
+                                                 33.0  55.5" />
   </composition>
 
   <composition name="ConcreteWall1BeamBox" envelope="CW1B">
     <posXYZ volume="ConcreteWall1BeamHole" X_Y_Z="45.69999999999999
-                                                  -35.0  0.0" />
+                                                  -33.0  0.0" />
   </composition>
 
   <composition name="ConcreteWall1BeamHole" envelope="CW1H">
@@ -187,19 +191,19 @@
     <posXYZ volume="CW1V" />
   </composition>
 
-  <box name="CW1B" X_Y_Z="358.6  270  111" material="Concrete"/>
+  <box name="CW1B" X_Y_Z="358.6  266  111" material="Concrete"/>
   <box name="CW1H" X_Y_Z="7.62  7.62  111" material="Iron"/>
   <tubs name="CW1P" Rio_Z="0.0  3.7  111" material="Iron" />
   <tubs name="CW1V" Rio_Z="0.0  3.5  111" material="Vacuum" />
 
   <composition name="LeadWall1">
     <posXYZ volume="LeadWall1Box" X_Y_Z="-45.69999999999999
-                                         35.0  5.0" />
+                                         33.0  5.0" />
   </composition>
 
   <composition name="LeadWall1Box" envelope="LW1B">
     <posXYZ volume="LeadWall1BeamHole" X_Y_Z="45.69999999999999
-                                              -35.0  0.0" />
+                                              -33.0  0.0" />
   </composition>
 
   <composition name="LeadWall1BeamHole" envelope="LW1H">
@@ -210,7 +214,7 @@
     <posXYZ volume="LW1V" />
   </composition>
 
-  <box name="LW1B" X_Y_Z="358.6  270  10" material="Lead"/>
+  <box name="LW1B" X_Y_Z="358.6  266  10" material="Lead"/>
   <box name="LW1H" X_Y_Z="7.62  7.62  10" material="Iron"/>
   <tubs name="LW1P" Rio_Z="0.0  3.7  10" material="Iron" />
   <tubs name="LW1V" Rio_Z="0.0  3.5  10" material="Vacuum" />
@@ -234,12 +238,12 @@
 
   <composition name="ConcreteWall2">
     <posXYZ volume="ConcreteWall2Box" X_Y_Z="45.69999999999999
-                                             35.0  55.5" />
+                                             33.0  55.5" />
   </composition>
 
   <composition name="ConcreteWall2Box" envelope="CW2B">
     <posXYZ volume="ConcreteWall2BeamHole" X_Y_Z="-45.69999999999999
-                                                  -35.0  0.0" />
+                                                  -33.0  0.0" />
   </composition>
 
   <composition name="ConcreteWall2BeamHole" envelope="CW2H">
@@ -250,7 +254,7 @@
     <posXYZ volume="CW2V" />
   </composition>
 
-  <box name="CW2B" X_Y_Z="358.6  270  111" material="Concrete"/>
+  <box name="CW2B" X_Y_Z="358.6  266  111" material="Concrete"/>
   <box name="CW2H" X_Y_Z="7.62  7.62  111" material="Iron"/>
   <tubs name="CW2P" Rio_Z="0.0  3.7  111" material="Iron" />
   <tubs name="CW2V" Rio_Z="0.0  3.5  111" material="Vacuum" />
@@ -301,17 +305,36 @@
 <!-- Fourth section of vacuum pipe -->
 
   <composition name="BeamPipe4">
-    <posXYZ volume="BeamPipe4Tube" X_Y_Z="0.0  0.0  18.349999999999966" />
+    <posXYZ volume="BeamPipe4Tube" X_Y_Z="0.0  0.0  15.809999999999945" />
   </composition>
 
   <composition name="BeamPipe4Tube" envelope="BP4O">
     <posXYZ volume="BP4I" />
   </composition>
 
-  <tubs name="BP4O" Rio_Z="0.0  3.2  36.69999999999993"
+  <tubs name="BP4O" Rio_Z="0.0  3.2  31.61999999999989"
         material="Iron" />
-  <tubs name="BP4I" Rio_Z="0.0  3.0  36.69999999999993"
+  <tubs name="BP4I" Rio_Z="0.0  3.0  31.61999999999989"
         material="Vacuum" />
+
+<!-- Take 6 item 1: lead on the upstream face of the exit wall, size of the exit-wall plates,
+     with the last piece of pipe 4 through it (the lead touches the pipe) -->
+
+  <composition name="shieldingWallFrontLead">
+    <posXYZ volume="shieldingWallFrontLeadBox" X_Y_Z="0.0  34.5  0.0" />
+  </composition>
+
+  <composition name="shieldingWallFrontLeadBox" envelope="SWFL">
+    <posXYZ volume="shieldingWallFrontLeadPipe" X_Y_Z="0.0  -34.5  0.0" />
+  </composition>
+
+  <composition name="shieldingWallFrontLeadPipe" envelope="SWFP">
+    <posXYZ volume="SWFV" />
+  </composition>
+
+  <box name="SWFL" X_Y_Z="274.3  269  5.08" material="Lead" />
+  <tubs name="SWFP" Rio_Z="0.0  3.2  5.08" material="Iron" />
+  <tubs name="SWFV" Rio_Z="0.0  3.0  5.08" material="Vacuum" />
 
 <!-- Last shielding wall in the cave -->
 
@@ -415,26 +438,80 @@
   <tubs name="SWPP" Rio_Z="0  3.2  5" material="Iron" />
   <tubs name="SWPV" Rio_Z="0  3.0  5" material="Vacuum" />
 
-<!-- Fifth section of vacuum pipe -->
+<!-- Take 6 item 2: lead, then polyethylene, after the exit-wall plates, size of the plates,
+     with the thick iron pipe (item 3) through them (the walls touch the pipe) -->
+
+  <composition name="shieldingWallBackLead">
+    <posXYZ volume="shieldingWallBackLeadBox" X_Y_Z="0.0  34.5  0.0" />
+  </composition>
+
+  <composition name="shieldingWallBackLeadBox" envelope="SWBL">
+    <posXYZ volume="shieldingWallBackLeadPipe" X_Y_Z="0.0  -34.5  0.0" />
+  </composition>
+
+  <composition name="shieldingWallBackLeadPipe" envelope="SWBP">
+    <posXYZ volume="SWBV" />
+  </composition>
+
+  <composition name="shieldingWallBackPoly">
+    <posXYZ volume="shieldingWallBackPolyBox" X_Y_Z="0.0  34.5  0.0" />
+  </composition>
+
+  <composition name="shieldingWallBackPolyBox" envelope="SWBY">
+    <posXYZ volume="shieldingWallBackPolyPipe" X_Y_Z="0.0  -34.5  0.0" />
+  </composition>
+
+  <composition name="shieldingWallBackPolyPipe" envelope="SWYP">
+    <posXYZ volume="SWYV" />
+  </composition>
+
+  <box name="SWBL" X_Y_Z="274.3  269  20.32" material="Lead" />
+  <tubs name="SWBP" Rio_Z="0.0  8.0  20.32" material="Iron" />
+  <tubs name="SWBV" Rio_Z="0.0  3.0  20.32" material="Vacuum" />
+  <box name="SWBY" X_Y_Z="274.3  269  10.16" material="Polyethylene" />
+  <tubs name="SWYP" Rio_Z="0.0  8.0  10.16" material="Iron" />
+  <tubs name="SWYV" Rio_Z="0.0  3.0  10.16" material="Vacuum" />
+
+<!-- Fifth section of vacuum pipe; take 6 item 3: thick iron pipe (OD 16 cm, bore 6 cm)
+     from the polyethylene after the exit wall to the lead at the cave exit -->
 
   <composition name="BeamPipe5">
-    <posXYZ volume="BeamPipe5Tube" X_Y_Z="0.0  0.0  58.41500000000001" />
+    <posXYZ volume="BeamPipe5Tube" X_Y_Z="0.0  0.0  40.635000000000005" />
   </composition>
 
   <composition name="BeamPipe5Tube" envelope="BP5O">
     <posXYZ volume="BP5I" />
   </composition>
 
-  <tubs name="BP5O" Rio_Z="0.0  3.2  116.83000000000003"
+  <tubs name="BP5O" Rio_Z="0.0  8.0  81.27000000000001"
         material="Iron" />
-  <tubs name="BP5I" Rio_Z="0.0  3.0  116.83000000000003"
+  <tubs name="BP5I" Rio_Z="0.0  3.0  81.27000000000001"
         material="Vacuum" />
+
+<!-- Take 6 item 4: lead filling the cave cross-section at its downstream end, just inside
+     the concrete, with the last piece of the thick iron pipe through it -->
+
+  <composition name="caveExitLead">
+    <posXYZ volume="caveExitLeadBox" X_Y_Z="0.0  35.0  0.0" />
+  </composition>
+
+  <composition name="caveExitLeadBox" envelope="CXLB">
+    <posXYZ volume="caveExitLeadPipe" X_Y_Z="0.0  -35.0  0.0" />
+  </composition>
+
+  <composition name="caveExitLeadPipe" envelope="CXLP">
+    <posXYZ volume="CXLV" />
+  </composition>
+
+  <box name="CXLB" X_Y_Z="450  270  5.08" material="Lead" />
+  <tubs name="CXLP" Rio_Z="0.0  8.0  5.08" material="Iron" />
+  <tubs name="CXLV" Rio_Z="0.0  3.0  5.08" material="Vacuum" />
 
 <!-- Pseudo volumes for background studies -->
     
   <tubs name="DET1" Rio_Z="0.0  50.0  2.0" material="Air" />
   <tubs name="DET2" Rio_Z="3.52  60.0  0.2" material="Air" comment="virtual plane 2.5 cm upstream of the centre of KFM pizza 1 (placed in main_HDDS.xml); ring around the 7 cm OD pipe" />
-  <box name="DET3" X_Y_Z="450.0  2.0  918.0" material="Air" />
+  <box name="DET3" X_Y_Z="450.0  2.0  833.82" material="Air" />
   <tubs name="DET4" Rio_Z="15.5  230.0  0.2" material="Air" comment="virtual plane 1.0 cm upstream of the KFM TOF bars (placed in main_HDDS.xml); ring outside the lead donut (r 15), which the TOF wall now sits beside" />
   <box name="DET5" X_Y_Z="1700.0  1198.0  0.2" material="Air" />
   <tubs name="DET6" Rio_Z="3.52  60.0  0.2" material="Air" comment="virtual plane between KFM pizza 2 and straw module 1 (placed in main_HDDS.xml); ring around the 7 cm OD pipe" />

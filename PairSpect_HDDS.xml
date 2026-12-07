@@ -96,13 +96,16 @@
 
   <composition name="PairPipe2">
     <posXYZ volume="PairPipe2Tube" X_Y_Z="0.0  0.0  169.784" /> 
-    <posXYZ volume="LWAD" X_Y_Z="0.0  0.0  369.568" />
+    <posXYZ volume="LWAD" X_Y_Z="0.0  0.0  349.728" />
     <posXYZ volume="LDAD" X_Y_Z="0.0  0.0  329.568" />
-    <posXYZ volume="LPAD" X_Y_Z="0.0  0.0  404.568" />
+    <posXYZ volume="LDAD" X_Y_Z="0.0  0.0  10.0" /> <!-- take 6: second donut, right after the PS magnet -->
+    <posXYZ volume="LPAD" X_Y_Z="0.0  0.0  364.968" />
     <!-- collimator: pipe through the lead and poly walls, then the exit pipe to the target,
          all with the same bore, interrupted only by the DET5 virtual-detector plane (0.4 cm gap) -->
-    <posXYZ volume="PairPipe3Tube" X_Y_Z="0.0  0.0  375.068" />
-    <posXYZ volume="PairPipe4aTube" X_Y_Z="0.0  0.0  571.868" />
+    <posXYZ volume="PairPipe3Tube" X_Y_Z="0.0  0.0  355.308" />
+    <posXYZ volume="PairPipe4aTube" X_Y_Z="0.0  0.0  542.128" />
+    <posXYZ volume="DET5LeadWall" X_Y_Z="0.0  0.0  718.288" /> <!-- take 6 -->
+    <posXYZ volume="PairPipe4cTube" X_Y_Z="0.0  0.0  728.268" />
     <posXYZ volume="PairPipe4Tube" X_Y_Z="0.0  0.0  818.0205" />
   </composition>
   <composition name="PairPipe2Tube" envelope="HPO2" >
@@ -120,24 +123,38 @@
   <composition name="PairPipe4Tube" envelope="HPO4" >
     <posXYZ volume="HPI4" X_Y_Z="0.0  0.0  0.0" />
   </composition>
+  <composition name="DET5LeadWall" envelope="LWD5" >
+    <posXYZ volume="PairPipe4wTube" X_Y_Z="0.0  0.0  0.0" />
+  </composition>
+  <composition name="PairPipe4wTube" envelope="HPR4" >
+    <posXYZ volume="HPT4" X_Y_Z="0.0  0.0  0.0" />
+  </composition>
+  <composition name="PairPipe4cTube" envelope="HPU4" >
+    <posXYZ volume="HPV4" X_Y_Z="0.0  0.0  0.0" />
+  </composition>
 
   <tubs name="HPO2" Rio_Z="0.0  3.5  339.568" material="StainlessSteel" comment="KFM beam pipe, OD 7 cm, through the flux monitor and the lead donut" /> 
   <tubs name="HPI2" Rio_Z="0.0  3.373  339.568" material="Vacuum" /> 
-  <box name="HPS3" X_Y_Z="16.1  16.1  71.0" material="Iron" comment="iron sleeve: fills the square hole of the lead and poly walls around the round collimator pipe (no corner channels)" /> 
-  <tubs name="HPO3" Rio_Z="0.0  8.0  71.0" material="Iron" comment="collimator, through the lead and poly walls" /> 
-  <tubs name="HPI3" Rio_Z="0.0  3.0  71.0" material="Vacuum" comment="collimator bore" /> 
-  <tubs name="HPP4" Rio_Z="0.0  8.0  322.6" material="Iron" comment="collimator, to the DET5 gap" /> 
-  <tubs name="HPQ4" Rio_Z="0.0  3.0  322.6" material="Vacuum" /> 
+  <box name="HPS3" X_Y_Z="16.1  16.1  31.48" material="Iron" comment="iron sleeve: fills the square hole of the lead and poly walls around the round collimator pipe (no corner channels)" /> 
+  <tubs name="HPO3" Rio_Z="0.0  8.0  31.48" material="Iron" comment="collimator, through the lead and poly walls" /> 
+  <tubs name="HPI3" Rio_Z="0.0  3.0  31.48" material="Vacuum" comment="collimator bore" /> 
+  <tubs name="HPP4" Rio_Z="0.0  8.0  342.16" material="Iron" comment="collimator, to the DET5 gap" /> 
+  <tubs name="HPQ4" Rio_Z="0.0  3.0  342.16" material="Vacuum" /> 
   <tubs name="HPO4" Rio_Z="0.0  8.0  168.905" material="Iron" comment="collimator, DET5 gap to the target entrance port" /> 
   <tubs name="HPI4" Rio_Z="0.0  3.0  168.905" material="Vacuum" /> 
+  <box name="LWD5" X_Y_Z="300.0  300.0  10.16" material="Lead" comment="take 6: lead wall 10 cm upstream of DET5, around the exit pipe (touching it)" />
+  <tubs name="HPR4" Rio_Z="0.0  8.0  10.16" material="Iron" comment="collimator, inside the DET5 lead wall" />
+  <tubs name="HPT4" Rio_Z="0.0  3.0  10.16" material="Vacuum" />
+  <tubs name="HPU4" Rio_Z="0.0  8.0  9.8" material="Iron" comment="collimator, DET5 lead wall to the DET5 gap" />
+  <tubs name="HPV4" Rio_Z="0.0  3.0  9.8" material="Vacuum" />
 
   <pgon name="LWAD" segments="4" profile="-45 360" material="Lead">
-    <polyplane Rio_Z="8.05  120.0  -30.0" />
-    <polyplane Rio_Z="8.05  120.0  30.0" />
+    <polyplane Rio_Z="8.05  150.0  -10.16" />
+    <polyplane Rio_Z="8.05  150.0  10.16" />
   </pgon>
   <pgon name="LPAD" segments="4" profile="-45 360" material="Polyethylene">
-    <polyplane Rio_Z="8.05  120.0  -5.0" />
-    <polyplane Rio_Z="8.05  120.0  5.0" />
+    <polyplane Rio_Z="8.05  150.0  -5.08" />
+    <polyplane Rio_Z="8.05  150.0  5.08" />
   </pgon>
 
   <tubs name="LDAD" Rio_Z="3.5  15.0  20.0" material="Lead" comment="lead donut around the KFM pipe" />

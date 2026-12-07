@@ -27,13 +27,16 @@ presweep_piperadius = (3.5, 3.7)
 postsweep_piperadius = (3.0, 3.2)
 
 # inner shield wall dimensions
-concrete_wall1_height = cave_height
+# take 6 (rtj 2026-12-07): the two concrete walls and LeadWall1 stop 4 cm below the cave
+# ceiling, so that the DET3 flux plane (2 cm thick, 2 cm below the ceiling) passes over them
+det3_wall_clearance = 4
+concrete_wall1_height = cave_height - det3_wall_clearance
 concrete_wall1_width = cave_width - 91.4
 concrete_wall1_beamhole = 3.0*inches
 concrete_wall1_thickness = 111
 concrete_wall1_start = 275.4
 concrete_wall1_leadthick = 10
-concrete_wall2_height = cave_height
+concrete_wall2_height = cave_height - det3_wall_clearance
 concrete_wall2_width = cave_width - 91.4
 concrete_wall2_beamhole = 3.0*inches
 concrete_wall2_thickness = 111
@@ -51,6 +54,22 @@ exitwall_thickness = 122.0
 exitwall_side_thickness = 61.0
 exitwall_lead_thickness = 5
 exitwall_steel_thickness = 0.25*inches
+
+# take 6 shielding (M. Bashkanov, rtj 2026-12-07, LEDGER.md): the 60 cm lead wall in the
+# hall is split into thinner walls, part of them moved upstream to the cave exit.  Walls
+# are solid lead; in the cave they take the size of the exit-wall plates (items 1, 2) or
+# fill the cave cross-section (item 4), since 3 m does not fit there.
+exitwall_front_lead_thickness = 2*inches   # item 1: on the upstream face of the exit wall
+exitwall_back_lead_thickness = 8*inches    # item 2: after the existing plates (10" lead in total there)
+exitwall_back_poly_thickness = 4*inches    # item 2: polyethylene after that lead
+exitwall_collimator_radius = (3.0, 8.0)    # item 3: thick iron pipe, exit wall to the hall, 6 cm bore
+caveexit_lead_thickness = 2*inches         # item 4: at the downstream end of the cave, around the pipe
+exitwall_end = exitwall_start + exitwall_thickness + exitwall_lead_thickness + 2*exitwall_steel_thickness
+
+# DET3 flux plane above the beam in the cave: starts where it always did, and now ends at
+# the upstream face of item 1 (it used to run on into the exit-wall concrete; rtj 2026-12-07)
+det3_start = cave_length/2 - 918.0/2
+det3_end = exitwall_start - exitwall_front_lead_thickness
 
 # sweep magnet
 sweep_magnet_length = 355.6
@@ -116,7 +135,7 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
   <box  name="CAVE" X_Y_Z="{cave_width} {cave_height} {cave_length}" material="Air" />
   <composition name="collimatorCave" envelope="CAVE">
     <posXYZ volume="collimatorStack" X_Y_Z="0.0  {beam_to_floor - cave_height/2}  {-cave_length/2}" />
-    <posXYZ volume="DET3" X_Y_Z="0.0  {cave_height/2 - 3}  0.0" />
+    <posXYZ volume="DET3" X_Y_Z="0.0  {cave_height/2 - 3}  {round((det3_start + det3_end)/2 - cave_length/2, 6)}" />
   </composition>
  
   <composition name="collimatorStack">
@@ -137,8 +156,12 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
     <posXYZ volume="BeamPipe3"     X_Y_Z="0.0  0.0  {concrete_wall2_start + concrete_wall2_thickness}" />
     <posXYZ volume="sweepMagnet1"  X_Y_Z="0.0  0.0  {sweep_magnet_start}" />
     <posXYZ volume="BeamPipe4"     X_Y_Z="0.0  0.0  {sweep_magnet_start + sweep_magnet_length}" />
+    <posXYZ volume="shieldingWallFrontLead" X_Y_Z="0.0  0.0  {exitwall_start - exitwall_front_lead_thickness/2}" />
     <posXYZ volume="shieldingWall" X_Y_Z="0.0  0.0  {exitwall_start}" />
-    <posXYZ volume="BeamPipe5"     X_Y_Z="0.0  0.0  {exitwall_start + exitwall_thickness + exitwall_lead_thickness + 2*exitwall_steel_thickness}" />
+    <posXYZ volume="shieldingWallBackLead" X_Y_Z="0.0  0.0  {exitwall_end + exitwall_back_lead_thickness/2}" />
+    <posXYZ volume="shieldingWallBackPoly" X_Y_Z="0.0  0.0  {exitwall_end + exitwall_back_lead_thickness + exitwall_back_poly_thickness/2}" />
+    <posXYZ volume="BeamPipe5"     X_Y_Z="0.0  0.0  {exitwall_end + exitwall_back_lead_thickness + exitwall_back_poly_thickness}" />
+    <posXYZ volume="caveExitLead"  X_Y_Z="0.0  0.0  {cave_length - caveexit_lead_thickness/2}" />
   </composition>
   
 <!-- Beam Pipe 0 -->
@@ -385,17 +408,36 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
 <!-- Fourth section of vacuum pipe -->
 
   <composition name="BeamPipe4">
-    <posXYZ volume="BeamPipe4Tube" X_Y_Z="0.0  0.0  {(exitwall_start - sweep_magnet_start - sweep_magnet_length)/2}" />
+    <posXYZ volume="BeamPipe4Tube" X_Y_Z="0.0  0.0  {(exitwall_start - exitwall_front_lead_thickness - sweep_magnet_start - sweep_magnet_length)/2}" />
   </composition>
 
   <composition name="BeamPipe4Tube" envelope="BP4O">
     <posXYZ volume="BP4I" />
   </composition>
 
-  <tubs name="BP4O" Rio_Z="0.0  {postsweep_piperadius[1]}  {exitwall_start - sweep_magnet_start - sweep_magnet_length}"
+  <tubs name="BP4O" Rio_Z="0.0  {postsweep_piperadius[1]}  {exitwall_start - exitwall_front_lead_thickness - sweep_magnet_start - sweep_magnet_length}"
         material="Iron" />
-  <tubs name="BP4I" Rio_Z="0.0  {postsweep_piperadius[0]}  {exitwall_start - sweep_magnet_start - sweep_magnet_length}"
+  <tubs name="BP4I" Rio_Z="0.0  {postsweep_piperadius[0]}  {exitwall_start - exitwall_front_lead_thickness - sweep_magnet_start - sweep_magnet_length}"
         material="Vacuum" />
+
+<!-- Take 6 item 1: lead on the upstream face of the exit wall, size of the exit-wall plates,
+     with the last piece of pipe 4 through it (the lead touches the pipe) -->
+
+  <composition name="shieldingWallFrontLead">
+    <posXYZ volume="shieldingWallFrontLeadBox" X_Y_Z="0.0  {exitwall_outer_height/2 - beam_to_floor}  0.0" />
+  </composition>
+
+  <composition name="shieldingWallFrontLeadBox" envelope="SWFL">
+    <posXYZ volume="shieldingWallFrontLeadPipe" X_Y_Z="0.0  {beam_to_floor - exitwall_outer_height/2}  0.0" />
+  </composition>
+
+  <composition name="shieldingWallFrontLeadPipe" envelope="SWFP">
+    <posXYZ volume="SWFV" />
+  </composition>
+
+  <box name="SWFL" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_front_lead_thickness}" material="Lead" />
+  <tubs name="SWFP" Rio_Z="0.0  {postsweep_piperadius[1]}  {exitwall_front_lead_thickness}" material="Iron" />
+  <tubs name="SWFV" Rio_Z="0.0  {postsweep_piperadius[0]}  {exitwall_front_lead_thickness}" material="Vacuum" />
 
 <!-- Last shielding wall in the cave -->
 
@@ -499,26 +541,80 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
   <tubs name="SWPP" Rio_Z="0  {postsweep_piperadius[1]}  {exitwall_lead_thickness}" material="Iron" />
   <tubs name="SWPV" Rio_Z="0  {postsweep_piperadius[0]}  {exitwall_lead_thickness}" material="Vacuum" />
 
-<!-- Fifth section of vacuum pipe -->
+<!-- Take 6 item 2: lead, then polyethylene, after the exit-wall plates, size of the plates,
+     with the thick iron pipe (item 3) through them (the walls touch the pipe) -->
+
+  <composition name="shieldingWallBackLead">
+    <posXYZ volume="shieldingWallBackLeadBox" X_Y_Z="0.0  {exitwall_outer_height/2 - beam_to_floor}  0.0" />
+  </composition>
+
+  <composition name="shieldingWallBackLeadBox" envelope="SWBL">
+    <posXYZ volume="shieldingWallBackLeadPipe" X_Y_Z="0.0  {beam_to_floor - exitwall_outer_height/2}  0.0" />
+  </composition>
+
+  <composition name="shieldingWallBackLeadPipe" envelope="SWBP">
+    <posXYZ volume="SWBV" />
+  </composition>
+
+  <composition name="shieldingWallBackPoly">
+    <posXYZ volume="shieldingWallBackPolyBox" X_Y_Z="0.0  {exitwall_outer_height/2 - beam_to_floor}  0.0" />
+  </composition>
+
+  <composition name="shieldingWallBackPolyBox" envelope="SWBY">
+    <posXYZ volume="shieldingWallBackPolyPipe" X_Y_Z="0.0  {beam_to_floor - exitwall_outer_height/2}  0.0" />
+  </composition>
+
+  <composition name="shieldingWallBackPolyPipe" envelope="SWYP">
+    <posXYZ volume="SWYV" />
+  </composition>
+
+  <box name="SWBL" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_back_lead_thickness}" material="Lead" />
+  <tubs name="SWBP" Rio_Z="0.0  {exitwall_collimator_radius[1]}  {exitwall_back_lead_thickness}" material="Iron" />
+  <tubs name="SWBV" Rio_Z="0.0  {exitwall_collimator_radius[0]}  {exitwall_back_lead_thickness}" material="Vacuum" />
+  <box name="SWBY" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_back_poly_thickness}" material="Polyethylene" />
+  <tubs name="SWYP" Rio_Z="0.0  {exitwall_collimator_radius[1]}  {exitwall_back_poly_thickness}" material="Iron" />
+  <tubs name="SWYV" Rio_Z="0.0  {exitwall_collimator_radius[0]}  {exitwall_back_poly_thickness}" material="Vacuum" />
+
+<!-- Fifth section of vacuum pipe; take 6 item 3: thick iron pipe (OD 16 cm, bore 6 cm)
+     from the polyethylene after the exit wall to the lead at the cave exit -->
 
   <composition name="BeamPipe5">
-    <posXYZ volume="BeamPipe5Tube" X_Y_Z="0.0  0.0  {(cave_length - exitwall_start - exitwall_thickness - exitwall_lead_thickness - 2*exitwall_steel_thickness)/2}" />
+    <posXYZ volume="BeamPipe5Tube" X_Y_Z="0.0  0.0  {(cave_length - caveexit_lead_thickness - exitwall_end - exitwall_back_lead_thickness - exitwall_back_poly_thickness)/2}" />
   </composition>
 
   <composition name="BeamPipe5Tube" envelope="BP5O">
     <posXYZ volume="BP5I" />
   </composition>
 
-  <tubs name="BP5O" Rio_Z="0.0  {postsweep_piperadius[1]}  {cave_length - exitwall_start - exitwall_thickness - exitwall_lead_thickness - 2*exitwall_steel_thickness}"
+  <tubs name="BP5O" Rio_Z="0.0  {exitwall_collimator_radius[1]}  {cave_length - caveexit_lead_thickness - exitwall_end - exitwall_back_lead_thickness - exitwall_back_poly_thickness}"
         material="Iron" />
-  <tubs name="BP5I" Rio_Z="0.0  {postsweep_piperadius[0]}  {cave_length - exitwall_start - exitwall_thickness - exitwall_lead_thickness - 2*exitwall_steel_thickness}"
+  <tubs name="BP5I" Rio_Z="0.0  {exitwall_collimator_radius[0]}  {cave_length - caveexit_lead_thickness - exitwall_end - exitwall_back_lead_thickness - exitwall_back_poly_thickness}"
         material="Vacuum" />
+
+<!-- Take 6 item 4: lead filling the cave cross-section at its downstream end, just inside
+     the concrete, with the last piece of the thick iron pipe through it -->
+
+  <composition name="caveExitLead">
+    <posXYZ volume="caveExitLeadBox" X_Y_Z="0.0  {cave_height/2 - beam_to_floor}  0.0" />
+  </composition>
+
+  <composition name="caveExitLeadBox" envelope="CXLB">
+    <posXYZ volume="caveExitLeadPipe" X_Y_Z="0.0  {beam_to_floor - cave_height/2}  0.0" />
+  </composition>
+
+  <composition name="caveExitLeadPipe" envelope="CXLP">
+    <posXYZ volume="CXLV" />
+  </composition>
+
+  <box name="CXLB" X_Y_Z="{cave_width}  {cave_height}  {caveexit_lead_thickness}" material="Lead" />
+  <tubs name="CXLP" Rio_Z="0.0  {exitwall_collimator_radius[1]}  {caveexit_lead_thickness}" material="Iron" />
+  <tubs name="CXLV" Rio_Z="0.0  {exitwall_collimator_radius[0]}  {caveexit_lead_thickness}" material="Vacuum" />
 
 <!-- Pseudo volumes for background studies -->
     
   <tubs name="DET1" Rio_Z="0.0  50.0  2.0" material="Air" />
   <tubs name="DET2" Rio_Z="3.52  60.0  0.2" material="Air" comment="virtual plane 2.5 cm upstream of the centre of KFM pizza 1 (placed in main_HDDS.xml); ring around the 7 cm OD pipe" />
-  <box name="DET3" X_Y_Z="450.0  2.0  918.0" material="Air" />
+  <box name="DET3" X_Y_Z="450.0  2.0  {round(det3_end - det3_start, 6)}" material="Air" />
   <tubs name="DET4" Rio_Z="15.5  230.0  0.2" material="Air" comment="virtual plane 1.0 cm upstream of the KFM TOF bars (placed in main_HDDS.xml); ring outside the lead donut (r 15), which the TOF wall now sits beside" />
   <box name="DET5" X_Y_Z="1700.0  1198.0  0.2" material="Air" />
   <tubs name="DET6" Rio_Z="3.52  60.0  0.2" material="Air" comment="virtual plane between KFM pizza 2 and straw module 1 (placed in main_HDDS.xml); ring around the 7 cm OD pipe" />
