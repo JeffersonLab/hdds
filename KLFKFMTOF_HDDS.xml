@@ -19,13 +19,15 @@
                   (lower ends 15.5 above the beam); the wall can then sit beside the
                   donut, close to the Pb wall (placement in main_HDDS.xml)
                   (claude/rtj 2026-11-23)
+     version 2.2: readout identifiers for the KFM hits in HDGeant4: row (bar 1-22
+                  across x from -x), column 0; volumes unchanged (claude/rtj 2026-12-10)
 
 <HDDS specification="v1.0" xmlns="http://www.gluex.org/hdds">
 -->
 
 <section name        = "KLFKFMTOF"
-         version     = "2.1"
-         date        = "2026-11-23"
+         version     = "2.2"
+         date        = "2026-12-10"
          author      = "S.Fegan"
          top_volume  = "KFMN"
          specification = "v1.0">
@@ -45,18 +47,30 @@
 <!-- TOF Counters -->
 
 <composition name="TOFBarsNorth" envelope="FMTN">
-  <mposX volume="FMTF" ncopy="7" Y_Z="0.0 0.0" X0="-54" dX="12">  </mposX>
-  <mposX volume="FMTH" ncopy="3" Y_Z="0.0 0.0" X0="30" dX="12">  </mposX>
+  <mposX volume="FMTF" ncopy="7" Y_Z="0.0 0.0" X0="-54" dX="12">
+    <row value="13" step="1" /> <column value="0" />
+  </mposX>
+  <mposX volume="FMTH" ncopy="3" Y_Z="0.0 0.0" X0="30" dX="12">
+    <row value="20" step="1" /> <column value="0" />
+  </mposX>
 </composition>
 
 <composition name="TOFBarsSouth" envelope="FMTS">
-  <mposX volume="FMTF" ncopy="7" Y_Z="0.0 0.0" X0="-18" dX="12">  </mposX>
-  <mposX volume="FMTH" ncopy="3" Y_Z="0.0 0.0" X0="-54" dX="12">  </mposX>
+  <mposX volume="FMTF" ncopy="7" Y_Z="0.0 0.0" X0="-18" dX="12">
+    <row value="4" step="1" /> <column value="0" />
+  </mposX>
+  <mposX volume="FMTH" ncopy="3" Y_Z="0.0 0.0" X0="-54" dX="12">
+    <row value="1" step="1" /> <column value="0" />
+  </mposX>
 </composition>
 
 <composition name="TOFBarsCenter" envelope="FMTC">
-  <posXYZ volume="FMTT" X_Y_Z="6.0 0.0 0.0">  </posXYZ>
-  <posXYZ volume="FMTB" X_Y_Z="-6.0 -1.0 0.0">  </posXYZ>
+  <posXYZ volume="FMTT" X_Y_Z="6.0 0.0 0.0">
+    <row value="12" /> <column value="0" />
+  </posXYZ>
+  <posXYZ volume="FMTB" X_Y_Z="-6.0 -1.0 0.0">
+    <row value="11" /> <column value="0" />
+  </posXYZ>
   </composition>
 
 

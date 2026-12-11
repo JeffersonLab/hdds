@@ -10,13 +10,17 @@
                   long bars next to them are split at |y| = 1.90; centre air
                   mother removed (the pipe passes through); bars at z = 0 in
                   each layer (v1.0 had 45.3392 / 45.3074) (claude/rtj 2026-11-21)
+     version 1.2: readout identifiers for the KFM hits in HDGeant4: layer 1-2, row
+                  (strip 1-26 across the layer from its local -x), column (0 whole
+                  strip, 1 / 2 the local +y / -y half of a strip split by the
+                  beam hole); volumes unchanged (claude/rtj 2026-12-10)
 
 <HDDS specification="v1.0" xmlns="http://www.gluex.org/hdds">
 -->
 
 <section name        = "KLFKFMFRI"
-         version     = "1.1"
-         date        = "2026-11-21"
+         version     = "1.2"
+         date        = "2026-12-10"
          author      = "S.Fegan"
          top_volume  = "KFMN"
          specification = "v1.0">
@@ -26,8 +30,12 @@
 -->
 
 <composition name="KLFKFMFRI">
-  <posXYZ volume="FRILayer1" X_Y_Z="0.0   0.0   0.0"/>
-  <posXYZ volume="FRILayer2" X_Y_Z="0.0   0.0   5.0" rot="0 0 90"/>
+  <posXYZ volume="FRILayer1" X_Y_Z="0.0   0.0   0.0">
+    <layer value="1" />
+  </posXYZ>
+  <posXYZ volume="FRILayer2" X_Y_Z="0.0   0.0   5.0" rot="0 0 90">
+    <layer value="2" />
+  </posXYZ>
 </composition>
 
 <composition name="FRILayer1">
@@ -52,23 +60,39 @@
 <!-- TOF Counters -->
 
 <composition name="FRIBarsNorth" envelope="FMXX">
-  <mposX volume="FMYY" ncopy="10" Y_Z="0.0 0.0" X0="-28.5" dX="3.0">  </mposX>
+  <mposX volume="FMYY" ncopy="10" Y_Z="0.0 0.0" X0="-28.5" dX="3.0">
+    <row value="17" step="1" /> <column value="0" />
+  </mposX>
 </composition>
 
 
 <composition name="FRIBarsSouth" envelope="FMZZ">
-  <mposX volume="FMYY" ncopy="10" Y_Z="0.0 0.0" X0="1.5" dX="3.0">  </mposX>
+  <mposX volume="FMYY" ncopy="10" Y_Z="0.0 0.0" X0="1.5" dX="3.0">
+    <row value="1" step="1" /> <column value="0" />
+  </mposX>
 </composition>
 
 
 <!-- no envelope: the beam pipe passes through the centre -->
 <composition name="FRIBarsCenter">
-  <posXYZ volume="FMYS" X_Y_Z="-4.5 19.575 0.0">  </posXYZ>
-  <posXYZ volume="FMYS" X_Y_Z="-4.5 -19.575 0.0">  </posXYZ>
-  <mposX volume="FRIT" ncopy="4" Y_Z="20.4 0.0" X0="-2.25" dX="1.5"> </mposX>
-  <mposX volume="FRIB" ncopy="4" Y_Z="-20.4 0.0" X0="-2.25" dX="1.5"> </mposX>
-  <posXYZ volume="FMYS" X_Y_Z="4.5 19.575 0.0">  </posXYZ>
-  <posXYZ volume="FMYS" X_Y_Z="4.5 -19.575 0.0">  </posXYZ>
+  <posXYZ volume="FMYS" X_Y_Z="-4.5 19.575 0.0">
+    <row value="11" /> <column value="1" />
+  </posXYZ>
+  <posXYZ volume="FMYS" X_Y_Z="-4.5 -19.575 0.0">
+    <row value="11" /> <column value="2" />
+  </posXYZ>
+  <mposX volume="FRIT" ncopy="4" Y_Z="20.4 0.0" X0="-2.25" dX="1.5">
+    <row value="12" step="1" /> <column value="1" />
+  </mposX>
+  <mposX volume="FRIB" ncopy="4" Y_Z="-20.4 0.0" X0="-2.25" dX="1.5">
+    <row value="12" step="1" /> <column value="2" />
+  </mposX>
+  <posXYZ volume="FMYS" X_Y_Z="4.5 19.575 0.0">
+    <row value="16" /> <column value="1" />
+  </posXYZ>
+  <posXYZ volume="FMYS" X_Y_Z="4.5 -19.575 0.0">
+    <row value="16" /> <column value="2" />
+  </posXYZ>
   </composition>
 
 

@@ -1,52 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--DOCTYPE HDDS>
 
-  Hall D Geometry Data Base: Kaon Flux Monitor Time of Flight Wall
-  ********************************************
+  Hall D Geometry Data Base: Kaon Flux Monitor pizzas (the WASA-at-COSY Forward Window Counter)
+  *********************************************************************************************
 
      version 1.0: Initial version (S. Fegan)
      version 1.1: beam hole radius 3.02 -> 3.55 cm for the 7 cm OD KFM beam
                   pipe; mother inner radius 3.0 -> 3.52 (claude/rtj 2026-11-21)
+     version 2.0: the FWC as at WASA (M. Bashkanov 2026-12-08; drawings in A. Pricking's
+                  thesis 2007, app. 9.9): 24 elements per layer without gaps, layers offset
+                  by half an element; layer 1 (upstream) conical, tilted 20 deg to the XY
+                  plane (half-angle 70 deg), opening upstream, its inner tips 7 mm upstream
+                  of layer 2 (flat); both layers in one mother volume (claude/rtj 2026-12-10)
+     version 2.1: readout identifiers for the KFM hits in HDGeant4: layer (1 cone,
+                  2 flat) and sector (wedge 1-24 counting from Phi0); volumes
+                  unchanged (claude/rtj 2026-12-10)
 
 <HDDS specification="v1.0" xmlns="http://www.gluex.org/hdds">
 -->
 
 <section name        = "KLFKFMPizza"
-         version     = "1.1"
-         date        = "2026-11-21"
-         author      = "S.Fegan"
+         version     = "2.1"
+         date        = "2026-12-10"
+         author      = "S.Fegan, R.T. Jones"
          top_volume  = "KFMN"
          specification = "v1.0">
 
 
-<!-- Origin of Flux Monitor Pizza is defined as the center of the hall.
+<!-- Origin of the KLFKFMPizza composition: the former pizza-1 centre on the beam axis
+     (global z -977.5); the flat layer is at +15.0 (former pizza 2, global -962.5), the
+     conical layer spans z +2.10 ... +14.44 (rim at r 36.9, tips at r 3.7).
 -->
 
   <composition name="KLFKFMPizza">
-    <posXYZ volume="PIZZA1" X_Y_Z="0.00  0.0  0.0"/>
-    <posXYZ volume="PIZZA2" X_Y_Z="0.00  0.0  15.0"/>
+    <posXYZ volume="ForwardWindowCounter" X_Y_Z="0.0  0.0  8.5"/>
   </composition>
-	
 
-<!-- TOF Counters -->
+  <composition name="ForwardWindowCounter" envelope="FWCM">
+    <!-- layer 1: 24 flat trapezoid plates on a cone of half-angle 70 deg; each plate is
+         centred at r 20.2939, z 8.2694 - 8.5 and turned 110 deg about y, so that its +z axis
+         (narrow end -> wide end) points outward and upstream at 20 deg to the XY plane -->
+    <mposPhi volume="PZC1" ncopy="24" Phi0="0.0" R_Z="20.2939 -0.2306" impliedRot="true" rot="0 110 0">
+      <layer value="1" />
+      <sector value="1" step="1" />
+    </mposPhi>
+    <!-- layer 2: 24 flat 15 deg wedges, offset by half an element from layer 1 -->
+    <mposPhi volume="PZF2" ncopy="24" Phi0="7.5" R_Z="0.0 6.5" impliedRot="true">
+      <layer value="2" />
+      <sector value="1" step="1" />
+    </mposPhi>
+  </composition>
 
-<composition name="PIZZA1" envelope="FMP1">
-  <mposPhi volume="PZS1" ncopy="24" R_Z="0.0 0.0" Phi0="0.0">  </mposPhi>
-</composition>
+  <!-- conical-layer element (Pricking fig. 9.33): 3 mm thick (x), 35.2645 cm long (z, centre
+       line; the drawing's 355.34 mm side). The drawing's widths 0.982 -> 9.718 cm (14.12 deg)
+       make flat plates on the 70 deg cone overlap at their edges (edge azimuth 7.509 deg > 7.5,
+       corners 0.25 mm into the neighbour); the drawing trims a 2.6 mm strip from 8 of the 24
+       elements. Here the same material is taken evenly from all 24: widths 0.8953 -> 9.6313 cm
+       (y), leaving 0.88 mm clearance between neighbouring corners. -->
+  <trd name="PZC1" Xmp_Ymp_Z="0.3 0.3 0.8953 9.6313 35.2645" material="Scintillator" sensitive="true"
+       comment="FWC conical-layer element" />
 
-<composition name="PIZZA2" envelope="FMP2">
-  <mposPhi volume="PZS1" ncopy="24" R_Z="0.0 0.0" Phi0="0.0">  </mposPhi>
-</composition>
+  <!-- flat-layer element (Pricking fig. 9.34): 15 deg wedge with straight edges, 3 mm thick;
+       outer edge at 37.3103 cm (98.24 mm wide), side 339.61 mm -> inner edge at 3.6399 cm -->
+  <pgon name="PZF2" segments="1" profile="-7.5 15.0" material="Scintillator" sensitive="true"
+        comment="FWC flat-layer element">
+    <polyplane Rio_Z="3.6399 37.3103 -0.15" />
+    <polyplane Rio_Z="3.6399 37.3103  0.15" />
+  </pgon>
 
-
-  <tubs name="PZS1" Rio_Z="3.55 35.2 0.3" profile="0.0 5.0" material="Scintillator" sensitive="true"/>
-
-  <tubs name="FMP1" Rio_Z="3.52 37.5 2.0" profile="0.0 360.0" material="Air" comment="Mother volume for Pizza layer 1" />
-
-    <tubs name="FMP2" Rio_Z="3.52 37.5 5.0" profile="0.0 360.0" material="Air" comment="Mother volume for flux monitor Pizza layer 2" />
-
-
-
+  <tubs name="FWCM" Rio_Z="3.52 38.0 15.0" profile="0.0 360.0" material="Air"
+        comment="Mother volume for both FWC layers (global z -976.5 ... -961.5)" />
 
 </section>
 

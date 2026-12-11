@@ -8,13 +8,19 @@
      version 2.0: complete 50 cm disks centred on the beam with an octagonal
                   hole (apothem 3.55 cm) for the 7 cm OD beam pipe; generated
                   by KLFKFMTracker_HDDS_xml.py (claude/rtj 2026-11-21)
+     version 2.1: CDC-type straws: 114 um CDCStrawMaterial wall, sensitive
+                  CDchamberGas (Ar/CO2 50/50) inside, 10 um radius tungsten
+                  wire (claude/rtj 2026-12-10)
+     version 2.2: readout identifiers for the KFM hits in HDGeant4: module
+                  (KFTn), layer / row / column (KGnn); volumes unchanged
+                  (claude/rtj 2026-12-10)
 
 <HDDS specification="v1.0" xmlns="http://www.gluex.org/hdds">
 -->
 
 <section name        = "KLFKFMTracker"
-         version     = "2.0"
-         date        = "2026-11-21"
+         version     = "2.2"
+         date        = "2026-12-10"
          author      = "S.Fegan, R.T. Jones"
          top_volume  = "KFMN"
          specification = "v1.0">
@@ -25,10 +31,18 @@
 -->
 
   <composition name="KLFKFMTracker">
-    <posXYZ volume="TrackerModule1" X_Y_Z="0.00    0.0   0.0"/>
-    <posXYZ volume="TrackerModule2" X_Y_Z="0.00    0.0   10.0" rot="0 0 45"/>
-    <posXYZ volume="TrackerModule3" X_Y_Z="0.00    0.0   20.0" rot="0 0 90"/>
-    <posXYZ volume="TrackerModule4" X_Y_Z="0.00    0.0   30.0" rot="0 0 135"/>
+    <posXYZ volume="TrackerModule1" X_Y_Z="0.00    0.0   0.0">
+      <module value="1" />
+    </posXYZ>
+    <posXYZ volume="TrackerModule2" X_Y_Z="0.00    0.0   10.0" rot="0 0 45">
+      <module value="2" />
+    </posXYZ>
+    <posXYZ volume="TrackerModule3" X_Y_Z="0.00    0.0   20.0" rot="0 0 90">
+      <module value="3" />
+    </posXYZ>
+    <posXYZ volume="TrackerModule4" X_Y_Z="0.00    0.0   30.0" rot="0 0 135">
+      <module value="4" />
+    </posXYZ>
   </composition>
 
   <composition name="TrackerModule1" envelope="KFT1">
@@ -44,666 +58,3043 @@
     <posXYZ volume="TrackerStrawLayer" X_Y_Z="0 0 0" />
   </composition>
 
-<!-- one straw layer: 4 rows; x = straw offset, y = piece centre along the straw -->
+<!-- one straw layer: 4 rows; x = straw offset, y = piece centre along the straw;
+     gas volumes carry the readout identifiers layer / row (straw) / column (piece) -->
   <composition name="TrackerStrawLayer">
     <posXYZ volume="KS3F" X_Y_Z="-49.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG3F" X_Y_Z="-49.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="1" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3F" X_Y_Z="-49.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS3D" X_Y_Z="-48.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG3D" X_Y_Z="-48.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="2" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3D" X_Y_Z="-48.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS3B" X_Y_Z="-47.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG3B" X_Y_Z="-47.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="3" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3B" X_Y_Z="-47.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS39" X_Y_Z="-46.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG39" X_Y_Z="-46.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="4" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW39" X_Y_Z="-46.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS37" X_Y_Z="-46 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG37" X_Y_Z="-46 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="5" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW37" X_Y_Z="-46 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS35" X_Y_Z="-45.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG35" X_Y_Z="-45.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="6" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW35" X_Y_Z="-45.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS33" X_Y_Z="-44.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG33" X_Y_Z="-44.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="7" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW33" X_Y_Z="-44.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2T" X_Y_Z="-43.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2T" X_Y_Z="-43.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="8" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2T" X_Y_Z="-43.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2P" X_Y_Z="-42.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2P" X_Y_Z="-42.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="9" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2P" X_Y_Z="-42.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2N" X_Y_Z="-42 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2N" X_Y_Z="-42 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="10" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2N" X_Y_Z="-42 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2L" X_Y_Z="-41.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2L" X_Y_Z="-41.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="11" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2L" X_Y_Z="-41.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2J" X_Y_Z="-40.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2J" X_Y_Z="-40.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="12" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2J" X_Y_Z="-40.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2H" X_Y_Z="-39.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2H" X_Y_Z="-39.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="13" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2H" X_Y_Z="-39.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2F" X_Y_Z="-38.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2F" X_Y_Z="-38.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="14" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2F" X_Y_Z="-38.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2D" X_Y_Z="-38 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2D" X_Y_Z="-38 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="15" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2D" X_Y_Z="-38 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2B" X_Y_Z="-37.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2B" X_Y_Z="-37.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="16" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2B" X_Y_Z="-37.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS29" X_Y_Z="-36.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG29" X_Y_Z="-36.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="17" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW29" X_Y_Z="-36.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS27" X_Y_Z="-35.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG27" X_Y_Z="-35.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="18" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW27" X_Y_Z="-35.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS25" X_Y_Z="-34.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG25" X_Y_Z="-34.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="19" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW25" X_Y_Z="-34.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS23" X_Y_Z="-34 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG23" X_Y_Z="-34 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="20" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW23" X_Y_Z="-34 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS21" X_Y_Z="-33.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG21" X_Y_Z="-33.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="21" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW21" X_Y_Z="-33.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1Z" X_Y_Z="-32.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1Z" X_Y_Z="-32.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="22" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1Z" X_Y_Z="-32.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1X" X_Y_Z="-31.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1X" X_Y_Z="-31.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="23" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1X" X_Y_Z="-31.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1V" X_Y_Z="-30.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1V" X_Y_Z="-30.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="24" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1V" X_Y_Z="-30.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1T" X_Y_Z="-30 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1T" X_Y_Z="-30 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="25" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1T" X_Y_Z="-30 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1R" X_Y_Z="-29.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1R" X_Y_Z="-29.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="26" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1R" X_Y_Z="-29.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1P" X_Y_Z="-28.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1P" X_Y_Z="-28.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="27" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1P" X_Y_Z="-28.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1N" X_Y_Z="-27.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1N" X_Y_Z="-27.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="28" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1N" X_Y_Z="-27.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1L" X_Y_Z="-26.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1L" X_Y_Z="-26.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="29" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1L" X_Y_Z="-26.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1J" X_Y_Z="-26 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1J" X_Y_Z="-26 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="30" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1J" X_Y_Z="-26 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1H" X_Y_Z="-25.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1H" X_Y_Z="-25.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="31" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1H" X_Y_Z="-25.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1F" X_Y_Z="-24.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1F" X_Y_Z="-24.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="32" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1F" X_Y_Z="-24.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1D" X_Y_Z="-23.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1D" X_Y_Z="-23.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="33" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1D" X_Y_Z="-23.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1B" X_Y_Z="-22.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1B" X_Y_Z="-22.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="34" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1B" X_Y_Z="-22.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS19" X_Y_Z="-22 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG19" X_Y_Z="-22 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="35" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW19" X_Y_Z="-22 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS17" X_Y_Z="-21.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG17" X_Y_Z="-21.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="36" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW17" X_Y_Z="-21.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS15" X_Y_Z="-20.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG15" X_Y_Z="-20.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="37" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW15" X_Y_Z="-20.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS13" X_Y_Z="-19.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG13" X_Y_Z="-19.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="38" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW13" X_Y_Z="-19.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS11" X_Y_Z="-18.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG11" X_Y_Z="-18.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="39" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW11" X_Y_Z="-18.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0Z" X_Y_Z="-18 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0Z" X_Y_Z="-18 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="40" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0Z" X_Y_Z="-18 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0X" X_Y_Z="-17.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0X" X_Y_Z="-17.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="41" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0X" X_Y_Z="-17.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0V" X_Y_Z="-16.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0V" X_Y_Z="-16.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="42" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0V" X_Y_Z="-16.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0T" X_Y_Z="-15.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0T" X_Y_Z="-15.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="43" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0T" X_Y_Z="-15.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0R" X_Y_Z="-14.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0R" X_Y_Z="-14.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="44" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0R" X_Y_Z="-14.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0P" X_Y_Z="-14 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0P" X_Y_Z="-14 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="45" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0P" X_Y_Z="-14 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0N" X_Y_Z="-13.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0N" X_Y_Z="-13.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="46" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0N" X_Y_Z="-13.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0L" X_Y_Z="-12.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0L" X_Y_Z="-12.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="47" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0L" X_Y_Z="-12.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0J" X_Y_Z="-11.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0J" X_Y_Z="-11.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="48" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0J" X_Y_Z="-11.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0H" X_Y_Z="-10.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0H" X_Y_Z="-10.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="49" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0H" X_Y_Z="-10.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0F" X_Y_Z="-10 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0F" X_Y_Z="-10 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="50" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0F" X_Y_Z="-10 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0D" X_Y_Z="-9.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0D" X_Y_Z="-9.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="51" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0D" X_Y_Z="-9.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0B" X_Y_Z="-8.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0B" X_Y_Z="-8.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="52" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0B" X_Y_Z="-8.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS09" X_Y_Z="-7.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG09" X_Y_Z="-7.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="53" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW09" X_Y_Z="-7.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS07" X_Y_Z="-6.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG07" X_Y_Z="-6.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="54" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW07" X_Y_Z="-6.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS05" X_Y_Z="-6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG05" X_Y_Z="-6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="55" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW05" X_Y_Z="-6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS03" X_Y_Z="-5.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG03" X_Y_Z="-5.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="56" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW03" X_Y_Z="-5.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS01" X_Y_Z="-4.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG01" X_Y_Z="-4.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="57" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW01" X_Y_Z="-4.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2R" X_Y_Z="-3.6 25.8301 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2R" X_Y_Z="-3.6 25.8301 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="58" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2R" X_Y_Z="-3.6 25.8301 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2R" X_Y_Z="-3.6 -25.8301 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2R" X_Y_Z="-3.6 -25.8301 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="58" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2R" X_Y_Z="-3.6 -25.8301 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2U" X_Y_Z="-2.8 26.2589 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2U" X_Y_Z="-2.8 26.2589 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="59" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2U" X_Y_Z="-2.8 26.2589 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2U" X_Y_Z="-2.8 -26.2589 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2U" X_Y_Z="-2.8 -26.2589 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="59" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2U" X_Y_Z="-2.8 -26.2589 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2W" X_Y_Z="-2 26.6814 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2W" X_Y_Z="-2 26.6814 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="60" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2W" X_Y_Z="-2 26.6814 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2W" X_Y_Z="-2 -26.6814 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2W" X_Y_Z="-2 -26.6814 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="60" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2W" X_Y_Z="-2 -26.6814 -1.5" rot="90 0 0" />
     <posXYZ volume="KS30" X_Y_Z="-1.2 26.7621 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG30" X_Y_Z="-1.2 26.7621 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="61" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW30" X_Y_Z="-1.2 26.7621 -1.5" rot="90 0 0" />
     <posXYZ volume="KS30" X_Y_Z="-1.2 -26.7621 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG30" X_Y_Z="-1.2 -26.7621 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="61" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW30" X_Y_Z="-1.2 -26.7621 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2Y" X_Y_Z="-0.4 26.7718 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2Y" X_Y_Z="-0.4 26.7718 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="62" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2Y" X_Y_Z="-0.4 26.7718 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2Y" X_Y_Z="-0.4 -26.7718 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2Y" X_Y_Z="-0.4 -26.7718 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="62" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2Y" X_Y_Z="-0.4 -26.7718 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2Y" X_Y_Z="0.4 26.7718 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2Y" X_Y_Z="0.4 26.7718 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="63" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2Y" X_Y_Z="0.4 26.7718 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2Y" X_Y_Z="0.4 -26.7718 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2Y" X_Y_Z="0.4 -26.7718 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="63" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2Y" X_Y_Z="0.4 -26.7718 -1.5" rot="90 0 0" />
     <posXYZ volume="KS30" X_Y_Z="1.2 26.7621 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG30" X_Y_Z="1.2 26.7621 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="64" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW30" X_Y_Z="1.2 26.7621 -1.5" rot="90 0 0" />
     <posXYZ volume="KS30" X_Y_Z="1.2 -26.7621 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG30" X_Y_Z="1.2 -26.7621 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="64" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW30" X_Y_Z="1.2 -26.7621 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2W" X_Y_Z="2 26.6814 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2W" X_Y_Z="2 26.6814 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="65" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2W" X_Y_Z="2 26.6814 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2W" X_Y_Z="2 -26.6814 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2W" X_Y_Z="2 -26.6814 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="65" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2W" X_Y_Z="2 -26.6814 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2U" X_Y_Z="2.8 26.2589 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2U" X_Y_Z="2.8 26.2589 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="66" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2U" X_Y_Z="2.8 26.2589 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2U" X_Y_Z="2.8 -26.2589 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2U" X_Y_Z="2.8 -26.2589 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="66" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2U" X_Y_Z="2.8 -26.2589 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2R" X_Y_Z="3.6 25.8301 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2R" X_Y_Z="3.6 25.8301 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="67" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2R" X_Y_Z="3.6 25.8301 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2R" X_Y_Z="3.6 -25.8301 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2R" X_Y_Z="3.6 -25.8301 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="67" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2R" X_Y_Z="3.6 -25.8301 -1.5" rot="90 0 0" />
     <posXYZ volume="KS01" X_Y_Z="4.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG01" X_Y_Z="4.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="68" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW01" X_Y_Z="4.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS03" X_Y_Z="5.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG03" X_Y_Z="5.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="69" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW03" X_Y_Z="5.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS05" X_Y_Z="6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG05" X_Y_Z="6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="70" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW05" X_Y_Z="6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS07" X_Y_Z="6.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG07" X_Y_Z="6.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="71" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW07" X_Y_Z="6.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS09" X_Y_Z="7.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG09" X_Y_Z="7.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="72" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW09" X_Y_Z="7.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0B" X_Y_Z="8.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0B" X_Y_Z="8.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="73" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0B" X_Y_Z="8.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0D" X_Y_Z="9.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0D" X_Y_Z="9.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="74" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0D" X_Y_Z="9.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0F" X_Y_Z="10 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0F" X_Y_Z="10 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="75" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0F" X_Y_Z="10 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0H" X_Y_Z="10.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0H" X_Y_Z="10.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="76" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0H" X_Y_Z="10.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0J" X_Y_Z="11.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0J" X_Y_Z="11.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="77" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0J" X_Y_Z="11.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0L" X_Y_Z="12.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0L" X_Y_Z="12.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="78" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0L" X_Y_Z="12.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0N" X_Y_Z="13.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0N" X_Y_Z="13.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="79" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0N" X_Y_Z="13.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0P" X_Y_Z="14 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0P" X_Y_Z="14 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="80" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0P" X_Y_Z="14 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0R" X_Y_Z="14.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0R" X_Y_Z="14.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="81" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0R" X_Y_Z="14.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0T" X_Y_Z="15.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0T" X_Y_Z="15.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="82" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0T" X_Y_Z="15.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0V" X_Y_Z="16.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0V" X_Y_Z="16.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="83" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0V" X_Y_Z="16.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0X" X_Y_Z="17.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0X" X_Y_Z="17.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="84" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0X" X_Y_Z="17.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS0Z" X_Y_Z="18 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG0Z" X_Y_Z="18 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="85" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0Z" X_Y_Z="18 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS11" X_Y_Z="18.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG11" X_Y_Z="18.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="86" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW11" X_Y_Z="18.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS13" X_Y_Z="19.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG13" X_Y_Z="19.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="87" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW13" X_Y_Z="19.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS15" X_Y_Z="20.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG15" X_Y_Z="20.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="88" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW15" X_Y_Z="20.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS17" X_Y_Z="21.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG17" X_Y_Z="21.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="89" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW17" X_Y_Z="21.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS19" X_Y_Z="22 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG19" X_Y_Z="22 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="90" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW19" X_Y_Z="22 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1B" X_Y_Z="22.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1B" X_Y_Z="22.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="91" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1B" X_Y_Z="22.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1D" X_Y_Z="23.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1D" X_Y_Z="23.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="92" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1D" X_Y_Z="23.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1F" X_Y_Z="24.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1F" X_Y_Z="24.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="93" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1F" X_Y_Z="24.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1H" X_Y_Z="25.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1H" X_Y_Z="25.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="94" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1H" X_Y_Z="25.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1J" X_Y_Z="26 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1J" X_Y_Z="26 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="95" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1J" X_Y_Z="26 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1L" X_Y_Z="26.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1L" X_Y_Z="26.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="96" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1L" X_Y_Z="26.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1N" X_Y_Z="27.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1N" X_Y_Z="27.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="97" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1N" X_Y_Z="27.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1P" X_Y_Z="28.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1P" X_Y_Z="28.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="98" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1P" X_Y_Z="28.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1R" X_Y_Z="29.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1R" X_Y_Z="29.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="99" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1R" X_Y_Z="29.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1T" X_Y_Z="30 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1T" X_Y_Z="30 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="100" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1T" X_Y_Z="30 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1V" X_Y_Z="30.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1V" X_Y_Z="30.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="101" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1V" X_Y_Z="30.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1X" X_Y_Z="31.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1X" X_Y_Z="31.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="102" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1X" X_Y_Z="31.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS1Z" X_Y_Z="32.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG1Z" X_Y_Z="32.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="103" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1Z" X_Y_Z="32.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS21" X_Y_Z="33.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG21" X_Y_Z="33.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="104" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW21" X_Y_Z="33.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS23" X_Y_Z="34 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG23" X_Y_Z="34 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="105" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW23" X_Y_Z="34 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS25" X_Y_Z="34.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG25" X_Y_Z="34.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="106" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW25" X_Y_Z="34.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS27" X_Y_Z="35.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG27" X_Y_Z="35.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="107" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW27" X_Y_Z="35.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS29" X_Y_Z="36.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG29" X_Y_Z="36.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="108" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW29" X_Y_Z="36.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2B" X_Y_Z="37.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2B" X_Y_Z="37.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="109" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2B" X_Y_Z="37.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2D" X_Y_Z="38 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2D" X_Y_Z="38 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="110" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2D" X_Y_Z="38 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2F" X_Y_Z="38.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2F" X_Y_Z="38.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="111" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2F" X_Y_Z="38.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2H" X_Y_Z="39.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2H" X_Y_Z="39.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="112" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2H" X_Y_Z="39.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2J" X_Y_Z="40.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2J" X_Y_Z="40.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="113" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2J" X_Y_Z="40.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2L" X_Y_Z="41.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2L" X_Y_Z="41.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="114" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2L" X_Y_Z="41.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2N" X_Y_Z="42 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2N" X_Y_Z="42 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="115" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2N" X_Y_Z="42 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2P" X_Y_Z="42.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2P" X_Y_Z="42.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="116" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2P" X_Y_Z="42.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS2T" X_Y_Z="43.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG2T" X_Y_Z="43.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="117" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2T" X_Y_Z="43.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS33" X_Y_Z="44.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG33" X_Y_Z="44.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="118" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW33" X_Y_Z="44.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS35" X_Y_Z="45.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG35" X_Y_Z="45.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="119" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW35" X_Y_Z="45.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS37" X_Y_Z="46 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG37" X_Y_Z="46 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="120" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW37" X_Y_Z="46 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS39" X_Y_Z="46.8 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG39" X_Y_Z="46.8 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="121" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW39" X_Y_Z="46.8 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS3B" X_Y_Z="47.6 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG3B" X_Y_Z="47.6 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="122" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3B" X_Y_Z="47.6 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS3D" X_Y_Z="48.4 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG3D" X_Y_Z="48.4 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="123" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3D" X_Y_Z="48.4 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS3F" X_Y_Z="49.2 0 -1.5" rot="90 0 0" />
+    <posXYZ volume="KG3F" X_Y_Z="49.2 0 -1.5" rot="90 0 0">
+      <layer value="1" /> <row value="124" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3F" X_Y_Z="49.2 0 -1.5" rot="90 0 0" />
     <posXYZ volume="KS3E" X_Y_Z="-48.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG3E" X_Y_Z="-48.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="1" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3E" X_Y_Z="-48.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS3C" X_Y_Z="-48 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG3C" X_Y_Z="-48 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="2" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3C" X_Y_Z="-48 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS3A" X_Y_Z="-47.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG3A" X_Y_Z="-47.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="3" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3A" X_Y_Z="-47.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS38" X_Y_Z="-46.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG38" X_Y_Z="-46.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="4" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW38" X_Y_Z="-46.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS36" X_Y_Z="-45.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG36" X_Y_Z="-45.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="5" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW36" X_Y_Z="-45.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS34" X_Y_Z="-44.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG34" X_Y_Z="-44.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="6" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW34" X_Y_Z="-44.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS32" X_Y_Z="-44 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG32" X_Y_Z="-44 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="7" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW32" X_Y_Z="-44 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2Q" X_Y_Z="-43.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2Q" X_Y_Z="-43.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="8" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2Q" X_Y_Z="-43.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2O" X_Y_Z="-42.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2O" X_Y_Z="-42.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="9" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2O" X_Y_Z="-42.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2M" X_Y_Z="-41.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2M" X_Y_Z="-41.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="10" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2M" X_Y_Z="-41.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2K" X_Y_Z="-40.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2K" X_Y_Z="-40.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="11" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2K" X_Y_Z="-40.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2I" X_Y_Z="-40 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2I" X_Y_Z="-40 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="12" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2I" X_Y_Z="-40 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2G" X_Y_Z="-39.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2G" X_Y_Z="-39.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="13" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2G" X_Y_Z="-39.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2E" X_Y_Z="-38.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2E" X_Y_Z="-38.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="14" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2E" X_Y_Z="-38.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2C" X_Y_Z="-37.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2C" X_Y_Z="-37.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="15" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2C" X_Y_Z="-37.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2A" X_Y_Z="-36.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2A" X_Y_Z="-36.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="16" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2A" X_Y_Z="-36.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS28" X_Y_Z="-36 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG28" X_Y_Z="-36 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="17" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW28" X_Y_Z="-36 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS26" X_Y_Z="-35.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG26" X_Y_Z="-35.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="18" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW26" X_Y_Z="-35.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS24" X_Y_Z="-34.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG24" X_Y_Z="-34.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="19" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW24" X_Y_Z="-34.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS22" X_Y_Z="-33.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG22" X_Y_Z="-33.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="20" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW22" X_Y_Z="-33.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS20" X_Y_Z="-32.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG20" X_Y_Z="-32.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="21" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW20" X_Y_Z="-32.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1Y" X_Y_Z="-32 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1Y" X_Y_Z="-32 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="22" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1Y" X_Y_Z="-32 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1W" X_Y_Z="-31.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1W" X_Y_Z="-31.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="23" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1W" X_Y_Z="-31.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1U" X_Y_Z="-30.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1U" X_Y_Z="-30.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="24" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1U" X_Y_Z="-30.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1S" X_Y_Z="-29.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1S" X_Y_Z="-29.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="25" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1S" X_Y_Z="-29.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1Q" X_Y_Z="-28.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1Q" X_Y_Z="-28.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="26" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1Q" X_Y_Z="-28.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1O" X_Y_Z="-28 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1O" X_Y_Z="-28 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="27" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1O" X_Y_Z="-28 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1M" X_Y_Z="-27.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1M" X_Y_Z="-27.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="28" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1M" X_Y_Z="-27.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1K" X_Y_Z="-26.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1K" X_Y_Z="-26.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="29" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1K" X_Y_Z="-26.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1I" X_Y_Z="-25.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1I" X_Y_Z="-25.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="30" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1I" X_Y_Z="-25.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1G" X_Y_Z="-24.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1G" X_Y_Z="-24.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="31" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1G" X_Y_Z="-24.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1E" X_Y_Z="-24 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1E" X_Y_Z="-24 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="32" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1E" X_Y_Z="-24 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1C" X_Y_Z="-23.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1C" X_Y_Z="-23.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="33" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1C" X_Y_Z="-23.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1A" X_Y_Z="-22.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1A" X_Y_Z="-22.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="34" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1A" X_Y_Z="-22.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS18" X_Y_Z="-21.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG18" X_Y_Z="-21.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="35" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW18" X_Y_Z="-21.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS16" X_Y_Z="-20.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG16" X_Y_Z="-20.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="36" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW16" X_Y_Z="-20.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS14" X_Y_Z="-20 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG14" X_Y_Z="-20 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="37" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW14" X_Y_Z="-20 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS12" X_Y_Z="-19.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG12" X_Y_Z="-19.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="38" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW12" X_Y_Z="-19.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS10" X_Y_Z="-18.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG10" X_Y_Z="-18.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="39" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW10" X_Y_Z="-18.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0Y" X_Y_Z="-17.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0Y" X_Y_Z="-17.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="40" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0Y" X_Y_Z="-17.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0W" X_Y_Z="-16.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0W" X_Y_Z="-16.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="41" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0W" X_Y_Z="-16.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0U" X_Y_Z="-16 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0U" X_Y_Z="-16 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="42" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0U" X_Y_Z="-16 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0S" X_Y_Z="-15.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0S" X_Y_Z="-15.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="43" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0S" X_Y_Z="-15.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0Q" X_Y_Z="-14.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0Q" X_Y_Z="-14.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="44" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0Q" X_Y_Z="-14.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0O" X_Y_Z="-13.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0O" X_Y_Z="-13.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="45" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0O" X_Y_Z="-13.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0M" X_Y_Z="-12.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0M" X_Y_Z="-12.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="46" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0M" X_Y_Z="-12.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0K" X_Y_Z="-12 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0K" X_Y_Z="-12 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="47" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0K" X_Y_Z="-12 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0I" X_Y_Z="-11.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0I" X_Y_Z="-11.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="48" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0I" X_Y_Z="-11.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0G" X_Y_Z="-10.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0G" X_Y_Z="-10.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="49" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0G" X_Y_Z="-10.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0E" X_Y_Z="-9.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0E" X_Y_Z="-9.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="50" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0E" X_Y_Z="-9.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0C" X_Y_Z="-8.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0C" X_Y_Z="-8.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="51" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0C" X_Y_Z="-8.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0A" X_Y_Z="-8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0A" X_Y_Z="-8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="52" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0A" X_Y_Z="-8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS08" X_Y_Z="-7.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG08" X_Y_Z="-7.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="53" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW08" X_Y_Z="-7.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS06" X_Y_Z="-6.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG06" X_Y_Z="-6.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="54" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW06" X_Y_Z="-6.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS04" X_Y_Z="-5.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG04" X_Y_Z="-5.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="55" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW04" X_Y_Z="-5.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS02" X_Y_Z="-4.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG02" X_Y_Z="-4.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="56" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW02" X_Y_Z="-4.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS00" X_Y_Z="-4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG00" X_Y_Z="-4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="57" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW00" X_Y_Z="-4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2S" X_Y_Z="-3.2 26.0453 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2S" X_Y_Z="-3.2 26.0453 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="58" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2S" X_Y_Z="-3.2 26.0453 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2S" X_Y_Z="-3.2 -26.0453 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2S" X_Y_Z="-3.2 -26.0453 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="58" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2S" X_Y_Z="-3.2 -26.0453 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2V" X_Y_Z="-2.4 26.471 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2V" X_Y_Z="-2.4 26.471 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="59" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2V" X_Y_Z="-2.4 26.471 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2V" X_Y_Z="-2.4 -26.471 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2V" X_Y_Z="-2.4 -26.471 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="59" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2V" X_Y_Z="-2.4 -26.471 -0.5" rot="90 0 0" />
     <posXYZ volume="KS31" X_Y_Z="-1.6 26.755 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG31" X_Y_Z="-1.6 26.755 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="60" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW31" X_Y_Z="-1.6 26.755 -0.5" rot="90 0 0" />
     <posXYZ volume="KS31" X_Y_Z="-1.6 -26.755 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG31" X_Y_Z="-1.6 -26.755 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="60" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW31" X_Y_Z="-1.6 -26.755 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2Z" X_Y_Z="-0.8 26.7677 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2Z" X_Y_Z="-0.8 26.7677 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="61" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2Z" X_Y_Z="-0.8 26.7677 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2Z" X_Y_Z="-0.8 -26.7677 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2Z" X_Y_Z="-0.8 -26.7677 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="61" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2Z" X_Y_Z="-0.8 -26.7677 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2X" X_Y_Z="0 26.7741 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2X" X_Y_Z="0 26.7741 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="62" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2X" X_Y_Z="0 26.7741 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2X" X_Y_Z="0 -26.7741 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2X" X_Y_Z="0 -26.7741 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="62" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2X" X_Y_Z="0 -26.7741 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2Z" X_Y_Z="0.8 26.7677 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2Z" X_Y_Z="0.8 26.7677 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="63" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2Z" X_Y_Z="0.8 26.7677 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2Z" X_Y_Z="0.8 -26.7677 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2Z" X_Y_Z="0.8 -26.7677 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="63" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2Z" X_Y_Z="0.8 -26.7677 -0.5" rot="90 0 0" />
     <posXYZ volume="KS31" X_Y_Z="1.6 26.755 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG31" X_Y_Z="1.6 26.755 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="64" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW31" X_Y_Z="1.6 26.755 -0.5" rot="90 0 0" />
     <posXYZ volume="KS31" X_Y_Z="1.6 -26.755 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG31" X_Y_Z="1.6 -26.755 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="64" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW31" X_Y_Z="1.6 -26.755 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2V" X_Y_Z="2.4 26.471 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2V" X_Y_Z="2.4 26.471 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="65" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2V" X_Y_Z="2.4 26.471 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2V" X_Y_Z="2.4 -26.471 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2V" X_Y_Z="2.4 -26.471 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="65" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2V" X_Y_Z="2.4 -26.471 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2S" X_Y_Z="3.2 26.0453 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2S" X_Y_Z="3.2 26.0453 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="66" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2S" X_Y_Z="3.2 26.0453 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2S" X_Y_Z="3.2 -26.0453 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2S" X_Y_Z="3.2 -26.0453 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="66" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2S" X_Y_Z="3.2 -26.0453 -0.5" rot="90 0 0" />
     <posXYZ volume="KS00" X_Y_Z="4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG00" X_Y_Z="4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="67" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW00" X_Y_Z="4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS02" X_Y_Z="4.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG02" X_Y_Z="4.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="68" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW02" X_Y_Z="4.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS04" X_Y_Z="5.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG04" X_Y_Z="5.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="69" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW04" X_Y_Z="5.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS06" X_Y_Z="6.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG06" X_Y_Z="6.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="70" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW06" X_Y_Z="6.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS08" X_Y_Z="7.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG08" X_Y_Z="7.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="71" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW08" X_Y_Z="7.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0A" X_Y_Z="8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0A" X_Y_Z="8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="72" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0A" X_Y_Z="8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0C" X_Y_Z="8.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0C" X_Y_Z="8.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="73" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0C" X_Y_Z="8.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0E" X_Y_Z="9.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0E" X_Y_Z="9.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="74" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0E" X_Y_Z="9.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0G" X_Y_Z="10.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0G" X_Y_Z="10.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="75" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0G" X_Y_Z="10.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0I" X_Y_Z="11.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0I" X_Y_Z="11.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="76" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0I" X_Y_Z="11.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0K" X_Y_Z="12 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0K" X_Y_Z="12 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="77" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0K" X_Y_Z="12 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0M" X_Y_Z="12.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0M" X_Y_Z="12.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="78" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0M" X_Y_Z="12.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0O" X_Y_Z="13.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0O" X_Y_Z="13.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="79" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0O" X_Y_Z="13.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0Q" X_Y_Z="14.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0Q" X_Y_Z="14.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="80" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0Q" X_Y_Z="14.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0S" X_Y_Z="15.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0S" X_Y_Z="15.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="81" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0S" X_Y_Z="15.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0U" X_Y_Z="16 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0U" X_Y_Z="16 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="82" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0U" X_Y_Z="16 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0W" X_Y_Z="16.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0W" X_Y_Z="16.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="83" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0W" X_Y_Z="16.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS0Y" X_Y_Z="17.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG0Y" X_Y_Z="17.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="84" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0Y" X_Y_Z="17.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS10" X_Y_Z="18.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG10" X_Y_Z="18.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="85" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW10" X_Y_Z="18.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS12" X_Y_Z="19.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG12" X_Y_Z="19.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="86" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW12" X_Y_Z="19.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS14" X_Y_Z="20 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG14" X_Y_Z="20 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="87" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW14" X_Y_Z="20 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS16" X_Y_Z="20.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG16" X_Y_Z="20.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="88" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW16" X_Y_Z="20.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS18" X_Y_Z="21.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG18" X_Y_Z="21.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="89" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW18" X_Y_Z="21.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1A" X_Y_Z="22.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1A" X_Y_Z="22.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="90" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1A" X_Y_Z="22.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1C" X_Y_Z="23.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1C" X_Y_Z="23.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="91" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1C" X_Y_Z="23.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1E" X_Y_Z="24 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1E" X_Y_Z="24 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="92" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1E" X_Y_Z="24 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1G" X_Y_Z="24.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1G" X_Y_Z="24.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="93" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1G" X_Y_Z="24.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1I" X_Y_Z="25.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1I" X_Y_Z="25.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="94" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1I" X_Y_Z="25.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1K" X_Y_Z="26.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1K" X_Y_Z="26.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="95" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1K" X_Y_Z="26.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1M" X_Y_Z="27.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1M" X_Y_Z="27.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="96" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1M" X_Y_Z="27.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1O" X_Y_Z="28 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1O" X_Y_Z="28 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="97" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1O" X_Y_Z="28 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1Q" X_Y_Z="28.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1Q" X_Y_Z="28.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="98" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1Q" X_Y_Z="28.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1S" X_Y_Z="29.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1S" X_Y_Z="29.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="99" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1S" X_Y_Z="29.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1U" X_Y_Z="30.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1U" X_Y_Z="30.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="100" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1U" X_Y_Z="30.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1W" X_Y_Z="31.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1W" X_Y_Z="31.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="101" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1W" X_Y_Z="31.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS1Y" X_Y_Z="32 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG1Y" X_Y_Z="32 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="102" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1Y" X_Y_Z="32 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS20" X_Y_Z="32.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG20" X_Y_Z="32.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="103" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW20" X_Y_Z="32.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS22" X_Y_Z="33.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG22" X_Y_Z="33.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="104" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW22" X_Y_Z="33.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS24" X_Y_Z="34.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG24" X_Y_Z="34.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="105" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW24" X_Y_Z="34.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS26" X_Y_Z="35.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG26" X_Y_Z="35.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="106" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW26" X_Y_Z="35.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS28" X_Y_Z="36 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG28" X_Y_Z="36 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="107" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW28" X_Y_Z="36 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2A" X_Y_Z="36.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2A" X_Y_Z="36.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="108" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2A" X_Y_Z="36.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2C" X_Y_Z="37.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2C" X_Y_Z="37.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="109" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2C" X_Y_Z="37.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2E" X_Y_Z="38.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2E" X_Y_Z="38.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="110" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2E" X_Y_Z="38.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2G" X_Y_Z="39.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2G" X_Y_Z="39.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="111" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2G" X_Y_Z="39.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2I" X_Y_Z="40 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2I" X_Y_Z="40 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="112" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2I" X_Y_Z="40 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2K" X_Y_Z="40.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2K" X_Y_Z="40.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="113" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2K" X_Y_Z="40.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2M" X_Y_Z="41.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2M" X_Y_Z="41.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="114" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2M" X_Y_Z="41.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2O" X_Y_Z="42.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2O" X_Y_Z="42.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="115" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2O" X_Y_Z="42.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS2Q" X_Y_Z="43.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG2Q" X_Y_Z="43.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="116" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2Q" X_Y_Z="43.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS32" X_Y_Z="44 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG32" X_Y_Z="44 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="117" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW32" X_Y_Z="44 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS34" X_Y_Z="44.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG34" X_Y_Z="44.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="118" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW34" X_Y_Z="44.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS36" X_Y_Z="45.6 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG36" X_Y_Z="45.6 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="119" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW36" X_Y_Z="45.6 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS38" X_Y_Z="46.4 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG38" X_Y_Z="46.4 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="120" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW38" X_Y_Z="46.4 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS3A" X_Y_Z="47.2 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG3A" X_Y_Z="47.2 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="121" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3A" X_Y_Z="47.2 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS3C" X_Y_Z="48 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG3C" X_Y_Z="48 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="122" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3C" X_Y_Z="48 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS3E" X_Y_Z="48.8 0 -0.5" rot="90 0 0" />
+    <posXYZ volume="KG3E" X_Y_Z="48.8 0 -0.5" rot="90 0 0">
+      <layer value="2" /> <row value="123" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3E" X_Y_Z="48.8 0 -0.5" rot="90 0 0" />
     <posXYZ volume="KS3F" X_Y_Z="-49.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG3F" X_Y_Z="-49.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="1" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3F" X_Y_Z="-49.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS3D" X_Y_Z="-48.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG3D" X_Y_Z="-48.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="2" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3D" X_Y_Z="-48.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS3B" X_Y_Z="-47.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG3B" X_Y_Z="-47.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="3" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3B" X_Y_Z="-47.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS39" X_Y_Z="-46.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG39" X_Y_Z="-46.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="4" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW39" X_Y_Z="-46.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS37" X_Y_Z="-46 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG37" X_Y_Z="-46 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="5" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW37" X_Y_Z="-46 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS35" X_Y_Z="-45.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG35" X_Y_Z="-45.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="6" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW35" X_Y_Z="-45.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS33" X_Y_Z="-44.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG33" X_Y_Z="-44.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="7" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW33" X_Y_Z="-44.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2T" X_Y_Z="-43.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2T" X_Y_Z="-43.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="8" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2T" X_Y_Z="-43.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2P" X_Y_Z="-42.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2P" X_Y_Z="-42.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="9" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2P" X_Y_Z="-42.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2N" X_Y_Z="-42 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2N" X_Y_Z="-42 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="10" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2N" X_Y_Z="-42 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2L" X_Y_Z="-41.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2L" X_Y_Z="-41.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="11" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2L" X_Y_Z="-41.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2J" X_Y_Z="-40.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2J" X_Y_Z="-40.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="12" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2J" X_Y_Z="-40.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2H" X_Y_Z="-39.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2H" X_Y_Z="-39.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="13" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2H" X_Y_Z="-39.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2F" X_Y_Z="-38.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2F" X_Y_Z="-38.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="14" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2F" X_Y_Z="-38.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2D" X_Y_Z="-38 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2D" X_Y_Z="-38 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="15" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2D" X_Y_Z="-38 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2B" X_Y_Z="-37.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2B" X_Y_Z="-37.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="16" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2B" X_Y_Z="-37.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS29" X_Y_Z="-36.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG29" X_Y_Z="-36.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="17" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW29" X_Y_Z="-36.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS27" X_Y_Z="-35.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG27" X_Y_Z="-35.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="18" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW27" X_Y_Z="-35.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS25" X_Y_Z="-34.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG25" X_Y_Z="-34.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="19" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW25" X_Y_Z="-34.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS23" X_Y_Z="-34 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG23" X_Y_Z="-34 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="20" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW23" X_Y_Z="-34 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS21" X_Y_Z="-33.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG21" X_Y_Z="-33.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="21" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW21" X_Y_Z="-33.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1Z" X_Y_Z="-32.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1Z" X_Y_Z="-32.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="22" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1Z" X_Y_Z="-32.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1X" X_Y_Z="-31.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1X" X_Y_Z="-31.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="23" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1X" X_Y_Z="-31.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1V" X_Y_Z="-30.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1V" X_Y_Z="-30.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="24" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1V" X_Y_Z="-30.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1T" X_Y_Z="-30 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1T" X_Y_Z="-30 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="25" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1T" X_Y_Z="-30 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1R" X_Y_Z="-29.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1R" X_Y_Z="-29.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="26" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1R" X_Y_Z="-29.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1P" X_Y_Z="-28.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1P" X_Y_Z="-28.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="27" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1P" X_Y_Z="-28.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1N" X_Y_Z="-27.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1N" X_Y_Z="-27.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="28" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1N" X_Y_Z="-27.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1L" X_Y_Z="-26.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1L" X_Y_Z="-26.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="29" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1L" X_Y_Z="-26.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1J" X_Y_Z="-26 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1J" X_Y_Z="-26 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="30" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1J" X_Y_Z="-26 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1H" X_Y_Z="-25.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1H" X_Y_Z="-25.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="31" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1H" X_Y_Z="-25.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1F" X_Y_Z="-24.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1F" X_Y_Z="-24.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="32" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1F" X_Y_Z="-24.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1D" X_Y_Z="-23.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1D" X_Y_Z="-23.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="33" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1D" X_Y_Z="-23.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1B" X_Y_Z="-22.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1B" X_Y_Z="-22.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="34" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1B" X_Y_Z="-22.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS19" X_Y_Z="-22 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG19" X_Y_Z="-22 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="35" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW19" X_Y_Z="-22 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS17" X_Y_Z="-21.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG17" X_Y_Z="-21.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="36" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW17" X_Y_Z="-21.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS15" X_Y_Z="-20.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG15" X_Y_Z="-20.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="37" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW15" X_Y_Z="-20.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS13" X_Y_Z="-19.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG13" X_Y_Z="-19.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="38" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW13" X_Y_Z="-19.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS11" X_Y_Z="-18.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG11" X_Y_Z="-18.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="39" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW11" X_Y_Z="-18.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0Z" X_Y_Z="-18 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0Z" X_Y_Z="-18 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="40" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0Z" X_Y_Z="-18 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0X" X_Y_Z="-17.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0X" X_Y_Z="-17.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="41" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0X" X_Y_Z="-17.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0V" X_Y_Z="-16.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0V" X_Y_Z="-16.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="42" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0V" X_Y_Z="-16.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0T" X_Y_Z="-15.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0T" X_Y_Z="-15.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="43" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0T" X_Y_Z="-15.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0R" X_Y_Z="-14.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0R" X_Y_Z="-14.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="44" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0R" X_Y_Z="-14.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0P" X_Y_Z="-14 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0P" X_Y_Z="-14 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="45" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0P" X_Y_Z="-14 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0N" X_Y_Z="-13.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0N" X_Y_Z="-13.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="46" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0N" X_Y_Z="-13.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0L" X_Y_Z="-12.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0L" X_Y_Z="-12.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="47" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0L" X_Y_Z="-12.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0J" X_Y_Z="-11.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0J" X_Y_Z="-11.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="48" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0J" X_Y_Z="-11.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0H" X_Y_Z="-10.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0H" X_Y_Z="-10.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="49" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0H" X_Y_Z="-10.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0F" X_Y_Z="-10 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0F" X_Y_Z="-10 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="50" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0F" X_Y_Z="-10 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0D" X_Y_Z="-9.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0D" X_Y_Z="-9.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="51" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0D" X_Y_Z="-9.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0B" X_Y_Z="-8.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0B" X_Y_Z="-8.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="52" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0B" X_Y_Z="-8.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS09" X_Y_Z="-7.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG09" X_Y_Z="-7.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="53" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW09" X_Y_Z="-7.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS07" X_Y_Z="-6.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG07" X_Y_Z="-6.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="54" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW07" X_Y_Z="-6.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS05" X_Y_Z="-6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG05" X_Y_Z="-6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="55" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW05" X_Y_Z="-6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS03" X_Y_Z="-5.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG03" X_Y_Z="-5.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="56" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW03" X_Y_Z="-5.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS01" X_Y_Z="-4.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG01" X_Y_Z="-4.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="57" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW01" X_Y_Z="-4.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2R" X_Y_Z="-3.6 25.8301 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2R" X_Y_Z="-3.6 25.8301 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="58" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2R" X_Y_Z="-3.6 25.8301 0.5" rot="90 0 0" />
     <posXYZ volume="KS2R" X_Y_Z="-3.6 -25.8301 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2R" X_Y_Z="-3.6 -25.8301 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="58" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2R" X_Y_Z="-3.6 -25.8301 0.5" rot="90 0 0" />
     <posXYZ volume="KS2U" X_Y_Z="-2.8 26.2589 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2U" X_Y_Z="-2.8 26.2589 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="59" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2U" X_Y_Z="-2.8 26.2589 0.5" rot="90 0 0" />
     <posXYZ volume="KS2U" X_Y_Z="-2.8 -26.2589 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2U" X_Y_Z="-2.8 -26.2589 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="59" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2U" X_Y_Z="-2.8 -26.2589 0.5" rot="90 0 0" />
     <posXYZ volume="KS2W" X_Y_Z="-2 26.6814 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2W" X_Y_Z="-2 26.6814 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="60" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2W" X_Y_Z="-2 26.6814 0.5" rot="90 0 0" />
     <posXYZ volume="KS2W" X_Y_Z="-2 -26.6814 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2W" X_Y_Z="-2 -26.6814 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="60" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2W" X_Y_Z="-2 -26.6814 0.5" rot="90 0 0" />
     <posXYZ volume="KS30" X_Y_Z="-1.2 26.7621 0.5" rot="90 0 0" />
+    <posXYZ volume="KG30" X_Y_Z="-1.2 26.7621 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="61" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW30" X_Y_Z="-1.2 26.7621 0.5" rot="90 0 0" />
     <posXYZ volume="KS30" X_Y_Z="-1.2 -26.7621 0.5" rot="90 0 0" />
+    <posXYZ volume="KG30" X_Y_Z="-1.2 -26.7621 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="61" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW30" X_Y_Z="-1.2 -26.7621 0.5" rot="90 0 0" />
     <posXYZ volume="KS2Y" X_Y_Z="-0.4 26.7718 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2Y" X_Y_Z="-0.4 26.7718 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="62" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2Y" X_Y_Z="-0.4 26.7718 0.5" rot="90 0 0" />
     <posXYZ volume="KS2Y" X_Y_Z="-0.4 -26.7718 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2Y" X_Y_Z="-0.4 -26.7718 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="62" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2Y" X_Y_Z="-0.4 -26.7718 0.5" rot="90 0 0" />
     <posXYZ volume="KS2Y" X_Y_Z="0.4 26.7718 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2Y" X_Y_Z="0.4 26.7718 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="63" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2Y" X_Y_Z="0.4 26.7718 0.5" rot="90 0 0" />
     <posXYZ volume="KS2Y" X_Y_Z="0.4 -26.7718 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2Y" X_Y_Z="0.4 -26.7718 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="63" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2Y" X_Y_Z="0.4 -26.7718 0.5" rot="90 0 0" />
     <posXYZ volume="KS30" X_Y_Z="1.2 26.7621 0.5" rot="90 0 0" />
+    <posXYZ volume="KG30" X_Y_Z="1.2 26.7621 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="64" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW30" X_Y_Z="1.2 26.7621 0.5" rot="90 0 0" />
     <posXYZ volume="KS30" X_Y_Z="1.2 -26.7621 0.5" rot="90 0 0" />
+    <posXYZ volume="KG30" X_Y_Z="1.2 -26.7621 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="64" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW30" X_Y_Z="1.2 -26.7621 0.5" rot="90 0 0" />
     <posXYZ volume="KS2W" X_Y_Z="2 26.6814 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2W" X_Y_Z="2 26.6814 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="65" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2W" X_Y_Z="2 26.6814 0.5" rot="90 0 0" />
     <posXYZ volume="KS2W" X_Y_Z="2 -26.6814 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2W" X_Y_Z="2 -26.6814 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="65" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2W" X_Y_Z="2 -26.6814 0.5" rot="90 0 0" />
     <posXYZ volume="KS2U" X_Y_Z="2.8 26.2589 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2U" X_Y_Z="2.8 26.2589 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="66" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2U" X_Y_Z="2.8 26.2589 0.5" rot="90 0 0" />
     <posXYZ volume="KS2U" X_Y_Z="2.8 -26.2589 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2U" X_Y_Z="2.8 -26.2589 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="66" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2U" X_Y_Z="2.8 -26.2589 0.5" rot="90 0 0" />
     <posXYZ volume="KS2R" X_Y_Z="3.6 25.8301 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2R" X_Y_Z="3.6 25.8301 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="67" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2R" X_Y_Z="3.6 25.8301 0.5" rot="90 0 0" />
     <posXYZ volume="KS2R" X_Y_Z="3.6 -25.8301 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2R" X_Y_Z="3.6 -25.8301 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="67" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2R" X_Y_Z="3.6 -25.8301 0.5" rot="90 0 0" />
     <posXYZ volume="KS01" X_Y_Z="4.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG01" X_Y_Z="4.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="68" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW01" X_Y_Z="4.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS03" X_Y_Z="5.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG03" X_Y_Z="5.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="69" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW03" X_Y_Z="5.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS05" X_Y_Z="6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG05" X_Y_Z="6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="70" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW05" X_Y_Z="6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS07" X_Y_Z="6.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG07" X_Y_Z="6.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="71" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW07" X_Y_Z="6.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS09" X_Y_Z="7.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG09" X_Y_Z="7.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="72" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW09" X_Y_Z="7.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0B" X_Y_Z="8.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0B" X_Y_Z="8.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="73" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0B" X_Y_Z="8.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0D" X_Y_Z="9.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0D" X_Y_Z="9.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="74" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0D" X_Y_Z="9.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0F" X_Y_Z="10 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0F" X_Y_Z="10 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="75" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0F" X_Y_Z="10 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0H" X_Y_Z="10.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0H" X_Y_Z="10.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="76" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0H" X_Y_Z="10.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0J" X_Y_Z="11.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0J" X_Y_Z="11.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="77" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0J" X_Y_Z="11.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0L" X_Y_Z="12.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0L" X_Y_Z="12.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="78" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0L" X_Y_Z="12.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0N" X_Y_Z="13.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0N" X_Y_Z="13.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="79" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0N" X_Y_Z="13.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0P" X_Y_Z="14 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0P" X_Y_Z="14 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="80" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0P" X_Y_Z="14 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0R" X_Y_Z="14.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0R" X_Y_Z="14.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="81" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0R" X_Y_Z="14.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0T" X_Y_Z="15.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0T" X_Y_Z="15.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="82" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0T" X_Y_Z="15.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0V" X_Y_Z="16.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0V" X_Y_Z="16.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="83" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0V" X_Y_Z="16.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0X" X_Y_Z="17.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0X" X_Y_Z="17.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="84" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0X" X_Y_Z="17.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS0Z" X_Y_Z="18 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG0Z" X_Y_Z="18 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="85" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0Z" X_Y_Z="18 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS11" X_Y_Z="18.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG11" X_Y_Z="18.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="86" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW11" X_Y_Z="18.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS13" X_Y_Z="19.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG13" X_Y_Z="19.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="87" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW13" X_Y_Z="19.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS15" X_Y_Z="20.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG15" X_Y_Z="20.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="88" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW15" X_Y_Z="20.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS17" X_Y_Z="21.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG17" X_Y_Z="21.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="89" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW17" X_Y_Z="21.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS19" X_Y_Z="22 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG19" X_Y_Z="22 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="90" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW19" X_Y_Z="22 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1B" X_Y_Z="22.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1B" X_Y_Z="22.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="91" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1B" X_Y_Z="22.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1D" X_Y_Z="23.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1D" X_Y_Z="23.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="92" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1D" X_Y_Z="23.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1F" X_Y_Z="24.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1F" X_Y_Z="24.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="93" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1F" X_Y_Z="24.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1H" X_Y_Z="25.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1H" X_Y_Z="25.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="94" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1H" X_Y_Z="25.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1J" X_Y_Z="26 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1J" X_Y_Z="26 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="95" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1J" X_Y_Z="26 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1L" X_Y_Z="26.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1L" X_Y_Z="26.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="96" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1L" X_Y_Z="26.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1N" X_Y_Z="27.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1N" X_Y_Z="27.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="97" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1N" X_Y_Z="27.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1P" X_Y_Z="28.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1P" X_Y_Z="28.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="98" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1P" X_Y_Z="28.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1R" X_Y_Z="29.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1R" X_Y_Z="29.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="99" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1R" X_Y_Z="29.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1T" X_Y_Z="30 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1T" X_Y_Z="30 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="100" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1T" X_Y_Z="30 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1V" X_Y_Z="30.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1V" X_Y_Z="30.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="101" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1V" X_Y_Z="30.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1X" X_Y_Z="31.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1X" X_Y_Z="31.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="102" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1X" X_Y_Z="31.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS1Z" X_Y_Z="32.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG1Z" X_Y_Z="32.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="103" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1Z" X_Y_Z="32.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS21" X_Y_Z="33.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG21" X_Y_Z="33.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="104" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW21" X_Y_Z="33.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS23" X_Y_Z="34 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG23" X_Y_Z="34 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="105" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW23" X_Y_Z="34 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS25" X_Y_Z="34.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG25" X_Y_Z="34.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="106" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW25" X_Y_Z="34.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS27" X_Y_Z="35.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG27" X_Y_Z="35.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="107" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW27" X_Y_Z="35.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS29" X_Y_Z="36.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG29" X_Y_Z="36.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="108" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW29" X_Y_Z="36.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2B" X_Y_Z="37.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2B" X_Y_Z="37.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="109" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2B" X_Y_Z="37.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2D" X_Y_Z="38 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2D" X_Y_Z="38 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="110" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2D" X_Y_Z="38 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2F" X_Y_Z="38.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2F" X_Y_Z="38.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="111" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2F" X_Y_Z="38.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2H" X_Y_Z="39.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2H" X_Y_Z="39.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="112" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2H" X_Y_Z="39.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2J" X_Y_Z="40.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2J" X_Y_Z="40.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="113" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2J" X_Y_Z="40.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2L" X_Y_Z="41.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2L" X_Y_Z="41.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="114" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2L" X_Y_Z="41.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2N" X_Y_Z="42 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2N" X_Y_Z="42 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="115" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2N" X_Y_Z="42 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2P" X_Y_Z="42.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2P" X_Y_Z="42.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="116" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2P" X_Y_Z="42.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS2T" X_Y_Z="43.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG2T" X_Y_Z="43.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="117" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2T" X_Y_Z="43.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS33" X_Y_Z="44.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG33" X_Y_Z="44.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="118" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW33" X_Y_Z="44.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS35" X_Y_Z="45.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG35" X_Y_Z="45.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="119" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW35" X_Y_Z="45.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS37" X_Y_Z="46 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG37" X_Y_Z="46 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="120" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW37" X_Y_Z="46 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS39" X_Y_Z="46.8 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG39" X_Y_Z="46.8 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="121" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW39" X_Y_Z="46.8 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS3B" X_Y_Z="47.6 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG3B" X_Y_Z="47.6 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="122" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3B" X_Y_Z="47.6 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS3D" X_Y_Z="48.4 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG3D" X_Y_Z="48.4 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="123" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3D" X_Y_Z="48.4 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS3F" X_Y_Z="49.2 0 0.5" rot="90 0 0" />
+    <posXYZ volume="KG3F" X_Y_Z="49.2 0 0.5" rot="90 0 0">
+      <layer value="3" /> <row value="124" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3F" X_Y_Z="49.2 0 0.5" rot="90 0 0" />
     <posXYZ volume="KS3E" X_Y_Z="-48.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG3E" X_Y_Z="-48.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="1" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3E" X_Y_Z="-48.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS3C" X_Y_Z="-48 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG3C" X_Y_Z="-48 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="2" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3C" X_Y_Z="-48 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS3A" X_Y_Z="-47.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG3A" X_Y_Z="-47.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="3" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3A" X_Y_Z="-47.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS38" X_Y_Z="-46.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG38" X_Y_Z="-46.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="4" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW38" X_Y_Z="-46.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS36" X_Y_Z="-45.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG36" X_Y_Z="-45.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="5" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW36" X_Y_Z="-45.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS34" X_Y_Z="-44.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG34" X_Y_Z="-44.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="6" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW34" X_Y_Z="-44.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS32" X_Y_Z="-44 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG32" X_Y_Z="-44 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="7" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW32" X_Y_Z="-44 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2Q" X_Y_Z="-43.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2Q" X_Y_Z="-43.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="8" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2Q" X_Y_Z="-43.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2O" X_Y_Z="-42.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2O" X_Y_Z="-42.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="9" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2O" X_Y_Z="-42.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2M" X_Y_Z="-41.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2M" X_Y_Z="-41.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="10" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2M" X_Y_Z="-41.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2K" X_Y_Z="-40.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2K" X_Y_Z="-40.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="11" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2K" X_Y_Z="-40.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2I" X_Y_Z="-40 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2I" X_Y_Z="-40 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="12" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2I" X_Y_Z="-40 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2G" X_Y_Z="-39.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2G" X_Y_Z="-39.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="13" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2G" X_Y_Z="-39.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2E" X_Y_Z="-38.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2E" X_Y_Z="-38.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="14" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2E" X_Y_Z="-38.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2C" X_Y_Z="-37.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2C" X_Y_Z="-37.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="15" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2C" X_Y_Z="-37.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2A" X_Y_Z="-36.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2A" X_Y_Z="-36.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="16" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2A" X_Y_Z="-36.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS28" X_Y_Z="-36 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG28" X_Y_Z="-36 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="17" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW28" X_Y_Z="-36 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS26" X_Y_Z="-35.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG26" X_Y_Z="-35.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="18" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW26" X_Y_Z="-35.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS24" X_Y_Z="-34.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG24" X_Y_Z="-34.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="19" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW24" X_Y_Z="-34.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS22" X_Y_Z="-33.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG22" X_Y_Z="-33.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="20" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW22" X_Y_Z="-33.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS20" X_Y_Z="-32.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG20" X_Y_Z="-32.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="21" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW20" X_Y_Z="-32.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1Y" X_Y_Z="-32 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1Y" X_Y_Z="-32 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="22" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1Y" X_Y_Z="-32 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1W" X_Y_Z="-31.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1W" X_Y_Z="-31.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="23" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1W" X_Y_Z="-31.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1U" X_Y_Z="-30.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1U" X_Y_Z="-30.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="24" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1U" X_Y_Z="-30.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1S" X_Y_Z="-29.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1S" X_Y_Z="-29.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="25" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1S" X_Y_Z="-29.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1Q" X_Y_Z="-28.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1Q" X_Y_Z="-28.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="26" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1Q" X_Y_Z="-28.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1O" X_Y_Z="-28 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1O" X_Y_Z="-28 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="27" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1O" X_Y_Z="-28 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1M" X_Y_Z="-27.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1M" X_Y_Z="-27.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="28" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1M" X_Y_Z="-27.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1K" X_Y_Z="-26.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1K" X_Y_Z="-26.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="29" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1K" X_Y_Z="-26.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1I" X_Y_Z="-25.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1I" X_Y_Z="-25.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="30" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1I" X_Y_Z="-25.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1G" X_Y_Z="-24.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1G" X_Y_Z="-24.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="31" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1G" X_Y_Z="-24.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1E" X_Y_Z="-24 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1E" X_Y_Z="-24 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="32" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1E" X_Y_Z="-24 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1C" X_Y_Z="-23.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1C" X_Y_Z="-23.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="33" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1C" X_Y_Z="-23.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1A" X_Y_Z="-22.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1A" X_Y_Z="-22.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="34" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1A" X_Y_Z="-22.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS18" X_Y_Z="-21.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG18" X_Y_Z="-21.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="35" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW18" X_Y_Z="-21.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS16" X_Y_Z="-20.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG16" X_Y_Z="-20.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="36" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW16" X_Y_Z="-20.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS14" X_Y_Z="-20 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG14" X_Y_Z="-20 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="37" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW14" X_Y_Z="-20 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS12" X_Y_Z="-19.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG12" X_Y_Z="-19.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="38" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW12" X_Y_Z="-19.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS10" X_Y_Z="-18.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG10" X_Y_Z="-18.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="39" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW10" X_Y_Z="-18.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0Y" X_Y_Z="-17.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0Y" X_Y_Z="-17.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="40" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0Y" X_Y_Z="-17.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0W" X_Y_Z="-16.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0W" X_Y_Z="-16.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="41" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0W" X_Y_Z="-16.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0U" X_Y_Z="-16 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0U" X_Y_Z="-16 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="42" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0U" X_Y_Z="-16 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0S" X_Y_Z="-15.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0S" X_Y_Z="-15.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="43" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0S" X_Y_Z="-15.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0Q" X_Y_Z="-14.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0Q" X_Y_Z="-14.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="44" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0Q" X_Y_Z="-14.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0O" X_Y_Z="-13.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0O" X_Y_Z="-13.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="45" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0O" X_Y_Z="-13.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0M" X_Y_Z="-12.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0M" X_Y_Z="-12.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="46" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0M" X_Y_Z="-12.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0K" X_Y_Z="-12 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0K" X_Y_Z="-12 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="47" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0K" X_Y_Z="-12 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0I" X_Y_Z="-11.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0I" X_Y_Z="-11.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="48" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0I" X_Y_Z="-11.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0G" X_Y_Z="-10.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0G" X_Y_Z="-10.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="49" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0G" X_Y_Z="-10.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0E" X_Y_Z="-9.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0E" X_Y_Z="-9.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="50" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0E" X_Y_Z="-9.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0C" X_Y_Z="-8.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0C" X_Y_Z="-8.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="51" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0C" X_Y_Z="-8.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0A" X_Y_Z="-8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0A" X_Y_Z="-8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="52" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0A" X_Y_Z="-8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS08" X_Y_Z="-7.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG08" X_Y_Z="-7.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="53" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW08" X_Y_Z="-7.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS06" X_Y_Z="-6.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG06" X_Y_Z="-6.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="54" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW06" X_Y_Z="-6.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS04" X_Y_Z="-5.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG04" X_Y_Z="-5.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="55" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW04" X_Y_Z="-5.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS02" X_Y_Z="-4.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG02" X_Y_Z="-4.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="56" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW02" X_Y_Z="-4.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS00" X_Y_Z="-4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG00" X_Y_Z="-4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="57" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW00" X_Y_Z="-4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2S" X_Y_Z="-3.2 26.0453 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2S" X_Y_Z="-3.2 26.0453 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="58" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2S" X_Y_Z="-3.2 26.0453 1.5" rot="90 0 0" />
     <posXYZ volume="KS2S" X_Y_Z="-3.2 -26.0453 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2S" X_Y_Z="-3.2 -26.0453 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="58" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2S" X_Y_Z="-3.2 -26.0453 1.5" rot="90 0 0" />
     <posXYZ volume="KS2V" X_Y_Z="-2.4 26.471 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2V" X_Y_Z="-2.4 26.471 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="59" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2V" X_Y_Z="-2.4 26.471 1.5" rot="90 0 0" />
     <posXYZ volume="KS2V" X_Y_Z="-2.4 -26.471 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2V" X_Y_Z="-2.4 -26.471 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="59" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2V" X_Y_Z="-2.4 -26.471 1.5" rot="90 0 0" />
     <posXYZ volume="KS31" X_Y_Z="-1.6 26.755 1.5" rot="90 0 0" />
+    <posXYZ volume="KG31" X_Y_Z="-1.6 26.755 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="60" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW31" X_Y_Z="-1.6 26.755 1.5" rot="90 0 0" />
     <posXYZ volume="KS31" X_Y_Z="-1.6 -26.755 1.5" rot="90 0 0" />
+    <posXYZ volume="KG31" X_Y_Z="-1.6 -26.755 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="60" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW31" X_Y_Z="-1.6 -26.755 1.5" rot="90 0 0" />
     <posXYZ volume="KS2Z" X_Y_Z="-0.8 26.7677 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2Z" X_Y_Z="-0.8 26.7677 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="61" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2Z" X_Y_Z="-0.8 26.7677 1.5" rot="90 0 0" />
     <posXYZ volume="KS2Z" X_Y_Z="-0.8 -26.7677 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2Z" X_Y_Z="-0.8 -26.7677 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="61" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2Z" X_Y_Z="-0.8 -26.7677 1.5" rot="90 0 0" />
     <posXYZ volume="KS2X" X_Y_Z="0 26.7741 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2X" X_Y_Z="0 26.7741 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="62" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2X" X_Y_Z="0 26.7741 1.5" rot="90 0 0" />
     <posXYZ volume="KS2X" X_Y_Z="0 -26.7741 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2X" X_Y_Z="0 -26.7741 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="62" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2X" X_Y_Z="0 -26.7741 1.5" rot="90 0 0" />
     <posXYZ volume="KS2Z" X_Y_Z="0.8 26.7677 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2Z" X_Y_Z="0.8 26.7677 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="63" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2Z" X_Y_Z="0.8 26.7677 1.5" rot="90 0 0" />
     <posXYZ volume="KS2Z" X_Y_Z="0.8 -26.7677 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2Z" X_Y_Z="0.8 -26.7677 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="63" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2Z" X_Y_Z="0.8 -26.7677 1.5" rot="90 0 0" />
     <posXYZ volume="KS31" X_Y_Z="1.6 26.755 1.5" rot="90 0 0" />
+    <posXYZ volume="KG31" X_Y_Z="1.6 26.755 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="64" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW31" X_Y_Z="1.6 26.755 1.5" rot="90 0 0" />
     <posXYZ volume="KS31" X_Y_Z="1.6 -26.755 1.5" rot="90 0 0" />
+    <posXYZ volume="KG31" X_Y_Z="1.6 -26.755 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="64" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW31" X_Y_Z="1.6 -26.755 1.5" rot="90 0 0" />
     <posXYZ volume="KS2V" X_Y_Z="2.4 26.471 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2V" X_Y_Z="2.4 26.471 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="65" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2V" X_Y_Z="2.4 26.471 1.5" rot="90 0 0" />
     <posXYZ volume="KS2V" X_Y_Z="2.4 -26.471 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2V" X_Y_Z="2.4 -26.471 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="65" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2V" X_Y_Z="2.4 -26.471 1.5" rot="90 0 0" />
     <posXYZ volume="KS2S" X_Y_Z="3.2 26.0453 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2S" X_Y_Z="3.2 26.0453 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="66" /> <column value="1" />
+    </posXYZ>
+    <posXYZ volume="KW2S" X_Y_Z="3.2 26.0453 1.5" rot="90 0 0" />
     <posXYZ volume="KS2S" X_Y_Z="3.2 -26.0453 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2S" X_Y_Z="3.2 -26.0453 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="66" /> <column value="2" />
+    </posXYZ>
+    <posXYZ volume="KW2S" X_Y_Z="3.2 -26.0453 1.5" rot="90 0 0" />
     <posXYZ volume="KS00" X_Y_Z="4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG00" X_Y_Z="4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="67" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW00" X_Y_Z="4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS02" X_Y_Z="4.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG02" X_Y_Z="4.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="68" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW02" X_Y_Z="4.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS04" X_Y_Z="5.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG04" X_Y_Z="5.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="69" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW04" X_Y_Z="5.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS06" X_Y_Z="6.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG06" X_Y_Z="6.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="70" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW06" X_Y_Z="6.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS08" X_Y_Z="7.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG08" X_Y_Z="7.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="71" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW08" X_Y_Z="7.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0A" X_Y_Z="8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0A" X_Y_Z="8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="72" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0A" X_Y_Z="8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0C" X_Y_Z="8.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0C" X_Y_Z="8.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="73" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0C" X_Y_Z="8.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0E" X_Y_Z="9.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0E" X_Y_Z="9.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="74" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0E" X_Y_Z="9.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0G" X_Y_Z="10.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0G" X_Y_Z="10.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="75" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0G" X_Y_Z="10.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0I" X_Y_Z="11.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0I" X_Y_Z="11.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="76" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0I" X_Y_Z="11.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0K" X_Y_Z="12 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0K" X_Y_Z="12 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="77" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0K" X_Y_Z="12 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0M" X_Y_Z="12.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0M" X_Y_Z="12.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="78" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0M" X_Y_Z="12.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0O" X_Y_Z="13.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0O" X_Y_Z="13.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="79" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0O" X_Y_Z="13.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0Q" X_Y_Z="14.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0Q" X_Y_Z="14.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="80" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0Q" X_Y_Z="14.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0S" X_Y_Z="15.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0S" X_Y_Z="15.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="81" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0S" X_Y_Z="15.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0U" X_Y_Z="16 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0U" X_Y_Z="16 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="82" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0U" X_Y_Z="16 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0W" X_Y_Z="16.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0W" X_Y_Z="16.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="83" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0W" X_Y_Z="16.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS0Y" X_Y_Z="17.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG0Y" X_Y_Z="17.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="84" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW0Y" X_Y_Z="17.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS10" X_Y_Z="18.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG10" X_Y_Z="18.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="85" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW10" X_Y_Z="18.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS12" X_Y_Z="19.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG12" X_Y_Z="19.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="86" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW12" X_Y_Z="19.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS14" X_Y_Z="20 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG14" X_Y_Z="20 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="87" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW14" X_Y_Z="20 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS16" X_Y_Z="20.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG16" X_Y_Z="20.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="88" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW16" X_Y_Z="20.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS18" X_Y_Z="21.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG18" X_Y_Z="21.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="89" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW18" X_Y_Z="21.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1A" X_Y_Z="22.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1A" X_Y_Z="22.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="90" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1A" X_Y_Z="22.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1C" X_Y_Z="23.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1C" X_Y_Z="23.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="91" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1C" X_Y_Z="23.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1E" X_Y_Z="24 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1E" X_Y_Z="24 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="92" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1E" X_Y_Z="24 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1G" X_Y_Z="24.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1G" X_Y_Z="24.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="93" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1G" X_Y_Z="24.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1I" X_Y_Z="25.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1I" X_Y_Z="25.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="94" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1I" X_Y_Z="25.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1K" X_Y_Z="26.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1K" X_Y_Z="26.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="95" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1K" X_Y_Z="26.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1M" X_Y_Z="27.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1M" X_Y_Z="27.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="96" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1M" X_Y_Z="27.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1O" X_Y_Z="28 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1O" X_Y_Z="28 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="97" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1O" X_Y_Z="28 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1Q" X_Y_Z="28.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1Q" X_Y_Z="28.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="98" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1Q" X_Y_Z="28.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1S" X_Y_Z="29.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1S" X_Y_Z="29.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="99" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1S" X_Y_Z="29.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1U" X_Y_Z="30.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1U" X_Y_Z="30.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="100" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1U" X_Y_Z="30.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1W" X_Y_Z="31.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1W" X_Y_Z="31.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="101" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1W" X_Y_Z="31.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS1Y" X_Y_Z="32 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG1Y" X_Y_Z="32 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="102" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW1Y" X_Y_Z="32 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS20" X_Y_Z="32.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG20" X_Y_Z="32.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="103" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW20" X_Y_Z="32.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS22" X_Y_Z="33.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG22" X_Y_Z="33.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="104" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW22" X_Y_Z="33.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS24" X_Y_Z="34.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG24" X_Y_Z="34.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="105" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW24" X_Y_Z="34.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS26" X_Y_Z="35.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG26" X_Y_Z="35.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="106" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW26" X_Y_Z="35.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS28" X_Y_Z="36 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG28" X_Y_Z="36 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="107" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW28" X_Y_Z="36 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2A" X_Y_Z="36.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2A" X_Y_Z="36.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="108" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2A" X_Y_Z="36.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2C" X_Y_Z="37.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2C" X_Y_Z="37.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="109" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2C" X_Y_Z="37.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2E" X_Y_Z="38.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2E" X_Y_Z="38.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="110" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2E" X_Y_Z="38.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2G" X_Y_Z="39.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2G" X_Y_Z="39.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="111" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2G" X_Y_Z="39.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2I" X_Y_Z="40 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2I" X_Y_Z="40 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="112" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2I" X_Y_Z="40 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2K" X_Y_Z="40.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2K" X_Y_Z="40.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="113" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2K" X_Y_Z="40.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2M" X_Y_Z="41.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2M" X_Y_Z="41.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="114" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2M" X_Y_Z="41.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2O" X_Y_Z="42.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2O" X_Y_Z="42.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="115" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2O" X_Y_Z="42.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS2Q" X_Y_Z="43.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG2Q" X_Y_Z="43.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="116" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW2Q" X_Y_Z="43.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS32" X_Y_Z="44 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG32" X_Y_Z="44 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="117" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW32" X_Y_Z="44 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS34" X_Y_Z="44.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG34" X_Y_Z="44.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="118" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW34" X_Y_Z="44.8 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS36" X_Y_Z="45.6 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG36" X_Y_Z="45.6 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="119" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW36" X_Y_Z="45.6 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS38" X_Y_Z="46.4 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG38" X_Y_Z="46.4 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="120" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW38" X_Y_Z="46.4 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS3A" X_Y_Z="47.2 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG3A" X_Y_Z="47.2 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="121" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3A" X_Y_Z="47.2 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS3C" X_Y_Z="48 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG3C" X_Y_Z="48 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="122" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3C" X_Y_Z="48 0 1.5" rot="90 0 0" />
     <posXYZ volume="KS3E" X_Y_Z="48.8 0 1.5" rot="90 0 0" />
+    <posXYZ volume="KG3E" X_Y_Z="48.8 0 1.5" rot="90 0 0">
+      <layer value="4" /> <row value="123" /> <column value="0" />
+    </posXYZ>
+    <posXYZ volume="KW3E" X_Y_Z="48.8 0 1.5" rot="90 0 0" />
   </composition>
 
-  <tubs name="KS00" Rio_Z="0.3973 0.3999 99.612" material="Mylar" />
-  <tubs name="KS01" Rio_Z="0.3973 0.3999 99.538" material="Mylar" />
-  <tubs name="KS02" Rio_Z="0.3973 0.3999 99.4576" material="Mylar" />
-  <tubs name="KS03" Rio_Z="0.3973 0.3999 99.3708" material="Mylar" />
-  <tubs name="KS04" Rio_Z="0.3973 0.3999 99.2772" material="Mylar" />
-  <tubs name="KS05" Rio_Z="0.3973 0.3999 99.1774" material="Mylar" />
-  <tubs name="KS06" Rio_Z="0.3973 0.3999 99.0708" material="Mylar" />
-  <tubs name="KS07" Rio_Z="0.3973 0.3999 98.9576" material="Mylar" />
-  <tubs name="KS08" Rio_Z="0.3973 0.3999 98.838" material="Mylar" />
-  <tubs name="KS09" Rio_Z="0.3973 0.3999 98.7116" material="Mylar" />
-  <tubs name="KS0A" Rio_Z="0.3973 0.3999 98.5786" material="Mylar" />
-  <tubs name="KS0B" Rio_Z="0.3973 0.3999 98.439" material="Mylar" />
-  <tubs name="KS0C" Rio_Z="0.3973 0.3999 98.2926" material="Mylar" />
-  <tubs name="KS0D" Rio_Z="0.3973 0.3999 98.1394" material="Mylar" />
-  <tubs name="KS0E" Rio_Z="0.3973 0.3999 97.9794" material="Mylar" />
-  <tubs name="KS0F" Rio_Z="0.3973 0.3999 97.8128" material="Mylar" />
-  <tubs name="KS0G" Rio_Z="0.3973 0.3999 97.6392" material="Mylar" />
-  <tubs name="KS0H" Rio_Z="0.3973 0.3999 97.4588" material="Mylar" />
-  <tubs name="KS0I" Rio_Z="0.3973 0.3999 97.2714" material="Mylar" />
-  <tubs name="KS0J" Rio_Z="0.3973 0.3999 97.0772" material="Mylar" />
-  <tubs name="KS0K" Rio_Z="0.3973 0.3999 96.876" material="Mylar" />
-  <tubs name="KS0L" Rio_Z="0.3973 0.3999 96.6676" material="Mylar" />
-  <tubs name="KS0M" Rio_Z="0.3973 0.3999 96.4522" material="Mylar" />
-  <tubs name="KS0N" Rio_Z="0.3973 0.3999 96.2296" material="Mylar" />
-  <tubs name="KS0O" Rio_Z="0.3973 0.3999 96" material="Mylar" />
-  <tubs name="KS0P" Rio_Z="0.3973 0.3999 95.763" material="Mylar" />
-  <tubs name="KS0Q" Rio_Z="0.3973 0.3999 95.5186" material="Mylar" />
-  <tubs name="KS0R" Rio_Z="0.3973 0.3999 95.2672" material="Mylar" />
-  <tubs name="KS0S" Rio_Z="0.3973 0.3999 95.0082" material="Mylar" />
-  <tubs name="KS0T" Rio_Z="0.3973 0.3999 94.7416" material="Mylar" />
-  <tubs name="KS0U" Rio_Z="0.3973 0.3999 94.4676" material="Mylar" />
-  <tubs name="KS0V" Rio_Z="0.3973 0.3999 94.186" material="Mylar" />
-  <tubs name="KS0W" Rio_Z="0.3973 0.3999 93.8968" material="Mylar" />
-  <tubs name="KS0X" Rio_Z="0.3973 0.3999 93.6" material="Mylar" />
-  <tubs name="KS0Y" Rio_Z="0.3973 0.3999 93.2952" material="Mylar" />
-  <tubs name="KS0Z" Rio_Z="0.3973 0.3999 92.9824" material="Mylar" />
-  <tubs name="KS10" Rio_Z="0.3973 0.3999 92.6618" material="Mylar" />
-  <tubs name="KS11" Rio_Z="0.3973 0.3999 92.3332" material="Mylar" />
-  <tubs name="KS12" Rio_Z="0.3973 0.3999 91.9964" material="Mylar" />
-  <tubs name="KS13" Rio_Z="0.3973 0.3999 91.6514" material="Mylar" />
-  <tubs name="KS14" Rio_Z="0.3973 0.3999 91.298" material="Mylar" />
-  <tubs name="KS15" Rio_Z="0.3973 0.3999 90.9364" material="Mylar" />
-  <tubs name="KS16" Rio_Z="0.3973 0.3999 90.5662" material="Mylar" />
-  <tubs name="KS17" Rio_Z="0.3973 0.3999 90.1872" material="Mylar" />
-  <tubs name="KS18" Rio_Z="0.3973 0.3999 89.7996" material="Mylar" />
-  <tubs name="KS19" Rio_Z="0.3973 0.3999 89.4032" material="Mylar" />
-  <tubs name="KS1A" Rio_Z="0.3973 0.3999 88.9978" material="Mylar" />
-  <tubs name="KS1B" Rio_Z="0.3973 0.3999 88.5834" material="Mylar" />
-  <tubs name="KS1C" Rio_Z="0.3973 0.3999 88.1598" material="Mylar" />
-  <tubs name="KS1D" Rio_Z="0.3973 0.3999 87.7268" material="Mylar" />
-  <tubs name="KS1E" Rio_Z="0.3973 0.3999 87.2842" material="Mylar" />
-  <tubs name="KS1F" Rio_Z="0.3973 0.3999 86.8322" material="Mylar" />
-  <tubs name="KS1G" Rio_Z="0.3973 0.3999 86.3702" material="Mylar" />
-  <tubs name="KS1H" Rio_Z="0.3973 0.3999 85.8984" material="Mylar" />
-  <tubs name="KS1I" Rio_Z="0.3973 0.3999 85.4166" material="Mylar" />
-  <tubs name="KS1J" Rio_Z="0.3973 0.3999 84.9244" material="Mylar" />
-  <tubs name="KS1K" Rio_Z="0.3973 0.3999 84.4216" material="Mylar" />
-  <tubs name="KS1L" Rio_Z="0.3973 0.3999 83.9084" material="Mylar" />
-  <tubs name="KS1M" Rio_Z="0.3973 0.3999 83.3844" material="Mylar" />
-  <tubs name="KS1N" Rio_Z="0.3973 0.3999 82.8492" material="Mylar" />
-  <tubs name="KS1O" Rio_Z="0.3973 0.3999 82.3028" material="Mylar" />
-  <tubs name="KS1P" Rio_Z="0.3973 0.3999 81.7448" material="Mylar" />
-  <tubs name="KS1Q" Rio_Z="0.3973 0.3999 81.1752" material="Mylar" />
-  <tubs name="KS1R" Rio_Z="0.3973 0.3999 80.5936" material="Mylar" />
-  <tubs name="KS1S" Rio_Z="0.3973 0.3999 80" material="Mylar" />
-  <tubs name="KS1T" Rio_Z="0.3973 0.3999 79.3936" material="Mylar" />
-  <tubs name="KS1U" Rio_Z="0.3973 0.3999 78.7746" material="Mylar" />
-  <tubs name="KS1V" Rio_Z="0.3973 0.3999 78.1424" material="Mylar" />
-  <tubs name="KS1W" Rio_Z="0.3973 0.3999 77.4968" material="Mylar" />
-  <tubs name="KS1X" Rio_Z="0.3973 0.3999 76.8374" material="Mylar" />
-  <tubs name="KS1Y" Rio_Z="0.3973 0.3999 76.164" material="Mylar" />
-  <tubs name="KS1Z" Rio_Z="0.3973 0.3999 75.476" material="Mylar" />
-  <tubs name="KS20" Rio_Z="0.3973 0.3999 74.7732" material="Mylar" />
-  <tubs name="KS21" Rio_Z="0.3973 0.3999 74.055" material="Mylar" />
-  <tubs name="KS22" Rio_Z="0.3973 0.3999 73.3212" material="Mylar" />
-  <tubs name="KS23" Rio_Z="0.3973 0.3999 72.571" material="Mylar" />
-  <tubs name="KS24" Rio_Z="0.3973 0.3999 71.804" material="Mylar" />
-  <tubs name="KS25" Rio_Z="0.3973 0.3999 71.0198" material="Mylar" />
-  <tubs name="KS26" Rio_Z="0.3973 0.3999 70.2178" material="Mylar" />
-  <tubs name="KS27" Rio_Z="0.3973 0.3999 69.3974" material="Mylar" />
-  <tubs name="KS28" Rio_Z="0.3973 0.3999 68.5576" material="Mylar" />
-  <tubs name="KS29" Rio_Z="0.3973 0.3999 67.698" material="Mylar" />
-  <tubs name="KS2A" Rio_Z="0.3973 0.3999 66.8178" material="Mylar" />
-  <tubs name="KS2B" Rio_Z="0.3973 0.3999 65.9162" material="Mylar" />
-  <tubs name="KS2C" Rio_Z="0.3973 0.3999 64.9922" material="Mylar" />
-  <tubs name="KS2D" Rio_Z="0.3973 0.3999 64.0448" material="Mylar" />
-  <tubs name="KS2E" Rio_Z="0.3973 0.3999 63.0732" material="Mylar" />
-  <tubs name="KS2F" Rio_Z="0.3973 0.3999 62.076" material="Mylar" />
-  <tubs name="KS2G" Rio_Z="0.3973 0.3999 61.052" material="Mylar" />
-  <tubs name="KS2H" Rio_Z="0.3973 0.3999 60" material="Mylar" />
-  <tubs name="KS2I" Rio_Z="0.3973 0.3999 58.9182" material="Mylar" />
-  <tubs name="KS2J" Rio_Z="0.3973 0.3999 57.805" material="Mylar" />
-  <tubs name="KS2K" Rio_Z="0.3973 0.3999 56.6588" material="Mylar" />
-  <tubs name="KS2L" Rio_Z="0.3973 0.3999 55.4774" material="Mylar" />
-  <tubs name="KS2M" Rio_Z="0.3973 0.3999 54.2586" material="Mylar" />
-  <tubs name="KS2N" Rio_Z="0.3973 0.3999 52.9996" material="Mylar" />
-  <tubs name="KS2O" Rio_Z="0.3973 0.3999 51.6974" material="Mylar" />
-  <tubs name="KS2P" Rio_Z="0.3973 0.3999 50.349" material="Mylar" />
-  <tubs name="KS2Q" Rio_Z="0.3973 0.3999 48.9504" material="Mylar" />
-  <tubs name="KS2R" Rio_Z="0.3973 0.3999 48.0192" material="Mylar" />
-  <tubs name="KS2S" Rio_Z="0.3973 0.3999 47.6497" material="Mylar" />
-  <tubs name="KS2T" Rio_Z="0.3973 0.3999 47.4972" material="Mylar" />
-  <tubs name="KS2U" Rio_Z="0.3973 0.3999 47.2769" material="Mylar" />
-  <tubs name="KS2V" Rio_Z="0.3973 0.3999 46.901" material="Mylar" />
-  <tubs name="KS2W" Rio_Z="0.3973 0.3999 46.5218" material="Mylar" />
-  <tubs name="KS2X" Rio_Z="0.3973 0.3999 46.4483" material="Mylar" />
-  <tubs name="KS2Y" Rio_Z="0.3973 0.3999 46.4435" material="Mylar" />
-  <tubs name="KS2Z" Rio_Z="0.3973 0.3999 46.4355" material="Mylar" />
-  <tubs name="KS30" Rio_Z="0.3973 0.3999 46.4243" material="Mylar" />
-  <tubs name="KS31" Rio_Z="0.3973 0.3999 46.4099" material="Mylar" />
-  <tubs name="KS32" Rio_Z="0.3973 0.3999 45.9842" material="Mylar" />
-  <tubs name="KS33" Rio_Z="0.3973 0.3999 44.4054" material="Mylar" />
-  <tubs name="KS34" Rio_Z="0.3973 0.3999 42.7532" material="Mylar" />
-  <tubs name="KS35" Rio_Z="0.3973 0.3999 41.019" material="Mylar" />
-  <tubs name="KS36" Rio_Z="0.3973 0.3999 39.1918" material="Mylar" />
-  <tubs name="KS37" Rio_Z="0.3973 0.3999 37.258" material="Mylar" />
-  <tubs name="KS38" Rio_Z="0.3973 0.3999 35.2" material="Mylar" />
-  <tubs name="KS39" Rio_Z="0.3973 0.3999 32.9944" material="Mylar" />
-  <tubs name="KS3A" Rio_Z="0.3973 0.3999 30.6098" material="Mylar" />
-  <tubs name="KS3B" Rio_Z="0.3973 0.3999 28" material="Mylar" />
-  <tubs name="KS3C" Rio_Z="0.3973 0.3999 25.095" material="Mylar" />
-  <tubs name="KS3D" Rio_Z="0.3973 0.3999 21.777" material="Mylar" />
-  <tubs name="KS3E" Rio_Z="0.3973 0.3999 17.8168" material="Mylar" />
-  <tubs name="KS3F" Rio_Z="0.3973 0.3999 12.6236" material="Mylar" />
+  <tubs name="KS00" Rio_Z="0.3885 0.3999 99.612" material="CDCStrawMaterial" />
+  <tubs name="KG00" Rio_Z="0.001 0.3885 99.612" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW00" Rio_Z="0 0.001 99.612" material="Tungsten" />
+  <tubs name="KS01" Rio_Z="0.3885 0.3999 99.538" material="CDCStrawMaterial" />
+  <tubs name="KG01" Rio_Z="0.001 0.3885 99.538" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW01" Rio_Z="0 0.001 99.538" material="Tungsten" />
+  <tubs name="KS02" Rio_Z="0.3885 0.3999 99.4576" material="CDCStrawMaterial" />
+  <tubs name="KG02" Rio_Z="0.001 0.3885 99.4576" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW02" Rio_Z="0 0.001 99.4576" material="Tungsten" />
+  <tubs name="KS03" Rio_Z="0.3885 0.3999 99.3708" material="CDCStrawMaterial" />
+  <tubs name="KG03" Rio_Z="0.001 0.3885 99.3708" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW03" Rio_Z="0 0.001 99.3708" material="Tungsten" />
+  <tubs name="KS04" Rio_Z="0.3885 0.3999 99.2772" material="CDCStrawMaterial" />
+  <tubs name="KG04" Rio_Z="0.001 0.3885 99.2772" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW04" Rio_Z="0 0.001 99.2772" material="Tungsten" />
+  <tubs name="KS05" Rio_Z="0.3885 0.3999 99.1774" material="CDCStrawMaterial" />
+  <tubs name="KG05" Rio_Z="0.001 0.3885 99.1774" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW05" Rio_Z="0 0.001 99.1774" material="Tungsten" />
+  <tubs name="KS06" Rio_Z="0.3885 0.3999 99.0708" material="CDCStrawMaterial" />
+  <tubs name="KG06" Rio_Z="0.001 0.3885 99.0708" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW06" Rio_Z="0 0.001 99.0708" material="Tungsten" />
+  <tubs name="KS07" Rio_Z="0.3885 0.3999 98.9576" material="CDCStrawMaterial" />
+  <tubs name="KG07" Rio_Z="0.001 0.3885 98.9576" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW07" Rio_Z="0 0.001 98.9576" material="Tungsten" />
+  <tubs name="KS08" Rio_Z="0.3885 0.3999 98.838" material="CDCStrawMaterial" />
+  <tubs name="KG08" Rio_Z="0.001 0.3885 98.838" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW08" Rio_Z="0 0.001 98.838" material="Tungsten" />
+  <tubs name="KS09" Rio_Z="0.3885 0.3999 98.7116" material="CDCStrawMaterial" />
+  <tubs name="KG09" Rio_Z="0.001 0.3885 98.7116" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW09" Rio_Z="0 0.001 98.7116" material="Tungsten" />
+  <tubs name="KS0A" Rio_Z="0.3885 0.3999 98.5786" material="CDCStrawMaterial" />
+  <tubs name="KG0A" Rio_Z="0.001 0.3885 98.5786" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0A" Rio_Z="0 0.001 98.5786" material="Tungsten" />
+  <tubs name="KS0B" Rio_Z="0.3885 0.3999 98.439" material="CDCStrawMaterial" />
+  <tubs name="KG0B" Rio_Z="0.001 0.3885 98.439" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0B" Rio_Z="0 0.001 98.439" material="Tungsten" />
+  <tubs name="KS0C" Rio_Z="0.3885 0.3999 98.2926" material="CDCStrawMaterial" />
+  <tubs name="KG0C" Rio_Z="0.001 0.3885 98.2926" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0C" Rio_Z="0 0.001 98.2926" material="Tungsten" />
+  <tubs name="KS0D" Rio_Z="0.3885 0.3999 98.1394" material="CDCStrawMaterial" />
+  <tubs name="KG0D" Rio_Z="0.001 0.3885 98.1394" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0D" Rio_Z="0 0.001 98.1394" material="Tungsten" />
+  <tubs name="KS0E" Rio_Z="0.3885 0.3999 97.9794" material="CDCStrawMaterial" />
+  <tubs name="KG0E" Rio_Z="0.001 0.3885 97.9794" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0E" Rio_Z="0 0.001 97.9794" material="Tungsten" />
+  <tubs name="KS0F" Rio_Z="0.3885 0.3999 97.8128" material="CDCStrawMaterial" />
+  <tubs name="KG0F" Rio_Z="0.001 0.3885 97.8128" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0F" Rio_Z="0 0.001 97.8128" material="Tungsten" />
+  <tubs name="KS0G" Rio_Z="0.3885 0.3999 97.6392" material="CDCStrawMaterial" />
+  <tubs name="KG0G" Rio_Z="0.001 0.3885 97.6392" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0G" Rio_Z="0 0.001 97.6392" material="Tungsten" />
+  <tubs name="KS0H" Rio_Z="0.3885 0.3999 97.4588" material="CDCStrawMaterial" />
+  <tubs name="KG0H" Rio_Z="0.001 0.3885 97.4588" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0H" Rio_Z="0 0.001 97.4588" material="Tungsten" />
+  <tubs name="KS0I" Rio_Z="0.3885 0.3999 97.2714" material="CDCStrawMaterial" />
+  <tubs name="KG0I" Rio_Z="0.001 0.3885 97.2714" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0I" Rio_Z="0 0.001 97.2714" material="Tungsten" />
+  <tubs name="KS0J" Rio_Z="0.3885 0.3999 97.0772" material="CDCStrawMaterial" />
+  <tubs name="KG0J" Rio_Z="0.001 0.3885 97.0772" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0J" Rio_Z="0 0.001 97.0772" material="Tungsten" />
+  <tubs name="KS0K" Rio_Z="0.3885 0.3999 96.876" material="CDCStrawMaterial" />
+  <tubs name="KG0K" Rio_Z="0.001 0.3885 96.876" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0K" Rio_Z="0 0.001 96.876" material="Tungsten" />
+  <tubs name="KS0L" Rio_Z="0.3885 0.3999 96.6676" material="CDCStrawMaterial" />
+  <tubs name="KG0L" Rio_Z="0.001 0.3885 96.6676" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0L" Rio_Z="0 0.001 96.6676" material="Tungsten" />
+  <tubs name="KS0M" Rio_Z="0.3885 0.3999 96.4522" material="CDCStrawMaterial" />
+  <tubs name="KG0M" Rio_Z="0.001 0.3885 96.4522" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0M" Rio_Z="0 0.001 96.4522" material="Tungsten" />
+  <tubs name="KS0N" Rio_Z="0.3885 0.3999 96.2296" material="CDCStrawMaterial" />
+  <tubs name="KG0N" Rio_Z="0.001 0.3885 96.2296" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0N" Rio_Z="0 0.001 96.2296" material="Tungsten" />
+  <tubs name="KS0O" Rio_Z="0.3885 0.3999 96" material="CDCStrawMaterial" />
+  <tubs name="KG0O" Rio_Z="0.001 0.3885 96" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0O" Rio_Z="0 0.001 96" material="Tungsten" />
+  <tubs name="KS0P" Rio_Z="0.3885 0.3999 95.763" material="CDCStrawMaterial" />
+  <tubs name="KG0P" Rio_Z="0.001 0.3885 95.763" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0P" Rio_Z="0 0.001 95.763" material="Tungsten" />
+  <tubs name="KS0Q" Rio_Z="0.3885 0.3999 95.5186" material="CDCStrawMaterial" />
+  <tubs name="KG0Q" Rio_Z="0.001 0.3885 95.5186" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0Q" Rio_Z="0 0.001 95.5186" material="Tungsten" />
+  <tubs name="KS0R" Rio_Z="0.3885 0.3999 95.2672" material="CDCStrawMaterial" />
+  <tubs name="KG0R" Rio_Z="0.001 0.3885 95.2672" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0R" Rio_Z="0 0.001 95.2672" material="Tungsten" />
+  <tubs name="KS0S" Rio_Z="0.3885 0.3999 95.0082" material="CDCStrawMaterial" />
+  <tubs name="KG0S" Rio_Z="0.001 0.3885 95.0082" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0S" Rio_Z="0 0.001 95.0082" material="Tungsten" />
+  <tubs name="KS0T" Rio_Z="0.3885 0.3999 94.7416" material="CDCStrawMaterial" />
+  <tubs name="KG0T" Rio_Z="0.001 0.3885 94.7416" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0T" Rio_Z="0 0.001 94.7416" material="Tungsten" />
+  <tubs name="KS0U" Rio_Z="0.3885 0.3999 94.4676" material="CDCStrawMaterial" />
+  <tubs name="KG0U" Rio_Z="0.001 0.3885 94.4676" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0U" Rio_Z="0 0.001 94.4676" material="Tungsten" />
+  <tubs name="KS0V" Rio_Z="0.3885 0.3999 94.186" material="CDCStrawMaterial" />
+  <tubs name="KG0V" Rio_Z="0.001 0.3885 94.186" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0V" Rio_Z="0 0.001 94.186" material="Tungsten" />
+  <tubs name="KS0W" Rio_Z="0.3885 0.3999 93.8968" material="CDCStrawMaterial" />
+  <tubs name="KG0W" Rio_Z="0.001 0.3885 93.8968" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0W" Rio_Z="0 0.001 93.8968" material="Tungsten" />
+  <tubs name="KS0X" Rio_Z="0.3885 0.3999 93.6" material="CDCStrawMaterial" />
+  <tubs name="KG0X" Rio_Z="0.001 0.3885 93.6" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0X" Rio_Z="0 0.001 93.6" material="Tungsten" />
+  <tubs name="KS0Y" Rio_Z="0.3885 0.3999 93.2952" material="CDCStrawMaterial" />
+  <tubs name="KG0Y" Rio_Z="0.001 0.3885 93.2952" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0Y" Rio_Z="0 0.001 93.2952" material="Tungsten" />
+  <tubs name="KS0Z" Rio_Z="0.3885 0.3999 92.9824" material="CDCStrawMaterial" />
+  <tubs name="KG0Z" Rio_Z="0.001 0.3885 92.9824" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW0Z" Rio_Z="0 0.001 92.9824" material="Tungsten" />
+  <tubs name="KS10" Rio_Z="0.3885 0.3999 92.6618" material="CDCStrawMaterial" />
+  <tubs name="KG10" Rio_Z="0.001 0.3885 92.6618" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW10" Rio_Z="0 0.001 92.6618" material="Tungsten" />
+  <tubs name="KS11" Rio_Z="0.3885 0.3999 92.3332" material="CDCStrawMaterial" />
+  <tubs name="KG11" Rio_Z="0.001 0.3885 92.3332" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW11" Rio_Z="0 0.001 92.3332" material="Tungsten" />
+  <tubs name="KS12" Rio_Z="0.3885 0.3999 91.9964" material="CDCStrawMaterial" />
+  <tubs name="KG12" Rio_Z="0.001 0.3885 91.9964" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW12" Rio_Z="0 0.001 91.9964" material="Tungsten" />
+  <tubs name="KS13" Rio_Z="0.3885 0.3999 91.6514" material="CDCStrawMaterial" />
+  <tubs name="KG13" Rio_Z="0.001 0.3885 91.6514" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW13" Rio_Z="0 0.001 91.6514" material="Tungsten" />
+  <tubs name="KS14" Rio_Z="0.3885 0.3999 91.298" material="CDCStrawMaterial" />
+  <tubs name="KG14" Rio_Z="0.001 0.3885 91.298" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW14" Rio_Z="0 0.001 91.298" material="Tungsten" />
+  <tubs name="KS15" Rio_Z="0.3885 0.3999 90.9364" material="CDCStrawMaterial" />
+  <tubs name="KG15" Rio_Z="0.001 0.3885 90.9364" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW15" Rio_Z="0 0.001 90.9364" material="Tungsten" />
+  <tubs name="KS16" Rio_Z="0.3885 0.3999 90.5662" material="CDCStrawMaterial" />
+  <tubs name="KG16" Rio_Z="0.001 0.3885 90.5662" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW16" Rio_Z="0 0.001 90.5662" material="Tungsten" />
+  <tubs name="KS17" Rio_Z="0.3885 0.3999 90.1872" material="CDCStrawMaterial" />
+  <tubs name="KG17" Rio_Z="0.001 0.3885 90.1872" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW17" Rio_Z="0 0.001 90.1872" material="Tungsten" />
+  <tubs name="KS18" Rio_Z="0.3885 0.3999 89.7996" material="CDCStrawMaterial" />
+  <tubs name="KG18" Rio_Z="0.001 0.3885 89.7996" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW18" Rio_Z="0 0.001 89.7996" material="Tungsten" />
+  <tubs name="KS19" Rio_Z="0.3885 0.3999 89.4032" material="CDCStrawMaterial" />
+  <tubs name="KG19" Rio_Z="0.001 0.3885 89.4032" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW19" Rio_Z="0 0.001 89.4032" material="Tungsten" />
+  <tubs name="KS1A" Rio_Z="0.3885 0.3999 88.9978" material="CDCStrawMaterial" />
+  <tubs name="KG1A" Rio_Z="0.001 0.3885 88.9978" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1A" Rio_Z="0 0.001 88.9978" material="Tungsten" />
+  <tubs name="KS1B" Rio_Z="0.3885 0.3999 88.5834" material="CDCStrawMaterial" />
+  <tubs name="KG1B" Rio_Z="0.001 0.3885 88.5834" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1B" Rio_Z="0 0.001 88.5834" material="Tungsten" />
+  <tubs name="KS1C" Rio_Z="0.3885 0.3999 88.1598" material="CDCStrawMaterial" />
+  <tubs name="KG1C" Rio_Z="0.001 0.3885 88.1598" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1C" Rio_Z="0 0.001 88.1598" material="Tungsten" />
+  <tubs name="KS1D" Rio_Z="0.3885 0.3999 87.7268" material="CDCStrawMaterial" />
+  <tubs name="KG1D" Rio_Z="0.001 0.3885 87.7268" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1D" Rio_Z="0 0.001 87.7268" material="Tungsten" />
+  <tubs name="KS1E" Rio_Z="0.3885 0.3999 87.2842" material="CDCStrawMaterial" />
+  <tubs name="KG1E" Rio_Z="0.001 0.3885 87.2842" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1E" Rio_Z="0 0.001 87.2842" material="Tungsten" />
+  <tubs name="KS1F" Rio_Z="0.3885 0.3999 86.8322" material="CDCStrawMaterial" />
+  <tubs name="KG1F" Rio_Z="0.001 0.3885 86.8322" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1F" Rio_Z="0 0.001 86.8322" material="Tungsten" />
+  <tubs name="KS1G" Rio_Z="0.3885 0.3999 86.3702" material="CDCStrawMaterial" />
+  <tubs name="KG1G" Rio_Z="0.001 0.3885 86.3702" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1G" Rio_Z="0 0.001 86.3702" material="Tungsten" />
+  <tubs name="KS1H" Rio_Z="0.3885 0.3999 85.8984" material="CDCStrawMaterial" />
+  <tubs name="KG1H" Rio_Z="0.001 0.3885 85.8984" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1H" Rio_Z="0 0.001 85.8984" material="Tungsten" />
+  <tubs name="KS1I" Rio_Z="0.3885 0.3999 85.4166" material="CDCStrawMaterial" />
+  <tubs name="KG1I" Rio_Z="0.001 0.3885 85.4166" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1I" Rio_Z="0 0.001 85.4166" material="Tungsten" />
+  <tubs name="KS1J" Rio_Z="0.3885 0.3999 84.9244" material="CDCStrawMaterial" />
+  <tubs name="KG1J" Rio_Z="0.001 0.3885 84.9244" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1J" Rio_Z="0 0.001 84.9244" material="Tungsten" />
+  <tubs name="KS1K" Rio_Z="0.3885 0.3999 84.4216" material="CDCStrawMaterial" />
+  <tubs name="KG1K" Rio_Z="0.001 0.3885 84.4216" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1K" Rio_Z="0 0.001 84.4216" material="Tungsten" />
+  <tubs name="KS1L" Rio_Z="0.3885 0.3999 83.9084" material="CDCStrawMaterial" />
+  <tubs name="KG1L" Rio_Z="0.001 0.3885 83.9084" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1L" Rio_Z="0 0.001 83.9084" material="Tungsten" />
+  <tubs name="KS1M" Rio_Z="0.3885 0.3999 83.3844" material="CDCStrawMaterial" />
+  <tubs name="KG1M" Rio_Z="0.001 0.3885 83.3844" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1M" Rio_Z="0 0.001 83.3844" material="Tungsten" />
+  <tubs name="KS1N" Rio_Z="0.3885 0.3999 82.8492" material="CDCStrawMaterial" />
+  <tubs name="KG1N" Rio_Z="0.001 0.3885 82.8492" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1N" Rio_Z="0 0.001 82.8492" material="Tungsten" />
+  <tubs name="KS1O" Rio_Z="0.3885 0.3999 82.3028" material="CDCStrawMaterial" />
+  <tubs name="KG1O" Rio_Z="0.001 0.3885 82.3028" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1O" Rio_Z="0 0.001 82.3028" material="Tungsten" />
+  <tubs name="KS1P" Rio_Z="0.3885 0.3999 81.7448" material="CDCStrawMaterial" />
+  <tubs name="KG1P" Rio_Z="0.001 0.3885 81.7448" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1P" Rio_Z="0 0.001 81.7448" material="Tungsten" />
+  <tubs name="KS1Q" Rio_Z="0.3885 0.3999 81.1752" material="CDCStrawMaterial" />
+  <tubs name="KG1Q" Rio_Z="0.001 0.3885 81.1752" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1Q" Rio_Z="0 0.001 81.1752" material="Tungsten" />
+  <tubs name="KS1R" Rio_Z="0.3885 0.3999 80.5936" material="CDCStrawMaterial" />
+  <tubs name="KG1R" Rio_Z="0.001 0.3885 80.5936" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1R" Rio_Z="0 0.001 80.5936" material="Tungsten" />
+  <tubs name="KS1S" Rio_Z="0.3885 0.3999 80" material="CDCStrawMaterial" />
+  <tubs name="KG1S" Rio_Z="0.001 0.3885 80" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1S" Rio_Z="0 0.001 80" material="Tungsten" />
+  <tubs name="KS1T" Rio_Z="0.3885 0.3999 79.3936" material="CDCStrawMaterial" />
+  <tubs name="KG1T" Rio_Z="0.001 0.3885 79.3936" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1T" Rio_Z="0 0.001 79.3936" material="Tungsten" />
+  <tubs name="KS1U" Rio_Z="0.3885 0.3999 78.7746" material="CDCStrawMaterial" />
+  <tubs name="KG1U" Rio_Z="0.001 0.3885 78.7746" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1U" Rio_Z="0 0.001 78.7746" material="Tungsten" />
+  <tubs name="KS1V" Rio_Z="0.3885 0.3999 78.1424" material="CDCStrawMaterial" />
+  <tubs name="KG1V" Rio_Z="0.001 0.3885 78.1424" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1V" Rio_Z="0 0.001 78.1424" material="Tungsten" />
+  <tubs name="KS1W" Rio_Z="0.3885 0.3999 77.4968" material="CDCStrawMaterial" />
+  <tubs name="KG1W" Rio_Z="0.001 0.3885 77.4968" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1W" Rio_Z="0 0.001 77.4968" material="Tungsten" />
+  <tubs name="KS1X" Rio_Z="0.3885 0.3999 76.8374" material="CDCStrawMaterial" />
+  <tubs name="KG1X" Rio_Z="0.001 0.3885 76.8374" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1X" Rio_Z="0 0.001 76.8374" material="Tungsten" />
+  <tubs name="KS1Y" Rio_Z="0.3885 0.3999 76.164" material="CDCStrawMaterial" />
+  <tubs name="KG1Y" Rio_Z="0.001 0.3885 76.164" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1Y" Rio_Z="0 0.001 76.164" material="Tungsten" />
+  <tubs name="KS1Z" Rio_Z="0.3885 0.3999 75.476" material="CDCStrawMaterial" />
+  <tubs name="KG1Z" Rio_Z="0.001 0.3885 75.476" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW1Z" Rio_Z="0 0.001 75.476" material="Tungsten" />
+  <tubs name="KS20" Rio_Z="0.3885 0.3999 74.7732" material="CDCStrawMaterial" />
+  <tubs name="KG20" Rio_Z="0.001 0.3885 74.7732" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW20" Rio_Z="0 0.001 74.7732" material="Tungsten" />
+  <tubs name="KS21" Rio_Z="0.3885 0.3999 74.055" material="CDCStrawMaterial" />
+  <tubs name="KG21" Rio_Z="0.001 0.3885 74.055" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW21" Rio_Z="0 0.001 74.055" material="Tungsten" />
+  <tubs name="KS22" Rio_Z="0.3885 0.3999 73.3212" material="CDCStrawMaterial" />
+  <tubs name="KG22" Rio_Z="0.001 0.3885 73.3212" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW22" Rio_Z="0 0.001 73.3212" material="Tungsten" />
+  <tubs name="KS23" Rio_Z="0.3885 0.3999 72.571" material="CDCStrawMaterial" />
+  <tubs name="KG23" Rio_Z="0.001 0.3885 72.571" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW23" Rio_Z="0 0.001 72.571" material="Tungsten" />
+  <tubs name="KS24" Rio_Z="0.3885 0.3999 71.804" material="CDCStrawMaterial" />
+  <tubs name="KG24" Rio_Z="0.001 0.3885 71.804" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW24" Rio_Z="0 0.001 71.804" material="Tungsten" />
+  <tubs name="KS25" Rio_Z="0.3885 0.3999 71.0198" material="CDCStrawMaterial" />
+  <tubs name="KG25" Rio_Z="0.001 0.3885 71.0198" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW25" Rio_Z="0 0.001 71.0198" material="Tungsten" />
+  <tubs name="KS26" Rio_Z="0.3885 0.3999 70.2178" material="CDCStrawMaterial" />
+  <tubs name="KG26" Rio_Z="0.001 0.3885 70.2178" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW26" Rio_Z="0 0.001 70.2178" material="Tungsten" />
+  <tubs name="KS27" Rio_Z="0.3885 0.3999 69.3974" material="CDCStrawMaterial" />
+  <tubs name="KG27" Rio_Z="0.001 0.3885 69.3974" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW27" Rio_Z="0 0.001 69.3974" material="Tungsten" />
+  <tubs name="KS28" Rio_Z="0.3885 0.3999 68.5576" material="CDCStrawMaterial" />
+  <tubs name="KG28" Rio_Z="0.001 0.3885 68.5576" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW28" Rio_Z="0 0.001 68.5576" material="Tungsten" />
+  <tubs name="KS29" Rio_Z="0.3885 0.3999 67.698" material="CDCStrawMaterial" />
+  <tubs name="KG29" Rio_Z="0.001 0.3885 67.698" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW29" Rio_Z="0 0.001 67.698" material="Tungsten" />
+  <tubs name="KS2A" Rio_Z="0.3885 0.3999 66.8178" material="CDCStrawMaterial" />
+  <tubs name="KG2A" Rio_Z="0.001 0.3885 66.8178" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2A" Rio_Z="0 0.001 66.8178" material="Tungsten" />
+  <tubs name="KS2B" Rio_Z="0.3885 0.3999 65.9162" material="CDCStrawMaterial" />
+  <tubs name="KG2B" Rio_Z="0.001 0.3885 65.9162" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2B" Rio_Z="0 0.001 65.9162" material="Tungsten" />
+  <tubs name="KS2C" Rio_Z="0.3885 0.3999 64.9922" material="CDCStrawMaterial" />
+  <tubs name="KG2C" Rio_Z="0.001 0.3885 64.9922" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2C" Rio_Z="0 0.001 64.9922" material="Tungsten" />
+  <tubs name="KS2D" Rio_Z="0.3885 0.3999 64.0448" material="CDCStrawMaterial" />
+  <tubs name="KG2D" Rio_Z="0.001 0.3885 64.0448" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2D" Rio_Z="0 0.001 64.0448" material="Tungsten" />
+  <tubs name="KS2E" Rio_Z="0.3885 0.3999 63.0732" material="CDCStrawMaterial" />
+  <tubs name="KG2E" Rio_Z="0.001 0.3885 63.0732" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2E" Rio_Z="0 0.001 63.0732" material="Tungsten" />
+  <tubs name="KS2F" Rio_Z="0.3885 0.3999 62.076" material="CDCStrawMaterial" />
+  <tubs name="KG2F" Rio_Z="0.001 0.3885 62.076" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2F" Rio_Z="0 0.001 62.076" material="Tungsten" />
+  <tubs name="KS2G" Rio_Z="0.3885 0.3999 61.052" material="CDCStrawMaterial" />
+  <tubs name="KG2G" Rio_Z="0.001 0.3885 61.052" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2G" Rio_Z="0 0.001 61.052" material="Tungsten" />
+  <tubs name="KS2H" Rio_Z="0.3885 0.3999 60" material="CDCStrawMaterial" />
+  <tubs name="KG2H" Rio_Z="0.001 0.3885 60" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2H" Rio_Z="0 0.001 60" material="Tungsten" />
+  <tubs name="KS2I" Rio_Z="0.3885 0.3999 58.9182" material="CDCStrawMaterial" />
+  <tubs name="KG2I" Rio_Z="0.001 0.3885 58.9182" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2I" Rio_Z="0 0.001 58.9182" material="Tungsten" />
+  <tubs name="KS2J" Rio_Z="0.3885 0.3999 57.805" material="CDCStrawMaterial" />
+  <tubs name="KG2J" Rio_Z="0.001 0.3885 57.805" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2J" Rio_Z="0 0.001 57.805" material="Tungsten" />
+  <tubs name="KS2K" Rio_Z="0.3885 0.3999 56.6588" material="CDCStrawMaterial" />
+  <tubs name="KG2K" Rio_Z="0.001 0.3885 56.6588" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2K" Rio_Z="0 0.001 56.6588" material="Tungsten" />
+  <tubs name="KS2L" Rio_Z="0.3885 0.3999 55.4774" material="CDCStrawMaterial" />
+  <tubs name="KG2L" Rio_Z="0.001 0.3885 55.4774" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2L" Rio_Z="0 0.001 55.4774" material="Tungsten" />
+  <tubs name="KS2M" Rio_Z="0.3885 0.3999 54.2586" material="CDCStrawMaterial" />
+  <tubs name="KG2M" Rio_Z="0.001 0.3885 54.2586" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2M" Rio_Z="0 0.001 54.2586" material="Tungsten" />
+  <tubs name="KS2N" Rio_Z="0.3885 0.3999 52.9996" material="CDCStrawMaterial" />
+  <tubs name="KG2N" Rio_Z="0.001 0.3885 52.9996" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2N" Rio_Z="0 0.001 52.9996" material="Tungsten" />
+  <tubs name="KS2O" Rio_Z="0.3885 0.3999 51.6974" material="CDCStrawMaterial" />
+  <tubs name="KG2O" Rio_Z="0.001 0.3885 51.6974" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2O" Rio_Z="0 0.001 51.6974" material="Tungsten" />
+  <tubs name="KS2P" Rio_Z="0.3885 0.3999 50.349" material="CDCStrawMaterial" />
+  <tubs name="KG2P" Rio_Z="0.001 0.3885 50.349" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2P" Rio_Z="0 0.001 50.349" material="Tungsten" />
+  <tubs name="KS2Q" Rio_Z="0.3885 0.3999 48.9504" material="CDCStrawMaterial" />
+  <tubs name="KG2Q" Rio_Z="0.001 0.3885 48.9504" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2Q" Rio_Z="0 0.001 48.9504" material="Tungsten" />
+  <tubs name="KS2R" Rio_Z="0.3885 0.3999 48.0192" material="CDCStrawMaterial" />
+  <tubs name="KG2R" Rio_Z="0.001 0.3885 48.0192" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2R" Rio_Z="0 0.001 48.0192" material="Tungsten" />
+  <tubs name="KS2S" Rio_Z="0.3885 0.3999 47.6497" material="CDCStrawMaterial" />
+  <tubs name="KG2S" Rio_Z="0.001 0.3885 47.6497" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2S" Rio_Z="0 0.001 47.6497" material="Tungsten" />
+  <tubs name="KS2T" Rio_Z="0.3885 0.3999 47.4972" material="CDCStrawMaterial" />
+  <tubs name="KG2T" Rio_Z="0.001 0.3885 47.4972" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2T" Rio_Z="0 0.001 47.4972" material="Tungsten" />
+  <tubs name="KS2U" Rio_Z="0.3885 0.3999 47.2769" material="CDCStrawMaterial" />
+  <tubs name="KG2U" Rio_Z="0.001 0.3885 47.2769" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2U" Rio_Z="0 0.001 47.2769" material="Tungsten" />
+  <tubs name="KS2V" Rio_Z="0.3885 0.3999 46.901" material="CDCStrawMaterial" />
+  <tubs name="KG2V" Rio_Z="0.001 0.3885 46.901" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2V" Rio_Z="0 0.001 46.901" material="Tungsten" />
+  <tubs name="KS2W" Rio_Z="0.3885 0.3999 46.5218" material="CDCStrawMaterial" />
+  <tubs name="KG2W" Rio_Z="0.001 0.3885 46.5218" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2W" Rio_Z="0 0.001 46.5218" material="Tungsten" />
+  <tubs name="KS2X" Rio_Z="0.3885 0.3999 46.4483" material="CDCStrawMaterial" />
+  <tubs name="KG2X" Rio_Z="0.001 0.3885 46.4483" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2X" Rio_Z="0 0.001 46.4483" material="Tungsten" />
+  <tubs name="KS2Y" Rio_Z="0.3885 0.3999 46.4435" material="CDCStrawMaterial" />
+  <tubs name="KG2Y" Rio_Z="0.001 0.3885 46.4435" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2Y" Rio_Z="0 0.001 46.4435" material="Tungsten" />
+  <tubs name="KS2Z" Rio_Z="0.3885 0.3999 46.4355" material="CDCStrawMaterial" />
+  <tubs name="KG2Z" Rio_Z="0.001 0.3885 46.4355" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW2Z" Rio_Z="0 0.001 46.4355" material="Tungsten" />
+  <tubs name="KS30" Rio_Z="0.3885 0.3999 46.4243" material="CDCStrawMaterial" />
+  <tubs name="KG30" Rio_Z="0.001 0.3885 46.4243" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW30" Rio_Z="0 0.001 46.4243" material="Tungsten" />
+  <tubs name="KS31" Rio_Z="0.3885 0.3999 46.4099" material="CDCStrawMaterial" />
+  <tubs name="KG31" Rio_Z="0.001 0.3885 46.4099" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW31" Rio_Z="0 0.001 46.4099" material="Tungsten" />
+  <tubs name="KS32" Rio_Z="0.3885 0.3999 45.9842" material="CDCStrawMaterial" />
+  <tubs name="KG32" Rio_Z="0.001 0.3885 45.9842" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW32" Rio_Z="0 0.001 45.9842" material="Tungsten" />
+  <tubs name="KS33" Rio_Z="0.3885 0.3999 44.4054" material="CDCStrawMaterial" />
+  <tubs name="KG33" Rio_Z="0.001 0.3885 44.4054" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW33" Rio_Z="0 0.001 44.4054" material="Tungsten" />
+  <tubs name="KS34" Rio_Z="0.3885 0.3999 42.7532" material="CDCStrawMaterial" />
+  <tubs name="KG34" Rio_Z="0.001 0.3885 42.7532" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW34" Rio_Z="0 0.001 42.7532" material="Tungsten" />
+  <tubs name="KS35" Rio_Z="0.3885 0.3999 41.019" material="CDCStrawMaterial" />
+  <tubs name="KG35" Rio_Z="0.001 0.3885 41.019" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW35" Rio_Z="0 0.001 41.019" material="Tungsten" />
+  <tubs name="KS36" Rio_Z="0.3885 0.3999 39.1918" material="CDCStrawMaterial" />
+  <tubs name="KG36" Rio_Z="0.001 0.3885 39.1918" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW36" Rio_Z="0 0.001 39.1918" material="Tungsten" />
+  <tubs name="KS37" Rio_Z="0.3885 0.3999 37.258" material="CDCStrawMaterial" />
+  <tubs name="KG37" Rio_Z="0.001 0.3885 37.258" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW37" Rio_Z="0 0.001 37.258" material="Tungsten" />
+  <tubs name="KS38" Rio_Z="0.3885 0.3999 35.2" material="CDCStrawMaterial" />
+  <tubs name="KG38" Rio_Z="0.001 0.3885 35.2" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW38" Rio_Z="0 0.001 35.2" material="Tungsten" />
+  <tubs name="KS39" Rio_Z="0.3885 0.3999 32.9944" material="CDCStrawMaterial" />
+  <tubs name="KG39" Rio_Z="0.001 0.3885 32.9944" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW39" Rio_Z="0 0.001 32.9944" material="Tungsten" />
+  <tubs name="KS3A" Rio_Z="0.3885 0.3999 30.6098" material="CDCStrawMaterial" />
+  <tubs name="KG3A" Rio_Z="0.001 0.3885 30.6098" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW3A" Rio_Z="0 0.001 30.6098" material="Tungsten" />
+  <tubs name="KS3B" Rio_Z="0.3885 0.3999 28" material="CDCStrawMaterial" />
+  <tubs name="KG3B" Rio_Z="0.001 0.3885 28" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW3B" Rio_Z="0 0.001 28" material="Tungsten" />
+  <tubs name="KS3C" Rio_Z="0.3885 0.3999 25.095" material="CDCStrawMaterial" />
+  <tubs name="KG3C" Rio_Z="0.001 0.3885 25.095" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW3C" Rio_Z="0 0.001 25.095" material="Tungsten" />
+  <tubs name="KS3D" Rio_Z="0.3885 0.3999 21.777" material="CDCStrawMaterial" />
+  <tubs name="KG3D" Rio_Z="0.001 0.3885 21.777" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW3D" Rio_Z="0 0.001 21.777" material="Tungsten" />
+  <tubs name="KS3E" Rio_Z="0.3885 0.3999 17.8168" material="CDCStrawMaterial" />
+  <tubs name="KG3E" Rio_Z="0.001 0.3885 17.8168" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW3E" Rio_Z="0 0.001 17.8168" material="Tungsten" />
+  <tubs name="KS3F" Rio_Z="0.3885 0.3999 12.6236" material="CDCStrawMaterial" />
+  <tubs name="KG3F" Rio_Z="0.001 0.3885 12.6236" material="CDchamberGas" sensitive="true" />
+  <tubs name="KW3F" Rio_Z="0 0.001 12.6236" material="Tungsten" />
 
   <tubs name="KFT1" Rio_Z="3.52 50.5 5" material="Air" comment="Mother volume for flux monitor tracker straws (ring: the beam pipe passes through)" />
   <tubs name="KFT2" Rio_Z="3.52 50.5 5" material="Air" comment="Mother volume for flux monitor tracker straws (ring: the beam pipe passes through)" />
