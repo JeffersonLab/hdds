@@ -52,13 +52,9 @@
     <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
     <real name="density" value="1.728" unit="g/cm^3"/>
   </composite>
-  <composite name="Aluminum_x072">
+  <composite name="Aluminum_x066">
     <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
-    <real name="density" value="1.944" unit="g/cm^3"/>
-  </composite>
-  <composite name="Aluminum_x074">
-    <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
-    <real name="density" value="1.998" unit="g/cm^3"/>
+    <real name="density" value="1.782" unit="g/cm^3"/>
   </composite>
   <composite name="Aluminum_x076">
     <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
@@ -68,6 +64,10 @@
     <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
     <real name="density" value="2.268" unit="g/cm^3"/>
   </composite>
+  <composite name="Aluminum_x088">
+    <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
+    <real name="density" value="2.376" unit="g/cm^3"/>
+  </composite>
   <composite name="Aluminum_x090">
     <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
     <real name="density" value="2.43" unit="g/cm^3"/>
@@ -75,6 +75,14 @@
   <composite name="Aluminum_x094">
     <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
     <real name="density" value="2.538" unit="g/cm^3"/>
+  </composite>
+  <composite name="Aluminum_x114">
+    <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
+    <real name="density" value="3.078" unit="g/cm^3"/>
+  </composite>
+  <composite name="Aluminum_x170">
+    <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
+    <real name="density" value="4.59" unit="g/cm^3"/>
   </composite>
   <composite name="Bronze_x078">
     <addmaterial material="Bronze"> <fractionmass fraction="1.0"/> </addmaterial>
@@ -103,6 +111,10 @@
   <composite name="Copper_x096">
     <addmaterial material="Copper"> <fractionmass fraction="1.0"/> </addmaterial>
     <real name="density" value="8.602" unit="g/cm^3"/>
+  </composite>
+  <composite name="Iron_x104">
+    <addmaterial material="Iron"> <fractionmass fraction="1.0"/> </addmaterial>
+    <real name="density" value="8.185" unit="g/cm^3"/>
   </composite>
   <composite name="StainlessSteel_x002">
     <addmaterial material="StainlessSteel"> <fractionmass fraction="1.0"/> </addmaterial>

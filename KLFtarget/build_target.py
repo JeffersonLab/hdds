@@ -15,10 +15,11 @@ Inputs: pcons_local.json (CAD r-z sections, made by profile.py) and
 """
 import json
 import math
+import os
 import sys
 
-sys.path.insert(0, '/home/claude/klf-geometry/lh2tgt-hdds')
 from profile import pcon_volume   # noqa: E402
+import pconfit                    # noqa: E402
 
 SCR = '/scratch/klf-geometry/lh2tgt/'
 CAD = json.load(open(SCR + 'pcons_local.json'))
@@ -36,23 +37,14 @@ def zl(zcad_mm):
     return zcad_mm / 10 + ZOFF
 
 
-def simplify(planes, tol=0.005):
-    """drop planes whose rmin and rmax are within tol (cm) of the straight
-    line through their neighbours (never drops the two planes of a step)."""
-    P = [list(p) for p in planes]
-    while True:
-        best, bi = None, None
-        for k in range(1, len(P) - 1):
-            p0, p1, p2 = P[k - 1], P[k], P[k + 1]
-            if p1[0] - p0[0] < 1e-9 or p2[0] - p1[0] < 1e-9:
-                continue
-            t = (p1[0] - p0[0]) / (p2[0] - p0[0])
-            e = max(abs(p0[j] + t * (p2[j] - p0[j]) - p1[j]) for j in (1, 2))
-            if e < tol and (best is None or e < best):
-                best, bi = e, k
-        if bi is None:
-            return [tuple(p) for p in P]
-        P.pop(bi)
+TOL_WALL = 0.01      # cm: CAD wall sections, largest move of a surface (version 3.2)
+TOL_TARG = 0.2       # cm: TARG may lie up to this far outside the walls (vacuum for air)
+
+
+def simplify(planes, tol=TOL_WALL):
+    """CAD section -> pcon planes: at most 32 planes (the HDDS converters' limit),
+    no surface moved by more than tol unless needed for that limit (pconfit.py)."""
+    return pconfit.simplify(planes, tol)[0]
 
 
 def sphere_r(R, zc, z):
@@ -70,7 +62,7 @@ R_OUT = R_IN + WALL
 # Was 'LiqHydrogen' (version 3.0, takes 1-6).
 FILL = 'LiqDeuterium'
 Z_DOMEC = zl(138.705)                # centre of the downstream hemisphere
-NDOME = 18                           # 5 deg steps: sagitta 0.03 mm
+NDOME = 9                            # 10 deg steps: sagitta 0.12 mm (was 18, version 3.2)
 
 
 def hemisphere(R, zc, rcyl, z0):
@@ -113,7 +105,7 @@ Z_FLO_A = Z_FL_A + (R_IN + OFF - R_OUT)
 Z_FLO_B = Z_FL_A - (R_LIP_O - R_IN - OFF)
 
 
-def cap(R, zc, z_apex, z_rim, rcyl, n=16):
+def cap(R, zc, z_apex, z_rim, rcyl, n=4):    # 7.5 deg steps, sagitta 0.13 mm (was 16)
     """convex-upstream spherical cap from the apex to the rim radius rcyl"""
     th_max = math.asin(rcyl / R)
     pl = [(z_apex, 0.0, 0.0)]
@@ -271,6 +263,30 @@ Z_LASS0 = -72.0 - 50.2
 R_JOINT = 10.8077
 TARG = [(Z_LASS0, 0.0, R_JOINT), (TARG[0][0], 0.0, R_JOINT)] + TARG
 
+
+def strt_ceiling():
+    """inner surface of the start counter mother STRT (StartCntr_HDDS.xml),
+    in TARG coordinates (Target and StartCntr placements in main_HDDS.xml):
+    the old outline passes 0.18 - 0.25 mm inside it at TARG z -21 .. -10"""
+    import re
+    top = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+    sc = open(os.path.join(top, 'StartCntr_HDDS.xml')).read()
+    mn = open(os.path.join(top, 'main_HDDS.xml')).read()
+    pc = re.search(r'<pcon name="STRT".*?</pcon>', sc, re.S).group(0)
+    pos = {v: float(re.search(r'<posXYZ volume="%s" X_Y_Z="[^"]*?(\S+)"' % v, mn).group(1))
+           for v in ('Target', 'StartCntr')}
+    dz = pos['StartCntr'] - pos['Target']
+    out = []
+    for t in re.findall(r'Rio_Z="([^"]+)"', pc):
+        ri, ro, z = map(float, t.split())
+        out.append((z + dz, 0.0, ri))
+    return out
+
+
+# at most 32 planes: outline raised (never lowered) by up to TOL_TARG where
+# the plane count allows, and never into the start counter (STRT)
+TARG = pconfit.enclose(TARG, TOL_TARG, ceiling=strt_ceiling())[0]
+
 # ------------------------------------------------------------ rods, struts
 RING_Z = {n: (pl[0][0], pl[-1][0]) for n, pl in RINGP.items()}
 RODS = []          # (name, x, y, z0, z1, r, material, inside-ring or None)
@@ -353,13 +369,16 @@ def main(out):
                   LH2 volume from the CAD). Do not edit by hand. [claude/rtj]
      version 3.1: fill liquid deuterium (LiqDeuterium) instead of liquid
                   hydrogen, cell unchanged (KLF take 7). [claude/rtj]
+     version 3.2: at most 32 planes per pcon (hdds-geant/hdds-root limit):
+                  wall sections within 0.1 mm, domes in 10/7.5 deg steps,
+                  TARG raised by up to 2 mm (KLF take 8). [claude/rtj]
 
 <HDDS specification="v1.0" xmlns="http://www.gluex.org/hdds">
 -->
 
 <section name        = "Target"
-         version     = "3.1"
-         date        = "2026-12-10"
+         version     = "3.2"
+         date        = "2026-12-22"
          author      = "R.T. Jones"
          top_volume  = "TARG"
          specification = "v1.0">

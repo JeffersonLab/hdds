@@ -24,7 +24,8 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, '/home/claude/klf-geometry/lh2tgt-hdds')
+import pconfit
+
 SCR = '/scratch/klf-geometry/lh2tgt/'
 ZLASS = 65.070
 ZC = -105.96                      # cross centre (LASS z)
@@ -544,6 +545,27 @@ def move_out_of_beam(solids):
         NOTES.append('%s (%s) moved %.2f cm outward, min r was %.2f' % (s.name, s.comment[:30], hi, r.min()))
 
 
+TOL_KLF, TOL_CART = 0.05, 0.1     # cm: largest move of a surface (version 1.1)
+
+
+def simplify_pcons(solids):
+    """CAD-fitted pcons -> at most 32 planes (hdds-geant/hdds-root limit), no
+    surface moved by more than TOL_KLF (KLF parts) or TOL_CART (GlueX cart
+    reference assembly); the CAD mass is kept through the density factor f"""
+    for s in solids:
+        if s.kind != 'pcon':
+            continue
+        tol = TOL_CART if s.comment.startswith('HALL_D_TARGET') else TOL_KLF
+        v0, n0 = s.volume(), len(s.par)
+        s.par, err = pconfit.simplify(s.par, tol)
+        if len(s.par) < n0:
+            s.f *= v0 / s.volume()
+        PCONFIT.append((s.name, n0, len(s.par), err, v0, s.volume()))
+
+
+PCONFIT = []
+
+
 # ------------------------------------------------- mother assignment, cuts
 SPLIT_PLANES = None
 
@@ -707,6 +729,7 @@ def main(out_xml, out_report):
     mothers = build_mothers(BT.TARG) + [xn]
     M = {m.name: m for m in mothers}
     fitted = prim_solids(prims, S_named, V)
+    simplify_pcons(fitted)
     open_port_bore(fitted)
     fitted = apply_overrides(fitted, prims)
     move_out_of_beam(fitted)
@@ -805,7 +828,7 @@ def main(out_xml, out_report):
         if re.match(r'^cross, 16 inch', path[-1]) or re.match(r'^Body1', path[-1]):
             mat = 'StainlessSteel'
         mass[g][1] += p['vcad'] / 1000 * BASE.get(mat, 2.7) / 1000
-    json.dump(dict(notes=NOTES, report=report, dropped=DROPPED, mass_kg=mass), open(out_report, 'w'), indent=1)
+    json.dump(dict(notes=NOTES, report=report, dropped=DROPPED, mass_kg=mass, pconfit=PCONFIT), open(out_report, 'w'), indent=1)
     return placed, mothers, over, fixed
 
 
@@ -843,6 +866,18 @@ def write_xml(out, mothers, extra_mothers_xml=None):
             L.append(place_xml(('hole' + s.hname) if hasattr(s, 'hole') else s.hname, s, m))
         return L
 
+    # HDDS-1_1.xsd: a composition needs at least one placement. A mother
+    # without items is placed as its bare envelope volume (the same volume
+    # and material in the built geometry), and gets no composition.
+    def vol_of(comp, env, m):
+        return comp if m.items else env
+
+    def composition_xml(comp, env, m):
+        if not m.items:
+            return []
+        return (['  <composition name="%s" envelope="%s">' % (comp, env)] + items_xml(m)
+                + ['  </composition>'])
+
     cc = np.array([0, 0, ZC])
     X = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<!--DOCTYPE HDDS>',
@@ -854,13 +889,16 @@ def write_xml(out, mothers, extra_mothers_xml=None):
          '                  model TGT-401-5000-0000 (2026-11-17), with the GlueX target',
          '                  cart (reference assembly in the same STEP file) and the',
          '                  KLF v2.0 changes (6 inch entrance port). Do not edit. [claude/rtj]',
+         '     version 1.1: at most 32 planes per pcon (hdds-geant/hdds-root limit),',
+         '                  surfaces within 0.5 mm (KLF parts) / 1 mm (cart), mass kept;',
+         '                  no empty compositions (HDDS-1_1.xsd) (KLF take 8). [claude/rtj]',
          '',
          '<HDDS specification="v1.0" xmlns="http://www.gluex.org/hdds">',
          '-->',
          '',
          '<section name        = "TargetCryostat"',
-         '         version     = "1.0"',
-         '         date        = "2026-11-19"',
+         '         version     = "1.1"',
+         '         date        = "2026-12-22"',
          '         author      = "R.T. Jones"',
          '         top_volume  = "XJBX"',
          '         specification = "v1.0">',
@@ -881,7 +919,7 @@ def write_xml(out, mothers, extra_mothers_xml=None):
     for g in ('XGPY', 'XGMZ'):
         m = M[g]
         a = rot_angles(m.R)
-        L.append('    <posXYZ volume="%s" X_Y_Z="%s" rot="%s"/>' % (m.comp, ' '.join(fmt(v) for v in m.o), ' '.join(fmt(v) for v in a)))
+        L.append('    <posXYZ volume="%s" X_Y_Z="%s" rot="%s"/>' % (vol_of(m.comp, g, m), ' '.join(fmt(v) for v in m.o), ' '.join(fmt(v) for v in a)))
     for m in mothers:
         if m.name.startswith('XN'):
             a = rot_angles(m.R)
@@ -894,26 +932,20 @@ def write_xml(out, mothers, extra_mothers_xml=None):
     X.append('    <posXYZ volume="crossJunctionVac" X_Y_Z="0 0 0"/>')
     for key, Ra in AXES.items():
         d = Ra[:, 2] * (HALF_IN + HALF_OUT) / 2
-        X.append('    <posXYZ volume="crossHole%s" X_Y_Z="%s" rot="%s"/>' % (AXCODE[key], ' '.join(fmt(v) for v in d), ' '.join(fmt(v) for v in rot_angles(Ra))))
+        X.append('    <posXYZ volume="%s" X_Y_Z="%s" rot="%s"/>' % (vol_of('crossHole' + AXCODE[key], 'XH' + AXCODE[key], M['XJH' + key]), ' '.join(fmt(v) for v in d), ' '.join(fmt(v) for v in rot_angles(Ra))))
     X.append('  </composition>')
     X.append('  <composition name="crossJunctionVac" envelope="XJVX">')
     X += items_xml(M['XJV'])
     X.append('  </composition>')
     for key, Ra in AXES.items():
         c = AXCODE[key]
-        X.append('  <composition name="crossHole%s" envelope="XH%s">' % (c, c))
-        X += items_xml(M['XJH' + key])
-        X.append('  </composition>')
+        X += composition_xml('crossHole' + c, 'XH' + c, M['XJH' + key])
         X.append('  <composition name="crossArm%s" envelope="XA%s">' % (c, c))
-        X.append('    <posXYZ volume="crossArm%sVac" X_Y_Z="0 0 %s"/>' % (c, fmt((L0 + LF1) / 2)))
+        X.append('    <posXYZ volume="%s" X_Y_Z="0 0 %s"/>' % (vol_of('crossArm%sVac' % c, 'XV' + c, M['XAV' + key]), fmt((L0 + LF1) / 2)))
         X.append('  </composition>')
-        X.append('  <composition name="crossArm%sVac" envelope="XV%s">' % (c, c))
-        X += items_xml(M['XAV' + key])
-        X.append('  </composition>')
+        X += composition_xml('crossArm%sVac' % c, 'XV' + c, M['XAV' + key])
     for g, length in (('XGPY', 34.52 - LF1), ('XGMZ', -(Z921D - ZC) - LF1)):
-        X.append('  <composition name="%s" envelope="%s">' % (M[g].comp, g))
-        X += items_xml(M[g])
-        X.append('  </composition>')
+        X += composition_xml(M[g].comp, g, M[g])
         shapes.append('  <tubs name="%s" Rio_Z="0 %s %s" material="Vacuum" comment="vacuum in the flange joint gap"/>' % (g, fmt(RB if g == 'XGPY' else R_SPACER), fmt(length)))
     for m in mothers:
         if m.name.startswith('XN'):

@@ -8,13 +8,16 @@
                   model TGT-401-5000-0000 (2026-11-17), with the GlueX target
                   cart (reference assembly in the same STEP file) and the
                   KLF v2.0 changes (6 inch entrance port). Do not edit. [claude/rtj]
+     version 1.1: at most 32 planes per pcon (hdds-geant/hdds-root limit),
+                  surfaces within 0.5 mm (KLF parts) / 1 mm (cart), mass kept;
+                  no empty compositions (HDDS-1_1.xsd) (KLF take 8). [claude/rtj]
 
 <HDDS specification="v1.0" xmlns="http://www.gluex.org/hdds">
 -->
 
 <section name        = "TargetCryostat"
-         version     = "1.0"
-         date        = "2026-11-19"
+         version     = "1.1"
+         date        = "2026-12-22"
          author      = "R.T. Jones"
          top_volume  = "XJBX"
          specification = "v1.0">
@@ -35,7 +38,7 @@
     <posXYZ volume="crossArmMY" X_Y_Z="0 0 -105.96" rot="90 0 0"/>
     <posXYZ volume="crossArmPY" X_Y_Z="0 0 -105.96" rot="-90 0 0"/>
     <posXYZ volume="crossGapPY" X_Y_Z="0 34.24 -105.96" rot="-90 0 0"/>
-    <posXYZ volume="crossGapMZ" X_Y_Z="0 0 -140.407" rot="180 0 180"/>
+    <posXYZ volume="XGMZ" X_Y_Z="0 0 -140.407" rot="180 0 180"/>
     <posXYZ volume="crossNippleVac" X_Y_Z="0 48.63 -105.96" rot="-90 0 0"/>
     <posXYZ volume="Q001" X_Y_Z="-20.1907 101.56554 -160.19175" rot="-180 0 0"/>
     <posXYZ volume="Q002" X_Y_Z="-30.48 43.9801 -207.94774" rot="-90 0 -90"/>
@@ -248,10 +251,10 @@
   <composition name="crossJunction" envelope="XJBX">
     <posXYZ volume="crossJunctionVac" X_Y_Z="0 0 0"/>
     <posXYZ volume="crossHolePZ" X_Y_Z="0 0 20.08124" rot="0 0 0"/>
-    <posXYZ volume="crossHoleMZ" X_Y_Z="0 0 -20.08124" rot="180 0 180"/>
-    <posXYZ volume="crossHolePX" X_Y_Z="20.08124 0 0" rot="0 90 0"/>
-    <posXYZ volume="crossHoleMX" X_Y_Z="-20.08124 0 0" rot="180 -90 180"/>
-    <posXYZ volume="crossHoleMY" X_Y_Z="0 -20.08124 0" rot="90 0 0"/>
+    <posXYZ volume="XHMZ" X_Y_Z="0 0 -20.08124" rot="180 0 180"/>
+    <posXYZ volume="XHPX" X_Y_Z="20.08124 0 0" rot="0 90 0"/>
+    <posXYZ volume="XHMX" X_Y_Z="-20.08124 0 0" rot="180 -90 180"/>
+    <posXYZ volume="XHMY" X_Y_Z="0 -20.08124 0" rot="90 0 0"/>
     <posXYZ volume="crossHolePY" X_Y_Z="0 20.08124 0" rot="-90 0 0"/>
   </composition>
   <composition name="crossJunctionVac" envelope="XJVX">
@@ -318,33 +321,17 @@
     <posXYZ volume="Q06O" X_Y_Z="-6.15923 -3.556 -21.3794" rot="0 0.00004 0"/>
     <posXYZ volume="Q06P" X_Y_Z="-6.15923 3.429 -21.3794" rot="0 0.00004 0"/>
   </composition>
-  <composition name="crossHoleMZ" envelope="XHMZ">
-  </composition>
   <composition name="crossArmMZ" envelope="XAMZ">
-    <posXYZ volume="crossArmMZVac" X_Y_Z="0 0 27.14"/>
-  </composition>
-  <composition name="crossArmMZVac" envelope="XVMZ">
-  </composition>
-  <composition name="crossHolePX" envelope="XHPX">
+    <posXYZ volume="XVMZ" X_Y_Z="0 0 27.14"/>
   </composition>
   <composition name="crossArmPX" envelope="XAPX">
-    <posXYZ volume="crossArmPXVac" X_Y_Z="0 0 27.14"/>
-  </composition>
-  <composition name="crossArmPXVac" envelope="XVPX">
-  </composition>
-  <composition name="crossHoleMX" envelope="XHMX">
+    <posXYZ volume="XVPX" X_Y_Z="0 0 27.14"/>
   </composition>
   <composition name="crossArmMX" envelope="XAMX">
-    <posXYZ volume="crossArmMXVac" X_Y_Z="0 0 27.14"/>
-  </composition>
-  <composition name="crossArmMXVac" envelope="XVMX">
-  </composition>
-  <composition name="crossHoleMY" envelope="XHMY">
+    <posXYZ volume="XVMX" X_Y_Z="0 0 27.14"/>
   </composition>
   <composition name="crossArmMY" envelope="XAMY">
-    <posXYZ volume="crossArmMYVac" X_Y_Z="0 0 27.14"/>
-  </composition>
-  <composition name="crossArmMYVac" envelope="XVMY">
+    <posXYZ volume="XVMY" X_Y_Z="0 0 27.14"/>
   </composition>
   <composition name="crossHolePY" envelope="XHPY">
     <posXYZ volume="Q06Q" X_Y_Z="-0.00001 -0.00028 3.81476" rot="-180 0 0"/>
@@ -365,8 +352,6 @@
   </composition>
   <composition name="crossGapPY" envelope="XGPY">
     <posXYZ volume="Q070" X_Y_Z="0 0 -34.24"/>
-  </composition>
-  <composition name="crossGapMZ" envelope="XGMZ">
   </composition>
   <composition name="crossNippleVac" envelope="XNVP">
     <posXYZ volume="Q071" X_Y_Z="-11.76607 1.02905 -5.10742" rot="90 0 -5"/>
@@ -440,7 +425,7 @@
     <posXYZ volume="Q09N" X_Y_Z="5.92377 3.36547 -70.02841" rot="-14.44059 88.60413 -44.99173"/>
     <posXYZ volume="Q09O" X_Y_Z="3.65131 3.6487 38.0664" rot="0.00346 0.0025 0"/>
     <posXYZ volume="Q09P" X_Y_Z="3.65131 3.6487 38.0664" rot="0.00346 0.0025 0"/>
-    <posXYZ volume="Q09Q" X_Y_Z="0.66488 3.68036 32.18611" rot="0.00259 -0.18615 -0.00001"/>
+    <posXYZ volume="Q09Q" X_Y_Z="0.66489 3.68036 32.18611" rot="0.00259 -0.18615 -0.00001"/>
     <posXYZ volume="Q09R" X_Y_Z="2.03425 3.45387 25.91616" rot="0.00259 -0.18615 -0.00001"/>
     <posXYZ volume="Q09S" X_Y_Z="-6.14119 -3.61371 -66.58519" rot="-14.44049 88.60413 -40.46871"/>
     <posXYZ volume="Q09T" X_Y_Z="-6.15921 -3.556 -71.74389" rot="0 0.00004 0"/>
@@ -457,93 +442,21 @@
     <polyplane Rio_Z="0 0.635 1.14681"/>
     <polyplane Rio_Z="0 0.47625 1.14681"/>
     <polyplane Rio_Z="0 0.47625 4.85845"/>
-    <polyplane Rio_Z="0 0.84638 4.89238"/>
-    <polyplane Rio_Z="0 1.21432 4.94508"/>
-    <polyplane Rio_Z="0 1.5791 5.01639"/>
     <polyplane Rio_Z="0 1.93979 5.10614"/>
-    <polyplane Rio_Z="0 2.29545 5.2141"/>
-    <polyplane Rio_Z="0 2.64518 5.33998"/>
-    <polyplane Rio_Z="0 2.98805 5.48347"/>
     <polyplane Rio_Z="0 3.3232 5.64418"/>
-    <polyplane Rio_Z="0 3.64975 5.82171"/>
-    <polyplane Rio_Z="0 3.96686 6.0156"/>
     <polyplane Rio_Z="0 4.27372 6.22535"/>
-    <polyplane Rio_Z="0 4.56952 6.45041"/>
-    <polyplane Rio_Z="0 4.85351 6.6902"/>
     <polyplane Rio_Z="0 5.12495 6.94411"/>
-    <polyplane Rio_Z="0 5.38315 7.21149"/>
-    <polyplane Rio_Z="0 5.62743 7.49162"/>
-    <polyplane Rio_Z="0 5.63766 7.50453"/>
-    <polyplane Rio_Z="0 5.64732 7.51787"/>
     <polyplane Rio_Z="0 5.65639 7.53161"/>
-    <polyplane Rio_Z="0 5.66487 7.54574"/>
-    <polyplane Rio_Z="0 5.67272 7.56021"/>
-    <polyplane Rio_Z="0 5.67995 7.57502"/>
-    <polyplane Rio_Z="0 5.68652 7.59012"/>
-    <polyplane Rio_Z="0 5.69244 7.60549"/>
-    <polyplane Rio_Z="0 5.69769 7.6211"/>
-    <polyplane Rio_Z="0 5.70225 7.63692"/>
-    <polyplane Rio_Z="0 5.70613 7.65293"/>
-    <polyplane Rio_Z="0 5.70932 7.66909"/>
-    <polyplane Rio_Z="0 5.7118 7.68537"/>
-    <polyplane Rio_Z="0 5.71358 7.70175"/>
-    <polyplane Rio_Z="0 5.71464 7.71818"/>
-    <polyplane Rio_Z="0 5.715 7.73465"/>
-    <polyplane Rio_Z="0 5.715 8.17491"/>
-    <polyplane Rio_Z="0 5.7023 8.18761"/>
     <polyplane Rio_Z="0 5.7023 8.25111"/>
     <polyplane Rio_Z="0 5.715 8.25111"/>
     <polyplane Rio_Z="0 5.715 34.92111"/>
     <polyplane Rio_Z="0 5.7023 34.92111"/>
-    <polyplane Rio_Z="0 5.7023 34.98461"/>
-    <polyplane Rio_Z="0 5.715 34.99731"/>
-    <polyplane Rio_Z="0 5.715 35.44493"/>
-    <polyplane Rio_Z="0 5.71464 35.46147"/>
-    <polyplane Rio_Z="0 5.71356 35.47798"/>
-    <polyplane Rio_Z="0 5.71177 35.49443"/>
-    <polyplane Rio_Z="0 5.70926 35.51079"/>
-    <polyplane Rio_Z="0 5.70605 35.52702"/>
-    <polyplane Rio_Z="0 5.70213 35.5431"/>
-    <polyplane Rio_Z="0 5.69752 35.55899"/>
-    <polyplane Rio_Z="0 5.69223 35.57467"/>
-    <polyplane Rio_Z="0 5.68626 35.5901"/>
     <polyplane Rio_Z="0 5.67962 35.60526"/>
-    <polyplane Rio_Z="0 5.67233 35.62012"/>
-    <polyplane Rio_Z="0 5.66441 35.63464"/>
-    <polyplane Rio_Z="0 5.65586 35.64881"/>
-    <polyplane Rio_Z="0 5.6467 35.66259"/>
-    <polyplane Rio_Z="0 5.63695 35.67597"/>
-    <polyplane Rio_Z="0 5.62664 35.6889"/>
-    <polyplane Rio_Z="0 5.36518 35.9858"/>
-    <polyplane Rio_Z="0 5.36163 35.98962"/>
     <polyplane Rio_Z="0 5.08651 36.26961"/>
-    <polyplane Rio_Z="0 5.08054 36.27537"/>
-    <polyplane Rio_Z="0 4.79147 36.53904"/>
-    <polyplane Rio_Z="0 4.78423 36.54529"/>
-    <polyplane Rio_Z="0 4.48096 36.79288"/>
     <polyplane Rio_Z="0 4.47358 36.79858"/>
-    <polyplane Rio_Z="0 4.156 37.03002"/>
-    <polyplane Rio_Z="0 4.14952 37.03447"/>
-    <polyplane Rio_Z="0 3.8177 37.24941"/>
-    <polyplane Rio_Z="0 3.81303 37.25226"/>
-    <polyplane Rio_Z="0 3.46729 37.45012"/>
     <polyplane Rio_Z="0 3.46511 37.45129"/>
-    <polyplane Rio_Z="0 3.10681 37.63097"/>
-    <polyplane Rio_Z="0 3.10606 37.63132"/>
-    <polyplane Rio_Z="0 2.73921 37.79075"/>
-    <polyplane Rio_Z="0 2.73538 37.79229"/>
     <polyplane Rio_Z="0 2.36341 37.93016"/>
-    <polyplane Rio_Z="0 2.35666 37.93245"/>
-    <polyplane Rio_Z="0 1.98054 38.04877"/>
-    <polyplane Rio_Z="0 1.97138 38.05133"/>
     <polyplane Rio_Z="0 1.59175 38.14624"/>
-    <polyplane Rio_Z="0 1.58103 38.1486"/>
-    <polyplane Rio_Z="0 1.1982 38.22226"/>
-    <polyplane Rio_Z="0 1.18713 38.22408"/>
-    <polyplane Rio_Z="0 0.80108 38.27661"/>
-    <polyplane Rio_Z="0 0.7912 38.27769"/>
-    <polyplane Rio_Z="0 0.40157 38.30914"/>
-    <polyplane Rio_Z="0 0.39474 38.3095"/>
     <polyplane Rio_Z="0 0.00089 38.31972"/>
   </pcon>
   <box name="Q002" X_Y_Z="66.036 5.076 5.076" material="Aluminum_x032" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
@@ -571,43 +484,11 @@
   </pcon>
   <pcon name="Q00F" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.3175 0.5588 -0.00762"/>
-    <polyplane Rio_Z="0.3175 0.635 0.06858"/>
     <polyplane Rio_Z="0.3175 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 4.75488"/>
     <polyplane Rio_Z="0 0.39688 4.75488"/>
-    <polyplane Rio_Z="0 0.39688 5.07238"/>
-    <polyplane Rio_Z="0 0.39496 5.11128"/>
-    <polyplane Rio_Z="0 0.39492 5.11171"/>
-    <polyplane Rio_Z="0 0.38925 5.14981"/>
-    <polyplane Rio_Z="0 0.38908 5.15065"/>
-    <polyplane Rio_Z="0 0.38503 5.16664"/>
-    <polyplane Rio_Z="0 0.37979 5.18759"/>
-    <polyplane Rio_Z="0 0.37941 5.18883"/>
-    <polyplane Rio_Z="0 0.36666 5.22426"/>
-    <polyplane Rio_Z="0 0.366 5.22586"/>
-    <polyplane Rio_Z="0 0.35001 5.25947"/>
-    <polyplane Rio_Z="0 0.34899 5.26137"/>
-    <polyplane Rio_Z="0 0.32999 5.29287"/>
-    <polyplane Rio_Z="0 0.32854 5.29503"/>
-    <polyplane Rio_Z="0 0.30679 5.32415"/>
-    <polyplane Rio_Z="0 0.30485 5.3265"/>
-    <polyplane Rio_Z="0 0.28063 5.35301"/>
-    <polyplane Rio_Z="0 0.27817 5.35546"/>
     <polyplane Rio_Z="0 0.25177 5.37917"/>
-    <polyplane Rio_Z="0 0.24874 5.38164"/>
-    <polyplane Rio_Z="0 0.22049 5.40237"/>
-    <polyplane Rio_Z="0 0.21687 5.40476"/>
-    <polyplane Rio_Z="0 0.18709 5.42239"/>
-    <polyplane Rio_Z="0 0.18286 5.42462"/>
-    <polyplane Rio_Z="0 0.15188 5.43905"/>
-    <polyplane Rio_Z="0 0.14705 5.44101"/>
-    <polyplane Rio_Z="0 0.11521 5.45217"/>
-    <polyplane Rio_Z="0 0.10979 5.45376"/>
-    <polyplane Rio_Z="0 0.07743 5.46163"/>
-    <polyplane Rio_Z="0 0.07146 5.46277"/>
-    <polyplane Rio_Z="0 0.0389 5.46734"/>
-    <polyplane Rio_Z="0 0.03242 5.46793"/>
     <polyplane Rio_Z="0 0 5.46925"/>
   </pcon>
   <pcon name="Q00G" material="Aluminum_x076" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
@@ -623,34 +504,28 @@
     <polyplane Rio_Z="1.27 1.92405 0.96062"/>
   </pcon>
   <box name="Q00I" X_Y_Z="0.631 90.166 20.316" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
-  <pcon name="Q00J" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q00J" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.39624 0.61722 -0.00965"/>
-    <polyplane Rio_Z="0.39624 0.71374 0.08687"/>
     <polyplane Rio_Z="0.39624 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.94285"/>
     <polyplane Rio_Z="0 0.47625 0.94285"/>
-    <polyplane Rio_Z="0 0.47625 3.3876"/>
     <polyplane Rio_Z="0 0.381 3.48285"/>
   </pcon>
-  <pcon name="Q00K" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
+  <pcon name="Q00K" material="Aluminum_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.51689 -0.00787"/>
-    <polyplane Rio_Z="0.3175 0.59563 0.07087"/>
     <polyplane Rio_Z="0.3175 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.78461"/>
     <polyplane Rio_Z="0 0.39688 0.78461"/>
-    <polyplane Rio_Z="0 0.39688 3.24523"/>
     <polyplane Rio_Z="0 0.3175 3.32461"/>
   </pcon>
-  <pcon name="Q00L" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q00L" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.3175 0.51689 -0.00787"/>
-    <polyplane Rio_Z="0.3175 0.59563 0.07087"/>
     <polyplane Rio_Z="0.3175 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.78461"/>
     <polyplane Rio_Z="0 0.39688 0.78461"/>
-    <polyplane Rio_Z="0 0.39688 3.24523"/>
     <polyplane Rio_Z="0 0.3175 3.32461"/>
   </pcon>
   <box name="Q00M" X_Y_Z="14.12348 0.47098 3.7806" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
@@ -663,96 +538,34 @@
   </pcon>
   <pcon name="Q00R" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.40273 -0.58229"/>
     <polyplane Rio_Z="0 0.40273 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.45347 -0.12125"/>
-    <polyplane Rio_Z="0 0.46244 -0.11237"/>
-    <polyplane Rio_Z="0 0.47141 -0.10316"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.21841"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
   <pcon name="Q00S" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.42778 -0.56782"/>
     <polyplane Rio_Z="0 0.42778 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.45364 -0.12125"/>
-    <polyplane Rio_Z="0 0.4633 -0.11134"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.21841"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
   <pcon name="Q00T" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.40273 -0.58229"/>
     <polyplane Rio_Z="0 0.40273 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.45361 -0.12125"/>
-    <polyplane Rio_Z="0 0.46317 -0.11147"/>
-    <polyplane Rio_Z="0 0.57683 0.0032"/>
-    <polyplane Rio_Z="0 0.58262 0.00893"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.2184"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
-  <pcon name="Q00U" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q00U" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.39624 0.61722 -0.00965"/>
-    <polyplane Rio_Z="0.39624 0.71374 0.08687"/>
     <polyplane Rio_Z="0.39624 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.94285"/>
     <polyplane Rio_Z="0 0.47625 0.94285"/>
-    <polyplane Rio_Z="0 0.47625 3.3876"/>
     <polyplane Rio_Z="0 0.381 3.48285"/>
   </pcon>
   <pcon name="Q00V" material="StainlessSteel_x114" comment="TGT-401-0002-0004:1 [CAD material Stainless Steel, Austenitic]">
@@ -761,43 +574,22 @@
   </pcon>
   <pcon name="Q00W" material="StainlessSteel_x090" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0 22.5044 -1.7018"/>
-    <polyplane Rio_Z="0 22.5044 -0.99314"/>
-    <polyplane Rio_Z="0 22.48904 -0.99163"/>
-    <polyplane Rio_Z="0 22.47427 -0.98715"/>
-    <polyplane Rio_Z="0 22.46065 -0.97987"/>
-    <polyplane Rio_Z="0 22.44872 -0.97008"/>
-    <polyplane Rio_Z="0 22.43893 -0.95815"/>
-    <polyplane Rio_Z="0 22.43165 -0.94453"/>
-    <polyplane Rio_Z="0 22.42717 -0.92976"/>
-    <polyplane Rio_Z="0 22.42566 -0.9144"/>
-    <polyplane Rio_Z="0 22.42717 -0.89904"/>
-    <polyplane Rio_Z="0 22.43165 -0.88427"/>
-    <polyplane Rio_Z="0 22.43893 -0.87065"/>
-    <polyplane Rio_Z="0 22.44872 -0.85872"/>
-    <polyplane Rio_Z="0 22.46065 -0.84893"/>
-    <polyplane Rio_Z="0 22.47427 -0.84165"/>
-    <polyplane Rio_Z="0 22.48904 -0.83717"/>
-    <polyplane Rio_Z="0 22.5044 -0.83566"/>
     <polyplane Rio_Z="0 22.5044 0"/>
   </pcon>
   <pcon name="Q00X" material="Aluminum_x094" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="2.41554 3.429 -1.2192"/>
-    <polyplane Rio_Z="2.41554 3.4798 -1.1684"/>
     <polyplane Rio_Z="2.41554 3.4798 -1.15316"/>
     <polyplane Rio_Z="2.0955 3.4798 -1.15316"/>
     <polyplane Rio_Z="2.0955 3.4798 -1.0668"/>
     <polyplane Rio_Z="0 3.4798 -1.0668"/>
-    <polyplane Rio_Z="0 3.4798 0"/>
     <polyplane Rio_Z="0 3.429 0.0508"/>
   </pcon>
   <pcon name="Q00Y" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="2.41554 3.429 -1.2192"/>
-    <polyplane Rio_Z="2.41554 3.4798 -1.1684"/>
     <polyplane Rio_Z="2.41554 3.4798 -1.15316"/>
     <polyplane Rio_Z="2.0955 3.4798 -1.15316"/>
     <polyplane Rio_Z="2.0955 3.4798 -1.0668"/>
     <polyplane Rio_Z="0 3.4798 -1.0668"/>
-    <polyplane Rio_Z="0 3.4798 0"/>
     <polyplane Rio_Z="0 3.429 0.0508"/>
   </pcon>
   <box name="Q00Z" X_Y_Z="66.036 5.076 5.076" material="Aluminum_x032" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
@@ -813,84 +605,20 @@
   <box name="Q019" X_Y_Z="0.47225 10.156 10.156" material="Aluminum_x090" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
   <pcon name="Q01A" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.5588 -0.00762"/>
-    <polyplane Rio_Z="0.3175 0.635 0.06858"/>
     <polyplane Rio_Z="0.3175 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 4.75488"/>
     <polyplane Rio_Z="0 0.39688 4.75488"/>
-    <polyplane Rio_Z="0 0.39688 5.07238"/>
-    <polyplane Rio_Z="0 0.39496 5.11128"/>
-    <polyplane Rio_Z="0 0.39493 5.11165"/>
-    <polyplane Rio_Z="0 0.38925 5.14981"/>
-    <polyplane Rio_Z="0 0.3891 5.15053"/>
-    <polyplane Rio_Z="0 0.38503 5.16664"/>
-    <polyplane Rio_Z="0 0.37979 5.18759"/>
-    <polyplane Rio_Z="0 0.37946 5.18865"/>
-    <polyplane Rio_Z="0 0.36666 5.22426"/>
-    <polyplane Rio_Z="0 0.36609 5.22563"/>
-    <polyplane Rio_Z="0 0.35001 5.25947"/>
-    <polyplane Rio_Z="0 0.34914 5.2611"/>
-    <polyplane Rio_Z="0 0.32999 5.29287"/>
-    <polyplane Rio_Z="0 0.32875 5.29472"/>
-    <polyplane Rio_Z="0 0.30679 5.32415"/>
-    <polyplane Rio_Z="0 0.30514 5.32615"/>
-    <polyplane Rio_Z="0 0.28063 5.35301"/>
-    <polyplane Rio_Z="0 0.27853 5.3551"/>
     <polyplane Rio_Z="0 0.25177 5.37917"/>
-    <polyplane Rio_Z="0 0.24919 5.38127"/>
-    <polyplane Rio_Z="0 0.22049 5.40237"/>
-    <polyplane Rio_Z="0 0.2174 5.40441"/>
-    <polyplane Rio_Z="0 0.18709 5.42239"/>
-    <polyplane Rio_Z="0 0.18348 5.4243"/>
-    <polyplane Rio_Z="0 0.15188 5.43905"/>
-    <polyplane Rio_Z="0 0.14775 5.44072"/>
-    <polyplane Rio_Z="0 0.11521 5.45217"/>
-    <polyplane Rio_Z="0 0.11058 5.45354"/>
-    <polyplane Rio_Z="0 0.07743 5.46163"/>
-    <polyplane Rio_Z="0 0.07232 5.46261"/>
-    <polyplane Rio_Z="0 0.0389 5.46734"/>
-    <polyplane Rio_Z="0 0.03335 5.46785"/>
     <polyplane Rio_Z="0 0 5.46925"/>
   </pcon>
   <pcon name="Q01B" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.5588 -0.00762"/>
-    <polyplane Rio_Z="0.3175 0.635 0.06858"/>
     <polyplane Rio_Z="0.3175 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 4.75488"/>
     <polyplane Rio_Z="0 0.39688 4.75488"/>
-    <polyplane Rio_Z="0 0.39688 5.07238"/>
-    <polyplane Rio_Z="0 0.39496 5.11128"/>
-    <polyplane Rio_Z="0 0.39492 5.11169"/>
-    <polyplane Rio_Z="0 0.38925 5.14981"/>
-    <polyplane Rio_Z="0 0.38909 5.15061"/>
-    <polyplane Rio_Z="0 0.38503 5.16664"/>
-    <polyplane Rio_Z="0 0.37979 5.18759"/>
-    <polyplane Rio_Z="0 0.37943 5.18877"/>
-    <polyplane Rio_Z="0 0.36666 5.22426"/>
-    <polyplane Rio_Z="0 0.36603 5.22577"/>
-    <polyplane Rio_Z="0 0.35001 5.25947"/>
-    <polyplane Rio_Z="0 0.34904 5.26127"/>
-    <polyplane Rio_Z="0 0.32999 5.29287"/>
-    <polyplane Rio_Z="0 0.32861 5.29492"/>
-    <polyplane Rio_Z="0 0.30679 5.32415"/>
-    <polyplane Rio_Z="0 0.30496 5.32637"/>
-    <polyplane Rio_Z="0 0.28063 5.35301"/>
-    <polyplane Rio_Z="0 0.2783 5.35533"/>
     <polyplane Rio_Z="0 0.25177 5.37917"/>
-    <polyplane Rio_Z="0 0.2489 5.3815"/>
-    <polyplane Rio_Z="0 0.22049 5.40237"/>
-    <polyplane Rio_Z="0 0.21706 5.40464"/>
-    <polyplane Rio_Z="0 0.18709 5.42239"/>
-    <polyplane Rio_Z="0 0.18308 5.4245"/>
-    <polyplane Rio_Z="0 0.15188 5.43905"/>
-    <polyplane Rio_Z="0 0.1473 5.44091"/>
-    <polyplane Rio_Z="0 0.11521 5.45217"/>
-    <polyplane Rio_Z="0 0.11008 5.45368"/>
-    <polyplane Rio_Z="0 0.07743 5.46163"/>
-    <polyplane Rio_Z="0 0.07177 5.46271"/>
-    <polyplane Rio_Z="0 0.0389 5.46734"/>
-    <polyplane Rio_Z="0 0.03276 5.4679"/>
     <polyplane Rio_Z="0 0 5.46925"/>
   </pcon>
   <box name="Q01C" X_Y_Z="4.67976 5.076 5.076" material="Aluminum_x076" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
@@ -906,167 +634,70 @@
     <polyplane Rio_Z="0.79375 1.37555 0.57086"/>
     <polyplane Rio_Z="0.79375 1.20317 0.67039"/>
   </pcon>
-  <pcon name="Q01F" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
+  <pcon name="Q01F" material="Aluminum_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.51689 -0.00787"/>
-    <polyplane Rio_Z="0.3175 0.52181 -0.00297"/>
-    <polyplane Rio_Z="0.3175 0.59563 0.07087"/>
     <polyplane Rio_Z="0.3175 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.78461"/>
     <polyplane Rio_Z="0 0.39688 0.78461"/>
-    <polyplane Rio_Z="0 0.39688 3.24523"/>
     <polyplane Rio_Z="0 0.3175 3.32461"/>
   </pcon>
-  <pcon name="Q01G" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q01G" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.3175 0.51689 -0.00787"/>
-    <polyplane Rio_Z="0.3175 0.52181 -0.00297"/>
-    <polyplane Rio_Z="0.3175 0.59563 0.07087"/>
     <polyplane Rio_Z="0.3175 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.78461"/>
     <polyplane Rio_Z="0 0.39688 0.78461"/>
-    <polyplane Rio_Z="0 0.39688 3.24523"/>
     <polyplane Rio_Z="0 0.3175 3.32461"/>
   </pcon>
-  <pcon name="Q01H" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
+  <pcon name="Q01H" material="Aluminum_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.51689 -0.00787"/>
-    <polyplane Rio_Z="0.3175 0.59563 0.07087"/>
     <polyplane Rio_Z="0.3175 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.78461"/>
     <polyplane Rio_Z="0 0.39688 0.78461"/>
-    <polyplane Rio_Z="0 0.39688 3.24523"/>
     <polyplane Rio_Z="0 0.3175 3.32461"/>
   </pcon>
-  <pcon name="Q01I" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
+  <pcon name="Q01I" material="Aluminum_x170" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="5.3975 5.3975 -0.13081"/>
-    <polyplane Rio_Z="5.34744 5.44756 -0.12085"/>
-    <polyplane Rio_Z="5.305 5.49 -0.0925"/>
     <polyplane Rio_Z="5.27665 5.51835 -0.05006"/>
-    <polyplane Rio_Z="5.26669 5.52831 0"/>
-    <polyplane Rio_Z="5.27665 5.51835 0.05006"/>
-    <polyplane Rio_Z="5.305 5.49 0.0925"/>
-    <polyplane Rio_Z="5.34744 5.44756 0.12085"/>
     <polyplane Rio_Z="5.3975 5.3975 0.13081"/>
   </pcon>
   <box name="Q01J" X_Y_Z="1.901 4.314 6.0285" material="Aluminum_x064" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
   <pcon name="Q01K" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.42778 -0.56782"/>
     <polyplane Rio_Z="0 0.42778 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.49618 -0.07817"/>
-    <polyplane Rio_Z="0 0.50745 -0.06696"/>
-    <polyplane Rio_Z="0 0.51876 -0.05538"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.21841"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
   <pcon name="Q01L" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.40273 -0.58229"/>
     <polyplane Rio_Z="0 0.40273 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.21841"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
   <pcon name="Q01M" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.42778 -0.56782"/>
     <polyplane Rio_Z="0 0.42778 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.45421 -0.12063"/>
-    <polyplane Rio_Z="0 0.46247 -0.1122"/>
-    <polyplane Rio_Z="0 0.47429 -0.10025"/>
-    <polyplane Rio_Z="0 0.49618 -0.07817"/>
-    <polyplane Rio_Z="0 0.50745 -0.06696"/>
-    <polyplane Rio_Z="0 0.51876 -0.05538"/>
-    <polyplane Rio_Z="0 0.55963 -0.01415"/>
-    <polyplane Rio_Z="0 0.56855 -0.00533"/>
-    <polyplane Rio_Z="0 0.58269 0.00901"/>
-    <polyplane Rio_Z="0 0.58643 0.01275"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.21841"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
-  <pcon name="Q01N" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q01N" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.39624 0.61722 -0.00965"/>
-    <polyplane Rio_Z="0.39624 0.71374 0.08687"/>
     <polyplane Rio_Z="0.39624 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.94285"/>
     <polyplane Rio_Z="0 0.47625 0.94285"/>
-    <polyplane Rio_Z="0 0.47625 3.3876"/>
     <polyplane Rio_Z="0 0.381 3.48285"/>
   </pcon>
   <pcon name="Q01O" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]; 1.5 inch port opened to a 6 inch bore">
     <polyplane Rio_Z="7.62 22.5044 -0.96266"/>
-    <polyplane Rio_Z="7.62 22.5044 -0.254"/>
-    <polyplane Rio_Z="7.62 22.48904 -0.25249"/>
-    <polyplane Rio_Z="7.62 22.47427 -0.24801"/>
-    <polyplane Rio_Z="7.62 22.46065 -0.24073"/>
-    <polyplane Rio_Z="7.62 22.44872 -0.23094"/>
-    <polyplane Rio_Z="7.62 22.43893 -0.21901"/>
-    <polyplane Rio_Z="7.62 22.43165 -0.20539"/>
-    <polyplane Rio_Z="7.62 22.42717 -0.19062"/>
-    <polyplane Rio_Z="7.62 22.42566 -0.17526"/>
-    <polyplane Rio_Z="7.62 22.42717 -0.1599"/>
-    <polyplane Rio_Z="7.62 22.43165 -0.14513"/>
-    <polyplane Rio_Z="7.62 22.43893 -0.13151"/>
-    <polyplane Rio_Z="7.62 22.44872 -0.11958"/>
-    <polyplane Rio_Z="7.62 22.46065 -0.10979"/>
-    <polyplane Rio_Z="7.62 22.47427 -0.10251"/>
-    <polyplane Rio_Z="7.62 22.48904 -0.09803"/>
-    <polyplane Rio_Z="7.62 22.5044 -0.09652"/>
     <polyplane Rio_Z="7.62 22.5044 0"/>
     <polyplane Rio_Z="7.62 22.5044 0"/>
     <polyplane Rio_Z="7.62 22.5044 0.73914"/>
@@ -1083,128 +714,54 @@
   <box name="Q01Y" X_Y_Z="0.47225 10.156 10.156" material="Aluminum_x090" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
   <pcon name="Q01Z" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.5588 -0.00762"/>
-    <polyplane Rio_Z="0.3175 0.635 0.06858"/>
     <polyplane Rio_Z="0.3175 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 4.75488"/>
     <polyplane Rio_Z="0 0.39688 4.75488"/>
-    <polyplane Rio_Z="0 0.39688 5.07238"/>
-    <polyplane Rio_Z="0 0.39496 5.11128"/>
-    <polyplane Rio_Z="0 0.39492 5.11177"/>
-    <polyplane Rio_Z="0 0.38925 5.14981"/>
-    <polyplane Rio_Z="0 0.38906 5.15077"/>
-    <polyplane Rio_Z="0 0.38503 5.16664"/>
-    <polyplane Rio_Z="0 0.37979 5.18759"/>
-    <polyplane Rio_Z="0 0.37936 5.18899"/>
-    <polyplane Rio_Z="0 0.36666 5.22426"/>
-    <polyplane Rio_Z="0 0.36591 5.22606"/>
-    <polyplane Rio_Z="0 0.35001 5.25947"/>
-    <polyplane Rio_Z="0 0.34885 5.26162"/>
-    <polyplane Rio_Z="0 0.32999 5.29287"/>
-    <polyplane Rio_Z="0 0.32835 5.29531"/>
-    <polyplane Rio_Z="0 0.30679 5.32415"/>
-    <polyplane Rio_Z="0 0.3046 5.32679"/>
-    <polyplane Rio_Z="0 0.28063 5.35301"/>
-    <polyplane Rio_Z="0 0.27785 5.35577"/>
     <polyplane Rio_Z="0 0.25177 5.37917"/>
-    <polyplane Rio_Z="0 0.24836 5.38194"/>
-    <polyplane Rio_Z="0 0.22049 5.40237"/>
-    <polyplane Rio_Z="0 0.21641 5.40506"/>
-    <polyplane Rio_Z="0 0.18709 5.42239"/>
-    <polyplane Rio_Z="0 0.18232 5.4249"/>
-    <polyplane Rio_Z="0 0.15188 5.43905"/>
-    <polyplane Rio_Z="0 0.14643 5.44125"/>
-    <polyplane Rio_Z="0 0.11521 5.45217"/>
-    <polyplane Rio_Z="0 0.1091 5.45397"/>
-    <polyplane Rio_Z="0 0.07743 5.46163"/>
-    <polyplane Rio_Z="0 0.07069 5.46291"/>
-    <polyplane Rio_Z="0 0.0389 5.46734"/>
-    <polyplane Rio_Z="0 0.03158 5.468"/>
     <polyplane Rio_Z="0 0 5.46925"/>
   </pcon>
   <pcon name="Q020" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.5588 -0.00762"/>
-    <polyplane Rio_Z="0.3175 0.635 0.06858"/>
     <polyplane Rio_Z="0.3175 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 4.75488"/>
     <polyplane Rio_Z="0 0.39688 4.75488"/>
-    <polyplane Rio_Z="0 0.39688 5.07238"/>
-    <polyplane Rio_Z="0 0.39496 5.11128"/>
-    <polyplane Rio_Z="0 0.39492 5.11168"/>
-    <polyplane Rio_Z="0 0.38925 5.14981"/>
-    <polyplane Rio_Z="0 0.38909 5.1506"/>
-    <polyplane Rio_Z="0 0.38503 5.16664"/>
-    <polyplane Rio_Z="0 0.37979 5.18759"/>
-    <polyplane Rio_Z="0 0.37943 5.18875"/>
-    <polyplane Rio_Z="0 0.36666 5.22426"/>
-    <polyplane Rio_Z="0 0.36604 5.22575"/>
-    <polyplane Rio_Z="0 0.35001 5.25947"/>
-    <polyplane Rio_Z="0 0.34906 5.26124"/>
-    <polyplane Rio_Z="0 0.32999 5.29287"/>
-    <polyplane Rio_Z="0 0.32864 5.29488"/>
-    <polyplane Rio_Z="0 0.30679 5.32415"/>
-    <polyplane Rio_Z="0 0.30498 5.32634"/>
-    <polyplane Rio_Z="0 0.28063 5.35301"/>
-    <polyplane Rio_Z="0 0.27833 5.35529"/>
     <polyplane Rio_Z="0 0.25177 5.37917"/>
-    <polyplane Rio_Z="0 0.24895 5.38147"/>
-    <polyplane Rio_Z="0 0.22049 5.40237"/>
-    <polyplane Rio_Z="0 0.21711 5.4046"/>
-    <polyplane Rio_Z="0 0.18709 5.42239"/>
-    <polyplane Rio_Z="0 0.18315 5.42447"/>
-    <polyplane Rio_Z="0 0.15188 5.43905"/>
-    <polyplane Rio_Z="0 0.14738 5.44088"/>
-    <polyplane Rio_Z="0 0.11521 5.45217"/>
-    <polyplane Rio_Z="0 0.11016 5.45366"/>
-    <polyplane Rio_Z="0 0.07743 5.46163"/>
-    <polyplane Rio_Z="0 0.07186 5.46269"/>
-    <polyplane Rio_Z="0 0.0389 5.46734"/>
-    <polyplane Rio_Z="0 0.03286 5.46789"/>
     <polyplane Rio_Z="0 0 5.46925"/>
   </pcon>
-  <box name="Q021" X_Y_Z="4.67976 5.076 5.076" material="Aluminum_x094" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
+  <box name="Q021" X_Y_Z="4.67976 5.076 5.076" material="Aluminum_x088" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
   <pcon name="Q022" material="Aluminum_x076" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.635 0.96203 -0.24994"/>
     <polyplane Rio_Z="0.635 1.09985 -0.17037"/>
     <polyplane Rio_Z="0.635 1.09985 0.4909"/>
     <polyplane Rio_Z="0.635 0.96203 0.57048"/>
   </pcon>
-  <pcon name="Q023" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q023" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.39624 0.61722 -0.00965"/>
-    <polyplane Rio_Z="0.39624 0.71374 0.08687"/>
     <polyplane Rio_Z="0.39624 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.94285"/>
     <polyplane Rio_Z="0 0.47625 0.94285"/>
-    <polyplane Rio_Z="0 0.47625 3.3876"/>
     <polyplane Rio_Z="0 0.381 3.48285"/>
   </pcon>
-  <pcon name="Q024" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
+  <pcon name="Q024" material="Aluminum_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.51689 -0.00787"/>
-    <polyplane Rio_Z="0.3175 0.52181 -0.00297"/>
-    <polyplane Rio_Z="0.3175 0.59563 0.07087"/>
     <polyplane Rio_Z="0.3175 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.78461"/>
     <polyplane Rio_Z="0 0.39688 0.78461"/>
-    <polyplane Rio_Z="0 0.39688 3.24523"/>
     <polyplane Rio_Z="0 0.3175 3.32461"/>
   </pcon>
-  <pcon name="Q025" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
+  <pcon name="Q025" material="Aluminum_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.51689 -0.00787"/>
-    <polyplane Rio_Z="0.3175 0.53103 0.00626"/>
-    <polyplane Rio_Z="0.3175 0.53671 0.01181"/>
-    <polyplane Rio_Z="0.3175 0.54271 0.01794"/>
-    <polyplane Rio_Z="0.3175 0.59563 0.07087"/>
     <polyplane Rio_Z="0.3175 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.78461"/>
     <polyplane Rio_Z="0 0.39688 0.78461"/>
-    <polyplane Rio_Z="0 0.39688 3.24523"/>
     <polyplane Rio_Z="0 0.3175 3.32461"/>
   </pcon>
-  <pcon name="Q026" material="Aluminum_x074" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
+  <pcon name="Q026" material="Aluminum_x076" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="2.20345 3.4798 -15.7353"/>
     <polyplane Rio_Z="2.20345 3.4798 -10.09015"/>
     <polyplane Rio_Z="2.20345 3.4163 -10.09015"/>
@@ -1222,7 +779,6 @@
     <polyplane Rio_Z="0.6604 3.4798 -9.13765"/>
     <polyplane Rio_Z="0.6604 3.4798 -8.9535"/>
     <polyplane Rio_Z="1.90525 3.4798 -8.9535"/>
-    <polyplane Rio_Z="1.90525 3.4798 -0.98742"/>
     <polyplane Rio_Z="1.96906 3.4798 -0.7493"/>
   </pcon>
   <box name="Q027" X_Y_Z="0.631 20.316 7.616" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
@@ -1232,182 +788,56 @@
   </pcon>
   <pcon name="Q029" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.42778 -0.56782"/>
     <polyplane Rio_Z="0 0.42778 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.21841"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
   <pcon name="Q02A" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.40273 -0.58229"/>
     <polyplane Rio_Z="0 0.40273 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.46245 -0.1122"/>
-    <polyplane Rio_Z="0 0.47155 -0.10316"/>
-    <polyplane Rio_Z="0 0.48194 -0.09253"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.2184"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
   <pcon name="Q02B" material="StainlessSteel" comment="TGT-401-0002-0035:1 [CAD material Stainless Steel, Austenitic]">
     <polyplane Rio_Z="20.0025 22.5044 -25.9607"/>
     <polyplane Rio_Z="20.0025 22.5044 -25.61018"/>
-    <polyplane Rio_Z="20.0025 22.4266 -25.60252"/>
-    <polyplane Rio_Z="20.0025 22.35179 -25.57983"/>
     <polyplane Rio_Z="20.0025 22.28285 -25.54298"/>
-    <polyplane Rio_Z="20.0025 22.22242 -25.49338"/>
-    <polyplane Rio_Z="20.0025 22.17283 -25.43295"/>
-    <polyplane Rio_Z="20.0025 22.13598 -25.36401"/>
     <polyplane Rio_Z="20.0025 22.11328 -25.2892"/>
-    <polyplane Rio_Z="20.0025 22.10562 -25.2114"/>
-    <polyplane Rio_Z="20.0025 22.11328 -25.13361"/>
     <polyplane Rio_Z="20.0025 22.13598 -25.0588"/>
-    <polyplane Rio_Z="20.0025 22.17283 -24.98985"/>
-    <polyplane Rio_Z="20.0025 22.22242 -24.92942"/>
     <polyplane Rio_Z="20.0025 22.28285 -24.87983"/>
-    <polyplane Rio_Z="20.0025 22.35179 -24.84298"/>
-    <polyplane Rio_Z="20.0025 22.4266 -24.82029"/>
     <polyplane Rio_Z="20.0025 22.5044 -24.81262"/>
     <polyplane Rio_Z="20.0025 22.5044 -24.2589"/>
     <polyplane Rio_Z="20.0025 20.32 -24.2589"/>
     <polyplane Rio_Z="20.0025 20.32 0.0108"/>
     <polyplane Rio_Z="20.0025 22.5044 0.0108"/>
     <polyplane Rio_Z="20.0025 22.5044 0.56451"/>
-    <polyplane Rio_Z="20.0025 22.4266 0.57218"/>
     <polyplane Rio_Z="20.0025 22.35179 0.59487"/>
-    <polyplane Rio_Z="20.0025 22.28285 0.63172"/>
-    <polyplane Rio_Z="20.0025 22.22242 0.68132"/>
-    <polyplane Rio_Z="20.0025 22.17283 0.74174"/>
     <polyplane Rio_Z="20.0025 22.13598 0.81069"/>
-    <polyplane Rio_Z="20.0025 22.11328 0.8855"/>
-    <polyplane Rio_Z="20.0025 22.10562 0.96329"/>
     <polyplane Rio_Z="20.0025 22.11328 1.04109"/>
-    <polyplane Rio_Z="20.0025 22.13598 1.1159"/>
-    <polyplane Rio_Z="20.0025 22.17283 1.18484"/>
     <polyplane Rio_Z="20.0025 22.22242 1.24527"/>
-    <polyplane Rio_Z="20.0025 22.28285 1.29487"/>
-    <polyplane Rio_Z="20.0025 22.35179 1.33172"/>
-    <polyplane Rio_Z="20.0025 22.4266 1.35441"/>
     <polyplane Rio_Z="20.0025 22.5044 1.36207"/>
     <polyplane Rio_Z="20.0025 22.5044 1.71259"/>
   </pcon>
   <pcon name="Q02C" material="StainlessSteel" comment="TGT-401-0002-0000:1 [CAD material Stainless Steel, Austenitic]">
     <polyplane Rio_Z="0 0 -38.31972"/>
-    <polyplane Rio_Z="0 0.39426 -38.3096"/>
-    <polyplane Rio_Z="0 0.79076 -38.27787"/>
     <polyplane Rio_Z="0 1.18674 -38.22434"/>
-    <polyplane Rio_Z="0 1.57956 -38.14893"/>
-    <polyplane Rio_Z="0 1.58068 -38.14868"/>
-    <polyplane Rio_Z="0 1.97006 -38.0517"/>
-    <polyplane Rio_Z="0 1.97107 -38.05142"/>
-    <polyplane Rio_Z="0 2.35549 -37.93285"/>
-    <polyplane Rio_Z="0 2.3564 -37.93254"/>
-    <polyplane Rio_Z="0 2.73435 -37.7927"/>
     <polyplane Rio_Z="0 2.73516 -37.79238"/>
-    <polyplane Rio_Z="0 3.10519 -37.63173"/>
-    <polyplane Rio_Z="0 3.10588 -37.6314"/>
-    <polyplane Rio_Z="0 3.46656 -37.45051"/>
-    <polyplane Rio_Z="0 3.46716 -37.45019"/>
-    <polyplane Rio_Z="0 3.81712 -37.24977"/>
-    <polyplane Rio_Z="0 3.81761 -37.24947"/>
     <polyplane Rio_Z="0 4.15554 -37.03033"/>
-    <polyplane Rio_Z="0 4.15594 -37.03006"/>
-    <polyplane Rio_Z="0 4.48063 -36.79313"/>
-    <polyplane Rio_Z="0 4.48094 -36.7929"/>
-    <polyplane Rio_Z="0 4.79148 -36.53922"/>
     <polyplane Rio_Z="0 5.08655 -36.26971"/>
-    <polyplane Rio_Z="0 5.36524 -35.98581"/>
-    <polyplane Rio_Z="0 5.62664 -35.6889"/>
-    <polyplane Rio_Z="0 5.63695 -35.67597"/>
-    <polyplane Rio_Z="0 5.6467 -35.66259"/>
-    <polyplane Rio_Z="0 5.65586 -35.64881"/>
-    <polyplane Rio_Z="0 5.66441 -35.63464"/>
-    <polyplane Rio_Z="0 5.67233 -35.62012"/>
     <polyplane Rio_Z="0 5.67962 -35.60526"/>
-    <polyplane Rio_Z="0 5.68626 -35.5901"/>
-    <polyplane Rio_Z="0 5.69223 -35.57467"/>
-    <polyplane Rio_Z="0 5.69752 -35.55899"/>
-    <polyplane Rio_Z="0 5.70213 -35.5431"/>
-    <polyplane Rio_Z="0 5.70605 -35.52702"/>
-    <polyplane Rio_Z="0 5.70926 -35.51079"/>
-    <polyplane Rio_Z="0 5.71177 -35.49443"/>
-    <polyplane Rio_Z="0 5.71356 -35.47798"/>
-    <polyplane Rio_Z="0 5.71464 -35.46147"/>
-    <polyplane Rio_Z="0 5.715 -35.44493"/>
-    <polyplane Rio_Z="0 5.715 -34.99731"/>
-    <polyplane Rio_Z="0 5.7023 -34.98461"/>
     <polyplane Rio_Z="0 5.7023 -34.92111"/>
     <polyplane Rio_Z="0 5.715 -34.92111"/>
     <polyplane Rio_Z="0 5.715 -8.25111"/>
     <polyplane Rio_Z="0 5.7023 -8.25111"/>
-    <polyplane Rio_Z="0 5.7023 -8.18761"/>
-    <polyplane Rio_Z="0 5.715 -8.17491"/>
-    <polyplane Rio_Z="0 5.715 -7.73465"/>
-    <polyplane Rio_Z="0 5.71464 -7.71818"/>
-    <polyplane Rio_Z="0 5.71358 -7.70175"/>
-    <polyplane Rio_Z="0 5.7118 -7.68537"/>
-    <polyplane Rio_Z="0 5.70932 -7.66909"/>
-    <polyplane Rio_Z="0 5.70613 -7.65293"/>
-    <polyplane Rio_Z="0 5.70225 -7.63692"/>
-    <polyplane Rio_Z="0 5.69769 -7.6211"/>
-    <polyplane Rio_Z="0 5.69244 -7.60549"/>
-    <polyplane Rio_Z="0 5.68652 -7.59012"/>
-    <polyplane Rio_Z="0 5.67995 -7.57502"/>
-    <polyplane Rio_Z="0 5.67272 -7.56021"/>
-    <polyplane Rio_Z="0 5.66487 -7.54574"/>
     <polyplane Rio_Z="0 5.65639 -7.53161"/>
-    <polyplane Rio_Z="0 5.64732 -7.51787"/>
-    <polyplane Rio_Z="0 5.63766 -7.50453"/>
-    <polyplane Rio_Z="0 5.62743 -7.49162"/>
-    <polyplane Rio_Z="0 5.38315 -7.21149"/>
     <polyplane Rio_Z="0 5.12495 -6.94411"/>
-    <polyplane Rio_Z="0 4.85351 -6.6902"/>
-    <polyplane Rio_Z="0 4.56952 -6.45041"/>
     <polyplane Rio_Z="0 4.27372 -6.22535"/>
-    <polyplane Rio_Z="0 3.96686 -6.0156"/>
-    <polyplane Rio_Z="0 3.64975 -5.82171"/>
     <polyplane Rio_Z="0 3.3232 -5.64418"/>
-    <polyplane Rio_Z="0 2.98805 -5.48347"/>
-    <polyplane Rio_Z="0 2.64518 -5.33998"/>
-    <polyplane Rio_Z="0 2.29545 -5.2141"/>
     <polyplane Rio_Z="0 1.93979 -5.10614"/>
-    <polyplane Rio_Z="0 1.5791 -5.01639"/>
-    <polyplane Rio_Z="0 1.21432 -4.94508"/>
-    <polyplane Rio_Z="0 0.84638 -4.89238"/>
     <polyplane Rio_Z="0 0.47625 -4.85845"/>
     <polyplane Rio_Z="0 0.47625 -1.14681"/>
     <polyplane Rio_Z="0 0.635 -1.14681"/>
@@ -1415,33 +845,14 @@
   </pcon>
   <pcon name="Q02D" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0 22.5044 0"/>
-    <polyplane Rio_Z="0 22.5044 0.70866"/>
-    <polyplane Rio_Z="0 22.48904 0.71017"/>
-    <polyplane Rio_Z="0 22.47427 0.71465"/>
-    <polyplane Rio_Z="0 22.46065 0.72193"/>
-    <polyplane Rio_Z="0 22.44872 0.73172"/>
-    <polyplane Rio_Z="0 22.43893 0.74365"/>
-    <polyplane Rio_Z="0 22.43165 0.75727"/>
-    <polyplane Rio_Z="0 22.42717 0.77204"/>
-    <polyplane Rio_Z="0 22.42566 0.7874"/>
-    <polyplane Rio_Z="0 22.42717 0.80276"/>
-    <polyplane Rio_Z="0 22.43165 0.81753"/>
-    <polyplane Rio_Z="0 22.43893 0.83115"/>
-    <polyplane Rio_Z="0 22.44872 0.84308"/>
-    <polyplane Rio_Z="0 22.46065 0.85287"/>
-    <polyplane Rio_Z="0 22.47427 0.86015"/>
-    <polyplane Rio_Z="0 22.48904 0.86463"/>
-    <polyplane Rio_Z="0 22.5044 0.86614"/>
     <polyplane Rio_Z="0 22.5044 1.7018"/>
   </pcon>
   <pcon name="Q02E" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="2.41554 3.429 -1.2192"/>
-    <polyplane Rio_Z="2.41554 3.4798 -1.1684"/>
     <polyplane Rio_Z="2.41554 3.4798 -1.15316"/>
     <polyplane Rio_Z="2.0955 3.4798 -1.15316"/>
     <polyplane Rio_Z="2.0955 3.4798 -1.0668"/>
     <polyplane Rio_Z="0 3.4798 -1.0668"/>
-    <polyplane Rio_Z="0 3.4798 0"/>
     <polyplane Rio_Z="0 3.429 0.0508"/>
   </pcon>
   <box name="Q02F" X_Y_Z="55.876 5.076 5.076" material="Aluminum_x042" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
@@ -1468,138 +879,39 @@
   </pcon>
   <pcon name="Q02R" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.5588 -0.00762"/>
-    <polyplane Rio_Z="0.3175 0.635 0.06858"/>
     <polyplane Rio_Z="0.3175 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 4.75488"/>
     <polyplane Rio_Z="0 0.39688 4.75488"/>
-    <polyplane Rio_Z="0 0.39688 5.07238"/>
-    <polyplane Rio_Z="0 0.39496 5.11128"/>
-    <polyplane Rio_Z="0 0.39492 5.11169"/>
-    <polyplane Rio_Z="0 0.38925 5.14981"/>
-    <polyplane Rio_Z="0 0.38909 5.15061"/>
-    <polyplane Rio_Z="0 0.38503 5.16664"/>
-    <polyplane Rio_Z="0 0.37979 5.18759"/>
-    <polyplane Rio_Z="0 0.37943 5.18877"/>
-    <polyplane Rio_Z="0 0.36666 5.22426"/>
-    <polyplane Rio_Z="0 0.36603 5.22577"/>
-    <polyplane Rio_Z="0 0.35001 5.25947"/>
-    <polyplane Rio_Z="0 0.34904 5.26127"/>
-    <polyplane Rio_Z="0 0.32999 5.29287"/>
-    <polyplane Rio_Z="0 0.32861 5.29492"/>
-    <polyplane Rio_Z="0 0.30679 5.32415"/>
-    <polyplane Rio_Z="0 0.30496 5.32637"/>
-    <polyplane Rio_Z="0 0.28063 5.35301"/>
-    <polyplane Rio_Z="0 0.2783 5.35533"/>
     <polyplane Rio_Z="0 0.25177 5.37917"/>
-    <polyplane Rio_Z="0 0.2489 5.3815"/>
-    <polyplane Rio_Z="0 0.22049 5.40237"/>
-    <polyplane Rio_Z="0 0.21706 5.40464"/>
-    <polyplane Rio_Z="0 0.18709 5.42239"/>
-    <polyplane Rio_Z="0 0.18308 5.4245"/>
-    <polyplane Rio_Z="0 0.15188 5.43905"/>
-    <polyplane Rio_Z="0 0.1473 5.44091"/>
-    <polyplane Rio_Z="0 0.11521 5.45217"/>
-    <polyplane Rio_Z="0 0.11008 5.45368"/>
-    <polyplane Rio_Z="0 0.07743 5.46163"/>
-    <polyplane Rio_Z="0 0.07177 5.46271"/>
-    <polyplane Rio_Z="0 0.0389 5.46734"/>
-    <polyplane Rio_Z="0 0.03276 5.4679"/>
     <polyplane Rio_Z="0 0 5.46925"/>
   </pcon>
   <pcon name="Q02S" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.5588 -0.00762"/>
-    <polyplane Rio_Z="0.3175 0.635 0.06858"/>
     <polyplane Rio_Z="0.3175 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 4.75488"/>
     <polyplane Rio_Z="0 0.39688 4.75488"/>
-    <polyplane Rio_Z="0 0.39688 5.07238"/>
-    <polyplane Rio_Z="0 0.39496 5.11128"/>
-    <polyplane Rio_Z="0 0.39492 5.1117"/>
-    <polyplane Rio_Z="0 0.38925 5.14981"/>
-    <polyplane Rio_Z="0 0.38908 5.15064"/>
-    <polyplane Rio_Z="0 0.38503 5.16664"/>
-    <polyplane Rio_Z="0 0.37979 5.18759"/>
-    <polyplane Rio_Z="0 0.37941 5.18881"/>
-    <polyplane Rio_Z="0 0.36666 5.22426"/>
-    <polyplane Rio_Z="0 0.36601 5.22583"/>
-    <polyplane Rio_Z="0 0.35001 5.25947"/>
-    <polyplane Rio_Z="0 0.349 5.26134"/>
-    <polyplane Rio_Z="0 0.32999 5.29287"/>
-    <polyplane Rio_Z="0 0.32856 5.295"/>
-    <polyplane Rio_Z="0 0.30679 5.32415"/>
-    <polyplane Rio_Z="0 0.30488 5.32646"/>
-    <polyplane Rio_Z="0 0.28063 5.35301"/>
-    <polyplane Rio_Z="0 0.27821 5.35542"/>
     <polyplane Rio_Z="0 0.25177 5.37917"/>
-    <polyplane Rio_Z="0 0.24879 5.38159"/>
-    <polyplane Rio_Z="0 0.22049 5.40237"/>
-    <polyplane Rio_Z="0 0.21693 5.40473"/>
-    <polyplane Rio_Z="0 0.18709 5.42239"/>
-    <polyplane Rio_Z="0 0.18293 5.42458"/>
-    <polyplane Rio_Z="0 0.15188 5.43905"/>
-    <polyplane Rio_Z="0 0.14713 5.44097"/>
-    <polyplane Rio_Z="0 0.11521 5.45217"/>
-    <polyplane Rio_Z="0 0.10988 5.45374"/>
-    <polyplane Rio_Z="0 0.07743 5.46163"/>
-    <polyplane Rio_Z="0 0.07156 5.46275"/>
-    <polyplane Rio_Z="0 0.0389 5.46734"/>
-    <polyplane Rio_Z="0 0.03252 5.46792"/>
     <polyplane Rio_Z="0 0 5.46925"/>
   </pcon>
   <pcon name="Q02T" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.5588 -0.00762"/>
-    <polyplane Rio_Z="0.3175 0.635 0.06858"/>
     <polyplane Rio_Z="0.3175 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 4.75488"/>
     <polyplane Rio_Z="0 0.39688 4.75488"/>
-    <polyplane Rio_Z="0 0.39688 5.07238"/>
-    <polyplane Rio_Z="0 0.39496 5.11128"/>
-    <polyplane Rio_Z="0 0.39492 5.11177"/>
-    <polyplane Rio_Z="0 0.38925 5.14981"/>
-    <polyplane Rio_Z="0 0.38906 5.15077"/>
-    <polyplane Rio_Z="0 0.38503 5.16664"/>
-    <polyplane Rio_Z="0 0.37979 5.18759"/>
-    <polyplane Rio_Z="0 0.37936 5.18899"/>
-    <polyplane Rio_Z="0 0.36666 5.22426"/>
-    <polyplane Rio_Z="0 0.36591 5.22606"/>
-    <polyplane Rio_Z="0 0.35001 5.25947"/>
-    <polyplane Rio_Z="0 0.34885 5.26162"/>
-    <polyplane Rio_Z="0 0.32999 5.29287"/>
-    <polyplane Rio_Z="0 0.32835 5.29531"/>
-    <polyplane Rio_Z="0 0.30679 5.32415"/>
-    <polyplane Rio_Z="0 0.3046 5.32679"/>
-    <polyplane Rio_Z="0 0.28063 5.35301"/>
-    <polyplane Rio_Z="0 0.27785 5.35577"/>
     <polyplane Rio_Z="0 0.25177 5.37917"/>
-    <polyplane Rio_Z="0 0.24836 5.38194"/>
-    <polyplane Rio_Z="0 0.22049 5.40237"/>
-    <polyplane Rio_Z="0 0.21641 5.40506"/>
-    <polyplane Rio_Z="0 0.18709 5.42239"/>
-    <polyplane Rio_Z="0 0.18232 5.4249"/>
-    <polyplane Rio_Z="0 0.15188 5.43905"/>
-    <polyplane Rio_Z="0 0.14643 5.44125"/>
-    <polyplane Rio_Z="0 0.11521 5.45217"/>
-    <polyplane Rio_Z="0 0.1091 5.45397"/>
-    <polyplane Rio_Z="0 0.07743 5.46163"/>
-    <polyplane Rio_Z="0 0.07069 5.46291"/>
-    <polyplane Rio_Z="0 0.0389 5.46734"/>
-    <polyplane Rio_Z="0 0.03158 5.468"/>
     <polyplane Rio_Z="0 0 5.46925"/>
   </pcon>
-  <box name="Q02U" X_Y_Z="5.076 5.076 4.67976" material="Aluminum_x072" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
+  <box name="Q02U" X_Y_Z="5.076 5.076 4.67976" material="Aluminum_x066" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
   <box name="Q02V" X_Y_Z="0.631 90.166 20.316" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
-  <pcon name="Q02W" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
+  <pcon name="Q02W" material="Aluminum_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.51689 -0.00787"/>
-    <polyplane Rio_Z="0.3175 0.52181 -0.00297"/>
-    <polyplane Rio_Z="0.3175 0.59563 0.07087"/>
     <polyplane Rio_Z="0.3175 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.78461"/>
     <polyplane Rio_Z="0 0.39688 0.78461"/>
-    <polyplane Rio_Z="0 0.39688 3.24523"/>
     <polyplane Rio_Z="0 0.3175 3.32461"/>
   </pcon>
   <pcon name="Q02X" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
@@ -1630,58 +942,18 @@
   </pcon>
   <pcon name="Q033" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.40273 -0.58229"/>
     <polyplane Rio_Z="0 0.40273 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.51925 -0.0549"/>
-    <polyplane Rio_Z="0 0.52818 -0.04593"/>
-    <polyplane Rio_Z="0 0.54087 -0.03308"/>
-    <polyplane Rio_Z="0 0.57686 0.00323"/>
-    <polyplane Rio_Z="0 0.58271 0.00901"/>
-    <polyplane Rio_Z="0 0.58657 0.0129"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.21841"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
   <pcon name="Q034" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.42778 -0.56782"/>
     <polyplane Rio_Z="0 0.42778 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.21841"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
   <box name="Q035" X_Y_Z="167.616 5.056 5.056" material="Aluminum_x044" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
@@ -1696,43 +968,11 @@
   <box name="Q03E" X_Y_Z="0.47225 10.156 10.156" material="Aluminum_x084" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
   <pcon name="Q03F" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.3175 0.5588 -0.00762"/>
-    <polyplane Rio_Z="0.3175 0.635 0.06858"/>
     <polyplane Rio_Z="0.3175 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 4.75488"/>
     <polyplane Rio_Z="0 0.39688 4.75488"/>
-    <polyplane Rio_Z="0 0.39688 5.07238"/>
-    <polyplane Rio_Z="0 0.39496 5.11128"/>
-    <polyplane Rio_Z="0 0.39492 5.11172"/>
-    <polyplane Rio_Z="0 0.38925 5.14981"/>
-    <polyplane Rio_Z="0 0.38908 5.15067"/>
-    <polyplane Rio_Z="0 0.38503 5.16664"/>
-    <polyplane Rio_Z="0 0.37979 5.18759"/>
-    <polyplane Rio_Z="0 0.3794 5.18886"/>
-    <polyplane Rio_Z="0 0.36666 5.22426"/>
-    <polyplane Rio_Z="0 0.36598 5.22589"/>
-    <polyplane Rio_Z="0 0.35001 5.25947"/>
-    <polyplane Rio_Z="0 0.34896 5.26141"/>
-    <polyplane Rio_Z="0 0.32999 5.29287"/>
-    <polyplane Rio_Z="0 0.32851 5.29507"/>
-    <polyplane Rio_Z="0 0.30679 5.32415"/>
-    <polyplane Rio_Z="0 0.30482 5.32654"/>
-    <polyplane Rio_Z="0 0.28063 5.35301"/>
-    <polyplane Rio_Z="0 0.27812 5.3555"/>
     <polyplane Rio_Z="0 0.25177 5.37917"/>
-    <polyplane Rio_Z="0 0.24869 5.38168"/>
-    <polyplane Rio_Z="0 0.22049 5.40237"/>
-    <polyplane Rio_Z="0 0.2168 5.40481"/>
-    <polyplane Rio_Z="0 0.18709 5.42239"/>
-    <polyplane Rio_Z="0 0.18278 5.42466"/>
-    <polyplane Rio_Z="0 0.15188 5.43905"/>
-    <polyplane Rio_Z="0 0.14696 5.44104"/>
-    <polyplane Rio_Z="0 0.11521 5.45217"/>
-    <polyplane Rio_Z="0 0.10969 5.4538"/>
-    <polyplane Rio_Z="0 0.07743 5.46163"/>
-    <polyplane Rio_Z="0 0.07133 5.46279"/>
-    <polyplane Rio_Z="0 0.0389 5.46734"/>
-    <polyplane Rio_Z="0 0.03228 5.46794"/>
     <polyplane Rio_Z="0 0 5.46925"/>
   </pcon>
   <pcon name="Q03G" material="Aluminum_x076" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
@@ -1761,73 +1001,35 @@
   </pcon>
   <pcon name="Q03K" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.5588 -0.00762"/>
-    <polyplane Rio_Z="0.3175 0.635 0.06858"/>
     <polyplane Rio_Z="0.3175 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 4.75488"/>
     <polyplane Rio_Z="0 0.39688 4.75488"/>
-    <polyplane Rio_Z="0 0.39688 5.07238"/>
-    <polyplane Rio_Z="0 0.39496 5.11128"/>
-    <polyplane Rio_Z="0 0.39492 5.11168"/>
-    <polyplane Rio_Z="0 0.38925 5.14981"/>
-    <polyplane Rio_Z="0 0.38909 5.1506"/>
-    <polyplane Rio_Z="0 0.38503 5.16664"/>
-    <polyplane Rio_Z="0 0.37979 5.18759"/>
-    <polyplane Rio_Z="0 0.37943 5.18875"/>
-    <polyplane Rio_Z="0 0.36666 5.22426"/>
-    <polyplane Rio_Z="0 0.36604 5.22575"/>
-    <polyplane Rio_Z="0 0.35001 5.25947"/>
-    <polyplane Rio_Z="0 0.34906 5.26125"/>
-    <polyplane Rio_Z="0 0.32999 5.29287"/>
-    <polyplane Rio_Z="0 0.32864 5.29488"/>
-    <polyplane Rio_Z="0 0.30679 5.32415"/>
-    <polyplane Rio_Z="0 0.30499 5.32634"/>
-    <polyplane Rio_Z="0 0.28063 5.35301"/>
-    <polyplane Rio_Z="0 0.27834 5.35529"/>
     <polyplane Rio_Z="0 0.25177 5.37917"/>
-    <polyplane Rio_Z="0 0.24895 5.38147"/>
-    <polyplane Rio_Z="0 0.22049 5.40237"/>
-    <polyplane Rio_Z="0 0.21712 5.4046"/>
-    <polyplane Rio_Z="0 0.18709 5.42239"/>
-    <polyplane Rio_Z="0 0.18315 5.42447"/>
-    <polyplane Rio_Z="0 0.15188 5.43905"/>
-    <polyplane Rio_Z="0 0.14738 5.44088"/>
-    <polyplane Rio_Z="0 0.11521 5.45217"/>
-    <polyplane Rio_Z="0 0.11016 5.45366"/>
-    <polyplane Rio_Z="0 0.07743 5.46163"/>
-    <polyplane Rio_Z="0 0.07186 5.46269"/>
-    <polyplane Rio_Z="0 0.0389 5.46734"/>
-    <polyplane Rio_Z="0 0.03286 5.46789"/>
     <polyplane Rio_Z="0 0 5.46925"/>
   </pcon>
-  <pcon name="Q03L" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q03L" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.39624 0.61722 -0.00965"/>
-    <polyplane Rio_Z="0.39624 0.71374 0.08687"/>
     <polyplane Rio_Z="0.39624 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.94285"/>
     <polyplane Rio_Z="0 0.47625 0.94285"/>
-    <polyplane Rio_Z="0 0.47625 3.3876"/>
     <polyplane Rio_Z="0 0.381 3.48285"/>
   </pcon>
-  <pcon name="Q03M" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q03M" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.3175 0.51689 -0.00787"/>
-    <polyplane Rio_Z="0.3175 0.59563 0.07087"/>
     <polyplane Rio_Z="0.3175 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.78461"/>
     <polyplane Rio_Z="0 0.39688 0.78461"/>
-    <polyplane Rio_Z="0 0.39688 3.24523"/>
     <polyplane Rio_Z="0 0.3175 3.32461"/>
   </pcon>
-  <pcon name="Q03N" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q03N" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.3175 0.51689 -0.00787"/>
-    <polyplane Rio_Z="0.3175 0.59563 0.07087"/>
     <polyplane Rio_Z="0.3175 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.78461"/>
     <polyplane Rio_Z="0 0.39688 0.78461"/>
-    <polyplane Rio_Z="0 0.39688 3.24523"/>
     <polyplane Rio_Z="0 0.3175 3.32461"/>
   </pcon>
   <box name="Q03O" X_Y_Z="6.981 3.9584 4.7712" material="Aluminum_x058" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
@@ -1839,121 +1041,52 @@
   </pcon>
   <pcon name="Q03Q" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.42778 -0.56782"/>
     <polyplane Rio_Z="0 0.42778 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.49618 -0.07817"/>
-    <polyplane Rio_Z="0 0.50745 -0.06696"/>
-    <polyplane Rio_Z="0 0.51876 -0.05538"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.21841"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
   <pcon name="Q03R" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.40273 -0.58229"/>
     <polyplane Rio_Z="0 0.40273 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.2184"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
   <pcon name="Q03S" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.42778 -0.56782"/>
     <polyplane Rio_Z="0 0.42778 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.21841"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
-  <pcon name="Q03T" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q03T" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.39624 0.61722 -0.00965"/>
-    <polyplane Rio_Z="0.39624 0.71374 0.08687"/>
     <polyplane Rio_Z="0.39624 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.94285"/>
     <polyplane Rio_Z="0 0.47625 0.94285"/>
-    <polyplane Rio_Z="0 0.47625 3.3876"/>
     <polyplane Rio_Z="0 0.381 3.48285"/>
   </pcon>
   <pcon name="Q03U" material="StainlessSteel" comment="TGT-401-0002-0001:1 [CAD material Stainless Steel, Austenitic]">
     <polyplane Rio_Z="7.3025 22.5044 0.0127"/>
     <polyplane Rio_Z="7.3025 22.5044 0.56642"/>
-    <polyplane Rio_Z="7.3025 22.4266 0.57408"/>
     <polyplane Rio_Z="7.3025 22.35179 0.59677"/>
-    <polyplane Rio_Z="7.3025 22.28285 0.63363"/>
-    <polyplane Rio_Z="7.3025 22.22242 0.68322"/>
-    <polyplane Rio_Z="7.3025 22.17283 0.74365"/>
     <polyplane Rio_Z="7.3025 22.13598 0.81259"/>
-    <polyplane Rio_Z="7.3025 22.11328 0.8874"/>
-    <polyplane Rio_Z="7.3025 22.10562 0.9652"/>
     <polyplane Rio_Z="7.3025 22.11328 1.043"/>
-    <polyplane Rio_Z="7.3025 22.13598 1.11781"/>
-    <polyplane Rio_Z="7.3025 22.17283 1.18675"/>
     <polyplane Rio_Z="7.3025 22.22242 1.24718"/>
-    <polyplane Rio_Z="7.3025 22.28285 1.29677"/>
-    <polyplane Rio_Z="7.3025 22.35179 1.33363"/>
-    <polyplane Rio_Z="7.3025 22.4266 1.35632"/>
     <polyplane Rio_Z="7.3025 22.5044 1.36398"/>
     <polyplane Rio_Z="7.3025 22.5044 1.7145"/>
   </pcon>
   <pcon name="Q03V" material="Aluminum_x094" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="2.41554 3.429 -1.2192"/>
-    <polyplane Rio_Z="2.41554 3.4798 -1.1684"/>
     <polyplane Rio_Z="2.41554 3.4798 -1.15316"/>
     <polyplane Rio_Z="2.0955 3.4798 -1.15316"/>
     <polyplane Rio_Z="2.0955 3.4798 -1.0668"/>
     <polyplane Rio_Z="0 3.4798 -1.0668"/>
-    <polyplane Rio_Z="0 3.4798 0"/>
     <polyplane Rio_Z="0 3.429 0.0508"/>
   </pcon>
   <box name="Q03W" X_Y_Z="0.47225 10.156 10.156" material="Aluminum_x084" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]"/>
@@ -1974,27 +1107,11 @@
   </pcon>
   <pcon name="Q047" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.3175 0.5588 -0.00762"/>
-    <polyplane Rio_Z="0.3175 0.635 0.06858"/>
     <polyplane Rio_Z="0.3175 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 4.75488"/>
     <polyplane Rio_Z="0 0.39688 4.75488"/>
-    <polyplane Rio_Z="0 0.39688 5.07238"/>
-    <polyplane Rio_Z="0 0.39496 5.11128"/>
-    <polyplane Rio_Z="0 0.38925 5.1498"/>
-    <polyplane Rio_Z="0 0.37979 5.18758"/>
     <polyplane Rio_Z="0 0.36667 5.22425"/>
-    <polyplane Rio_Z="0 0.35002 5.25946"/>
-    <polyplane Rio_Z="0 0.32999 5.29287"/>
-    <polyplane Rio_Z="0 0.30679 5.32415"/>
-    <polyplane Rio_Z="0 0.28064 5.35301"/>
-    <polyplane Rio_Z="0 0.25178 5.37916"/>
-    <polyplane Rio_Z="0 0.2205 5.40236"/>
-    <polyplane Rio_Z="0 0.18709 5.42239"/>
-    <polyplane Rio_Z="0 0.15188 5.43904"/>
-    <polyplane Rio_Z="0 0.11521 5.45216"/>
-    <polyplane Rio_Z="0 0.07743 5.46163"/>
-    <polyplane Rio_Z="0 0.0389 5.46734"/>
     <polyplane Rio_Z="0 0 5.46925"/>
   </pcon>
   <pcon name="Q048" material="Aluminum_x076" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
@@ -2023,82 +1140,35 @@
   </pcon>
   <pcon name="Q04C" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0.3175 0.5588 -0.00762"/>
-    <polyplane Rio_Z="0.3175 0.635 0.06858"/>
     <polyplane Rio_Z="0.3175 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 0.62738"/>
     <polyplane Rio_Z="0 0.635 4.75488"/>
     <polyplane Rio_Z="0 0.39688 4.75488"/>
-    <polyplane Rio_Z="0 0.39688 5.07238"/>
-    <polyplane Rio_Z="0 0.39496 5.11128"/>
-    <polyplane Rio_Z="0 0.39491 5.1118"/>
-    <polyplane Rio_Z="0 0.38925 5.14981"/>
-    <polyplane Rio_Z="0 0.38905 5.15082"/>
-    <polyplane Rio_Z="0 0.38503 5.16664"/>
-    <polyplane Rio_Z="0 0.37979 5.18759"/>
-    <polyplane Rio_Z="0 0.37933 5.18907"/>
-    <polyplane Rio_Z="0 0.36666 5.22426"/>
-    <polyplane Rio_Z="0 0.36587 5.22617"/>
-    <polyplane Rio_Z="0 0.35001 5.25947"/>
-    <polyplane Rio_Z="0 0.34878 5.26174"/>
-    <polyplane Rio_Z="0 0.32999 5.29287"/>
-    <polyplane Rio_Z="0 0.32825 5.29545"/>
-    <polyplane Rio_Z="0 0.30679 5.32415"/>
-    <polyplane Rio_Z="0 0.30447 5.32695"/>
-    <polyplane Rio_Z="0 0.28063 5.35301"/>
-    <polyplane Rio_Z="0 0.27768 5.35593"/>
     <polyplane Rio_Z="0 0.25177 5.37917"/>
-    <polyplane Rio_Z="0 0.24814 5.38211"/>
-    <polyplane Rio_Z="0 0.22049 5.40237"/>
-    <polyplane Rio_Z="0 0.21615 5.40523"/>
-    <polyplane Rio_Z="0 0.18709 5.42239"/>
-    <polyplane Rio_Z="0 0.18202 5.42505"/>
-    <polyplane Rio_Z="0 0.15188 5.43905"/>
-    <polyplane Rio_Z="0 0.1461 5.44139"/>
-    <polyplane Rio_Z="0 0.11521 5.45217"/>
-    <polyplane Rio_Z="0 0.10873 5.45407"/>
-    <polyplane Rio_Z="0 0.07743 5.46163"/>
-    <polyplane Rio_Z="0 0.07028 5.46298"/>
-    <polyplane Rio_Z="0 0.0389 5.46734"/>
-    <polyplane Rio_Z="0 0.03114 5.46803"/>
     <polyplane Rio_Z="0 0 5.46925"/>
   </pcon>
-  <pcon name="Q04D" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q04D" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.39624 0.61722 -0.00965"/>
-    <polyplane Rio_Z="0.39624 0.71374 0.08687"/>
     <polyplane Rio_Z="0.39624 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.94285"/>
     <polyplane Rio_Z="0 0.47625 0.94285"/>
-    <polyplane Rio_Z="0 0.47625 3.3876"/>
     <polyplane Rio_Z="0 0.381 3.48285"/>
   </pcon>
-  <pcon name="Q04E" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q04E" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.3175 0.51689 -0.00787"/>
-    <polyplane Rio_Z="0.3175 0.59563 0.07087"/>
     <polyplane Rio_Z="0.3175 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.78461"/>
     <polyplane Rio_Z="0 0.39688 0.78461"/>
-    <polyplane Rio_Z="0 0.39688 3.24523"/>
     <polyplane Rio_Z="0 0.3175 3.32461"/>
   </pcon>
-  <pcon name="Q04F" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q04F" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.3175 0.51689 -0.00787"/>
-    <polyplane Rio_Z="0.3175 0.53165 0.00689"/>
-    <polyplane Rio_Z="0.3175 0.53657 0.01174"/>
-    <polyplane Rio_Z="0.3175 0.5415 0.01673"/>
-    <polyplane Rio_Z="0.3175 0.55555 0.03078"/>
-    <polyplane Rio_Z="0.3175 0.56177 0.03691"/>
-    <polyplane Rio_Z="0.3175 0.56785 0.04308"/>
-    <polyplane Rio_Z="0.3175 0.57916 0.0543"/>
-    <polyplane Rio_Z="0.3175 0.58885 0.06404"/>
-    <polyplane Rio_Z="0.3175 0.59168 0.0669"/>
-    <polyplane Rio_Z="0.3175 0.59563 0.07087"/>
     <polyplane Rio_Z="0.3175 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.37567"/>
     <polyplane Rio_Z="0 0.59563 0.78461"/>
     <polyplane Rio_Z="0 0.39688 0.78461"/>
-    <polyplane Rio_Z="0 0.39688 3.24523"/>
     <polyplane Rio_Z="0 0.3175 3.32461"/>
   </pcon>
   <pcon name="Q04G" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
@@ -2129,99 +1199,34 @@
   </pcon>
   <pcon name="Q04M" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.40273 -0.58229"/>
     <polyplane Rio_Z="0 0.40273 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.45347 -0.12125"/>
-    <polyplane Rio_Z="0 0.46254 -0.1122"/>
-    <polyplane Rio_Z="0 0.47243 -0.10213"/>
-    <polyplane Rio_Z="0 0.50729 -0.06696"/>
-    <polyplane Rio_Z="0 0.51626 -0.05803"/>
-    <polyplane Rio_Z="0 0.52522 -0.04886"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.21841"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
   <pcon name="Q04N" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.42778 -0.56782"/>
     <polyplane Rio_Z="0 0.42778 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.21841"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
   <pcon name="Q04O" material="Aluminum" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cart (reference assembly, 'Generic': aluminium by rule)]">
     <polyplane Rio_Z="0 0.3937 -0.5875"/>
-    <polyplane Rio_Z="0 0.40273 -0.58229"/>
     <polyplane Rio_Z="0 0.40273 -0.1303"/>
     <polyplane Rio_Z="0 0.4445 -0.1303"/>
-    <polyplane Rio_Z="0 0.49618 -0.07817"/>
-    <polyplane Rio_Z="0 0.50745 -0.06696"/>
-    <polyplane Rio_Z="0 0.51876 -0.05538"/>
-    <polyplane Rio_Z="0 0.57683 0.00319"/>
-    <polyplane Rio_Z="0 0.58259 0.00886"/>
-    <polyplane Rio_Z="0 0.58649 0.01289"/>
-    <polyplane Rio_Z="0 0.58801 0.01448"/>
     <polyplane Rio_Z="0 0.58801 0.20498"/>
     <polyplane Rio_Z="0 0.41979 0.20498"/>
-    <polyplane Rio_Z="0 0.41732 0.20547"/>
-    <polyplane Rio_Z="0 0.4149 0.20607"/>
-    <polyplane Rio_Z="0 0.41255 0.20691"/>
-    <polyplane Rio_Z="0 0.4103 0.20798"/>
-    <polyplane Rio_Z="0 0.40816 0.20926"/>
-    <polyplane Rio_Z="0 0.40616 0.21074"/>
-    <polyplane Rio_Z="0 0.40431 0.21242"/>
-    <polyplane Rio_Z="0 0.40264 0.21426"/>
-    <polyplane Rio_Z="0 0.40116 0.21627"/>
-    <polyplane Rio_Z="0 0.39987 0.21841"/>
-    <polyplane Rio_Z="0 0.39881 0.22066"/>
-    <polyplane Rio_Z="0 0.39797 0.223"/>
-    <polyplane Rio_Z="0 0.39736 0.22542"/>
-    <polyplane Rio_Z="0 0.397 0.22789"/>
-    <polyplane Rio_Z="0 0.39688 0.23038"/>
     <polyplane Rio_Z="0 0.39688 3.37998"/>
   </pcon>
-  <pcon name="Q04P" material="StainlessSteel" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
+  <pcon name="Q04P" material="StainlessSteel_x114" comment="HALL_D_TARGET_ASSEMBLY 20140401:1 [cross port blank (reference assembly, CF flange)]">
     <polyplane Rio_Z="0.39624 0.61722 -0.00965"/>
-    <polyplane Rio_Z="0.39624 0.71374 0.08687"/>
     <polyplane Rio_Z="0.39624 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.45263"/>
     <polyplane Rio_Z="0 0.71374 0.94285"/>
     <polyplane Rio_Z="0 0.47625 0.94285"/>
-    <polyplane Rio_Z="0 0.47625 3.3876"/>
     <polyplane Rio_Z="0 0.381 3.48285"/>
   </pcon>
   <box name="Q04Q" X_Y_Z="18.54581 20.0481 57.62917" material="StainlessSteel_x002" comment="TGT-401-0002-0000 frame [CAD material Stainless Steel]"/>
@@ -2340,12 +1345,6 @@
     <polyplane Rio_Z="0.3556 0.762 9.8552"/>
     <polyplane Rio_Z="0.3556 1.3208 9.8552"/>
     <polyplane Rio_Z="0.3556 1.3208 10.16"/>
-    <polyplane Rio_Z="0.3556 1.36655 10.18641"/>
-    <polyplane Rio_Z="0.3556 1.37227 10.18962"/>
-    <polyplane Rio_Z="0.3556 1.37799 10.19301"/>
-    <polyplane Rio_Z="0.3556 1.38 10.19418"/>
-    <polyplane Rio_Z="0.3556 1.38395 10.19632"/>
-    <polyplane Rio_Z="0.3556 1.38574 10.19749"/>
     <polyplane Rio_Z="0.3556 1.4123 10.21282"/>
     <polyplane Rio_Z="0.3556 1.4123 10.6426"/>
     <polyplane Rio_Z="1.0287 1.4123 10.6426"/>
@@ -2353,14 +1352,6 @@
     <polyplane Rio_Z="1.11125 1.4123 11.08456"/>
     <polyplane Rio_Z="1.04254 1.4123 11.15327"/>
     <polyplane Rio_Z="1.04254 1.4123 12.02169"/>
-    <polyplane Rio_Z="1.05842 1.4123 12.03757"/>
-    <polyplane Rio_Z="1.06502 1.40086 12.04418"/>
-    <polyplane Rio_Z="1.0683 1.39514 12.04746"/>
-    <polyplane Rio_Z="1.07163 1.38942 12.05078"/>
-    <polyplane Rio_Z="1.0726 1.38767 12.05175"/>
-    <polyplane Rio_Z="1.07479 1.38395 12.05394"/>
-    <polyplane Rio_Z="1.07689 1.38021 12.05605"/>
-    <polyplane Rio_Z="1.07823 1.37799 12.05738"/>
     <polyplane Rio_Z="1.11125 1.3208 12.0904"/>
   </pcon>
   <pcon name="Q05J" material="StainlessSteel" comment="SS_8_VCR_3_21721:1 [VCR fitting (stainless by design)]">
@@ -2434,23 +1425,6 @@
   <box name="Q05W" X_Y_Z="10.11 1.37875 2.49" material="Copper_x070" comment="TGT-401-0002-0010:1 [CAD material Copper]"/>
   <pcon name="Q05X" material="StainlessSteel_x084" comment="SS_8_VCR_1_22891:1 [VCR fitting (stainless by design)]">
     <polyplane Rio_Z="1.11125 1.3208 -2.0828"/>
-    <polyplane Rio_Z="1.10951 1.32396 -2.08106"/>
-    <polyplane Rio_Z="1.10647 1.32935 -2.07802"/>
-    <polyplane Rio_Z="1.10535 1.33131 -2.0769"/>
-    <polyplane Rio_Z="1.10419 1.33305 -2.07574"/>
-    <polyplane Rio_Z="1.10266 1.33568 -2.07421"/>
-    <polyplane Rio_Z="1.10169 1.33765 -2.07324"/>
-    <polyplane Rio_Z="1.09837 1.34334 -2.06992"/>
-    <polyplane Rio_Z="1.0961 1.34707 -2.06773"/>
-    <polyplane Rio_Z="1.09457 1.34965 -2.06625"/>
-    <polyplane Rio_Z="1.09407 1.35049 -2.06577"/>
-    <polyplane Rio_Z="1.08978 1.35805 -2.06133"/>
-    <polyplane Rio_Z="1.08848 1.36031 -2.06003"/>
-    <polyplane Rio_Z="1.08226 1.37101 -2.05381"/>
-    <polyplane Rio_Z="1.06223 1.4057 -2.03378"/>
-    <polyplane Rio_Z="1.05543 1.41768 -2.02698"/>
-    <polyplane Rio_Z="1.04838 1.42969 -2.01993"/>
-    <polyplane Rio_Z="1.04254 1.4398 -2.01409"/>
     <polyplane Rio_Z="1.04254 1.48741 -1.98661"/>
     <polyplane Rio_Z="1.04254 1.48741 -1.14567"/>
     <polyplane Rio_Z="1.11125 1.48741 -1.07696"/>
@@ -2555,9 +1529,6 @@
   </pcon>
   <pcon name="Q06R" material="StainlessSteel" comment="TGT-401-0002-0045:1 [CAD material Stainless Steel, Austenitic]">
     <polyplane Rio_Z="2.44374 3.4925 -1.504"/>
-    <polyplane Rio_Z="1.18904 3.4925 -1.39912"/>
-    <polyplane Rio_Z="1.01402 3.4925 -1.38466"/>
-    <polyplane Rio_Z="0.83899 3.4925 -1.36986"/>
     <polyplane Rio_Z="0.48895 3.4925 -1.34059"/>
     <polyplane Rio_Z="0.48895 3.4925 -1.02648"/>
   </pcon>
@@ -2567,17 +1538,6 @@
   </pcon>
   <pcon name="Q06T" material="StainlessSteel_x078" comment="SS_4_VCR_1_22891:1 [VCR fitting (stainless by design)]">
     <polyplane Rio_Z="0.71437 0.9271 -1.905"/>
-    <polyplane Rio_Z="0.71165 0.93183 -1.90228"/>
-    <polyplane Rio_Z="0.71079 0.93341 -1.90142"/>
-    <polyplane Rio_Z="0.70983 0.93499 -1.90046"/>
-    <polyplane Rio_Z="0.70892 0.93657 -1.89954"/>
-    <polyplane Rio_Z="0.70814 0.93816 -1.89877"/>
-    <polyplane Rio_Z="0.70721 0.93974 -1.89784"/>
-    <polyplane Rio_Z="0.70617 0.94133 -1.89679"/>
-    <polyplane Rio_Z="0.6929 0.9643 -1.88352"/>
-    <polyplane Rio_Z="0.68932 0.97029 -1.88007"/>
-    <polyplane Rio_Z="0.68574 0.9767 -1.87636"/>
-    <polyplane Rio_Z="0.6571 1.02631 -1.84772"/>
     <polyplane Rio_Z="0.6571 1.09985 -1.80526"/>
     <polyplane Rio_Z="0.6571 1.09985 -1.03645"/>
     <polyplane Rio_Z="0.71438 1.09985 -0.97917"/>
@@ -2678,31 +1638,11 @@
   </pcon>
   <pcon name="Q07B" material="StainlessSteel_x092" comment="SS_4_VCR_1_22891:2 [VCR fitting (stainless by design)]">
     <polyplane Rio_Z="0.71437 0.9271 -1.905"/>
-    <polyplane Rio_Z="0.71189 0.93151 -1.90253"/>
-    <polyplane Rio_Z="0.7108 0.93353 -1.90143"/>
-    <polyplane Rio_Z="0.70942 0.93573 -1.90005"/>
-    <polyplane Rio_Z="0.70819 0.93782 -1.89881"/>
-    <polyplane Rio_Z="0.70447 0.9443 -1.8951"/>
-    <polyplane Rio_Z="0.70364 0.94587 -1.89426"/>
-    <polyplane Rio_Z="0.70337 0.94639 -1.89399"/>
-    <polyplane Rio_Z="0.702 0.94864 -1.89263"/>
-    <polyplane Rio_Z="0.70076 0.95082 -1.89139"/>
-    <polyplane Rio_Z="0.70006 0.9521 -1.89068"/>
-    <polyplane Rio_Z="0.6997 0.95282 -1.89033"/>
-    <polyplane Rio_Z="0.69829 0.95518 -1.88891"/>
-    <polyplane Rio_Z="0.69648 0.95838 -1.8871"/>
-    <polyplane Rio_Z="0.69265 0.96473 -1.88328"/>
-    <polyplane Rio_Z="0.67769 0.99064 -1.86831"/>
-    <polyplane Rio_Z="0.67421 0.997 -1.86483"/>
-    <polyplane Rio_Z="0.6571 1.02633 -1.84772"/>
     <polyplane Rio_Z="0.6571 1.02877 -1.8463"/>
     <polyplane Rio_Z="0.6571 1.02877 -1.03645"/>
     <polyplane Rio_Z="0.71437 1.02877 -0.97917"/>
     <polyplane Rio_Z="0.6477 1.02877 -0.97917"/>
     <polyplane Rio_Z="0.6477 1.02877 -0.2111"/>
-    <polyplane Rio_Z="0.6477 0.96139 -0.1722"/>
-    <polyplane Rio_Z="0.6477 0.95858 -0.17053"/>
-    <polyplane Rio_Z="0.6477 0.95583 -0.16899"/>
     <polyplane Rio_Z="0.6477 0.9271 -0.1524"/>
     <polyplane Rio_Z="0.4572 0.9271 -0.1524"/>
     <polyplane Rio_Z="0.4572 0.9271 0.1524"/>
@@ -2796,62 +1736,34 @@
     <polyplane Rio_Z="10.477 15.24 37.743"/>
   </pcon>
   <tubs name="XNVP" Rio_Z="0 20.002 28.22" material="Vacuum" comment="vacuum in the 0035 nipple and the gap to the top plate"/>
-  <pcon name="Q07V" material="Iron" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
+  <pcon name="Q07V" material="Iron_x104" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
     <polyplane Rio_Z="0 0.3175 -0.8806"/>
     <polyplane Rio_Z="0 0.3175 -0.10614"/>
   </pcon>
-  <pcon name="Q07W" material="Iron" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
+  <pcon name="Q07W" material="Iron_x104" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
     <polyplane Rio_Z="0 0.3175 -0.10589"/>
     <polyplane Rio_Z="0 0.3175 -0.05292"/>
     <polyplane Rio_Z="0.15876 0.3175 0.03875"/>
     <polyplane Rio_Z="0.15876 0.3175 0.03875"/>
-    <polyplane Rio_Z="0.15877 0.3175 0.07165"/>
+    <polyplane Rio_Z="0.15877 0.31213 0.07165"/>
   </pcon>
-  <pcon name="Q07X" material="Iron" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
+  <pcon name="Q07X" material="Iron_x104" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
     <polyplane Rio_Z="0 0.3175 -0.87818"/>
     <polyplane Rio_Z="0 0.3175 -0.10372"/>
   </pcon>
-  <pcon name="Q07Y" material="Iron" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
+  <pcon name="Q07Y" material="Iron_x104" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
     <polyplane Rio_Z="0 0.3175 -0.10347"/>
     <polyplane Rio_Z="0 0.3175 -0.05292"/>
     <polyplane Rio_Z="0.16055 0.3175 0.03978"/>
-    <polyplane Rio_Z="0.16055 0.3175 0.07407"/>
+    <polyplane Rio_Z="0.16055 0.31189 0.07407"/>
   </pcon>
-  <pcon name="Q07Z" material="Iron" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
+  <pcon name="Q07Z" material="Iron_x104" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
     <polyplane Rio_Z="0 0 -1.73778"/>
-    <polyplane Rio_Z="0 0.0217 -1.73729"/>
-    <polyplane Rio_Z="0 0.04336 -1.73581"/>
-    <polyplane Rio_Z="0 0.06492 -1.73335"/>
-    <polyplane Rio_Z="0 0.08635 -1.72991"/>
-    <polyplane Rio_Z="0 0.10761 -1.7255"/>
-    <polyplane Rio_Z="0 0.12864 -1.72013"/>
-    <polyplane Rio_Z="0 0.1494 -1.71381"/>
-    <polyplane Rio_Z="0 0.16986 -1.70655"/>
-    <polyplane Rio_Z="0 0.18997 -1.69837"/>
-    <polyplane Rio_Z="0 0.20968 -1.68929"/>
-    <polyplane Rio_Z="0 0.22896 -1.67931"/>
-    <polyplane Rio_Z="0 0.24776 -1.66848"/>
-    <polyplane Rio_Z="0 0.26606 -1.6568"/>
-    <polyplane Rio_Z="0 0.2838 -1.6443"/>
-    <polyplane Rio_Z="0 0.28567 -1.64285"/>
+    <polyplane Rio_Z="0 0.24943 -1.64285"/>
   </pcon>
-  <pcon name="Q080" material="Iron" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
+  <pcon name="Q080" material="Iron_x104" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
     <polyplane Rio_Z="0 0 -1.73778"/>
-    <polyplane Rio_Z="0 0.0217 -1.73729"/>
-    <polyplane Rio_Z="0 0.04336 -1.73581"/>
-    <polyplane Rio_Z="0 0.06493 -1.73335"/>
-    <polyplane Rio_Z="0 0.08636 -1.72991"/>
-    <polyplane Rio_Z="0 0.10761 -1.7255"/>
-    <polyplane Rio_Z="0 0.12865 -1.72013"/>
-    <polyplane Rio_Z="0 0.14941 -1.71381"/>
-    <polyplane Rio_Z="0 0.16987 -1.70655"/>
-    <polyplane Rio_Z="0 0.18998 -1.69837"/>
-    <polyplane Rio_Z="0 0.20969 -1.68928"/>
-    <polyplane Rio_Z="0 0.22897 -1.67931"/>
-    <polyplane Rio_Z="0 0.24777 -1.66847"/>
-    <polyplane Rio_Z="0 0.26607 -1.65679"/>
-    <polyplane Rio_Z="0 0.28381 -1.64429"/>
-    <polyplane Rio_Z="0 0.2888 -1.64043"/>
+    <polyplane Rio_Z="0 0.25578 -1.64043"/>
   </pcon>
   <pcon name="Q081" material="Copper" comment="TGT-401-0002-0017:1 [CAD material Copper]">
     <polyplane Rio_Z="1.11125 1.27 12.22988"/>
@@ -3038,15 +1950,13 @@
     <polyplane Rio_Z="0.5461 0.635 106.68"/>
   </pcon>
   <box name="Q09J" X_Y_Z="2.40646 1.6119 1.63417" material="StainlessSteel_x032" comment="Compress Spring1:4 [spring]"/>
-  <pcon name="Q09K" material="Iron" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
-    <polyplane Rio_Z="0 0.28599 -1.6426"/>
-    <polyplane Rio_Z="0 0.30096 -1.631"/>
+  <pcon name="Q09K" material="Iron_x104" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
+    <polyplane Rio_Z="0 0.25008 -1.6426"/>
     <polyplane Rio_Z="0 0.3175 -1.61694"/>
     <polyplane Rio_Z="0 0.3175 -0.88085"/>
   </pcon>
-  <pcon name="Q09L" material="Iron" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
-    <polyplane Rio_Z="0.15877 0.3175 0.0719"/>
-    <polyplane Rio_Z="0.15878 0.3175 0.31632"/>
+  <pcon name="Q09L" material="Iron_x104" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
+    <polyplane Rio_Z="0.15877 0.31209 0.0719"/>
     <polyplane Rio_Z="0.15878 0.2634 0.37042"/>
   </pcon>
   <pcon name="Q09M" material="StainlessSteel" comment="SS_4_VCR_3_28491:1 [VCR fitting (stainless by design)]; moved 0.16 cm outward (beam clearance r)=3)">
@@ -3060,52 +1970,18 @@
     <polyplane Rio_Z="0.3175 0.4445 1.4224"/>
   </pcon>
   <box name="Q09N" X_Y_Z="2.40646 1.6119 1.63417" material="StainlessSteel_x032" comment="Compress Spring1:4 [spring]"/>
-  <pcon name="Q09O" material="Iron" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
-    <polyplane Rio_Z="0 0.28911 -1.64018"/>
-    <polyplane Rio_Z="0 0.30097 -1.631"/>
+  <pcon name="Q09O" material="Iron_x104" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
+    <polyplane Rio_Z="0 0.25643 -1.64018"/>
     <polyplane Rio_Z="0 0.3175 -1.61694"/>
     <polyplane Rio_Z="0 0.3175 -0.87843"/>
   </pcon>
-  <pcon name="Q09P" material="Iron" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
-    <polyplane Rio_Z="0.16055 0.3175 0.07432"/>
-    <polyplane Rio_Z="0.16055 0.3175 0.31632"/>
+  <pcon name="Q09P" material="Iron_x104" comment="Hexagon Socket Set Screw - Oval Point -  [set screw, mild steel]">
+    <polyplane Rio_Z="0.16055 0.31185 0.07432"/>
     <polyplane Rio_Z="0.16055 0.2634 0.37042"/>
   </pcon>
   <pcon name="Q09Q" material="StainlessSteel" comment="SS_2_VCR_1_24284:1 [VCR fitting (stainless by design)]; moved 0.18 cm outward (beam clearance r)=3)">
     <polyplane Rio_Z="0.39687 0.5334 -1.1938"/>
-    <polyplane Rio_Z="0.39607 0.53494 -1.193"/>
-    <polyplane Rio_Z="0.39527 0.53645 -1.1922"/>
-    <polyplane Rio_Z="0.39447 0.53763 -1.19139"/>
-    <polyplane Rio_Z="0.39426 0.53801 -1.19118"/>
-    <polyplane Rio_Z="0.3938 0.53896 -1.19073"/>
-    <polyplane Rio_Z="0.39341 0.53953 -1.19034"/>
-    <polyplane Rio_Z="0.39287 0.54044 -1.18979"/>
-    <polyplane Rio_Z="0.39266 0.54083 -1.18958"/>
-    <polyplane Rio_Z="0.39177 0.54225 -1.18869"/>
-    <polyplane Rio_Z="0.39073 0.54404 -1.18766"/>
-    <polyplane Rio_Z="0.3893 0.54639 -1.1863"/>
-    <polyplane Rio_Z="0.38875 0.54733 -1.18578"/>
-    <polyplane Rio_Z="0.38851 0.5478 -1.18555"/>
-    <polyplane Rio_Z="0.38809 0.54868 -1.18515"/>
-    <polyplane Rio_Z="0.38766 0.54925 -1.18475"/>
-    <polyplane Rio_Z="0.38711 0.5504 -1.18418"/>
-    <polyplane Rio_Z="0.38459 0.55474 -1.18151"/>
-    <polyplane Rio_Z="0.38404 0.55563 -1.18097"/>
-    <polyplane Rio_Z="0.37649 0.5687 -1.17342"/>
-    <polyplane Rio_Z="0.37261 0.57564 -1.16953"/>
-    <polyplane Rio_Z="0.36839 0.58282 -1.16532"/>
-    <polyplane Rio_Z="0.36408 0.59025 -1.161"/>
-    <polyplane Rio_Z="0.35968 0.59789 -1.15661"/>
-    <polyplane Rio_Z="0.35527 0.60563 -1.1522"/>
-    <polyplane Rio_Z="0.35387 0.60811 -1.1508"/>
-    <polyplane Rio_Z="0.3508 0.61332 -1.14785"/>
-    <polyplane Rio_Z="0.34773 0.61862 -1.14465"/>
-    <polyplane Rio_Z="0.34773 0.62075 -1.14337"/>
     <polyplane Rio_Z="0.34773 0.64145 -1.13142"/>
-    <polyplane Rio_Z="0.34773 0.64145 -0.63716"/>
-    <polyplane Rio_Z="0.36616 0.64145 -0.61873"/>
-    <polyplane Rio_Z="0.36923 0.64145 -0.61581"/>
-    <polyplane Rio_Z="0.3723 0.64145 -0.61258"/>
     <polyplane Rio_Z="0.39687 0.64145 -0.58801"/>
     <polyplane Rio_Z="0.3429 0.64145 -0.58801"/>
     <polyplane Rio_Z="0.3429 0.64145 -0.21478"/>

@@ -1627,7 +1627,8 @@
   </composite>
 
   <!-- KLF LH2 target v2.0 materials (claude, 2026-11-18) -->
-  <composite name="Al7075" comment="aluminium alloy 7075 (nominal Zn 5.6, Mg 2.5, Cu 1.6, Cr 0.23 %)">
+  <!-- Al7075: aluminium alloy 7075 (nominal Zn 5.6, Mg 2.5, Cu 1.6, Cr 0.23 %) -->
+  <composite name="Al7075">
     <addmaterial material="Aluminum"> <fractionmass fraction="0.9007"/> </addmaterial>
     <addmaterial material="Zinc">     <fractionmass fraction="0.0560"/> </addmaterial>
     <addmaterial material="Magnesium"><fractionmass fraction="0.0250"/> </addmaterial>
@@ -1635,32 +1636,38 @@
     <addmaterial material="Chromium"> <fractionmass fraction="0.0023"/> </addmaterial>
     <real name="density" value="2.81" unit="g/cm^3"/>
   </composite>
-  <composite name="G10" comment="NEMA G-10 glass epoxy laminate, composition as FR-4">
+  <!-- G10: NEMA G-10 glass epoxy laminate, composition as FR-4 -->
+  <composite name="G10">
     <addmaterial material="BorosilicateGlass"> <fractionmass fraction="0.70"/> </addmaterial>
     <addmaterial material="EpoxyResin">        <fractionmass fraction="0.30"/> </addmaterial>
     <real name="density" value="1.85" unit="g/cm^3"/>
   </composite>
-  <composite name="G10ring21" comment="G10 at 1.85/1.273: target ring 0021 drawn without its holes">
+  <!-- G10ring21: G10 at 1.85/1.273: target ring 0021 drawn without its holes -->
+  <composite name="G10ring21">
     <addmaterial material="BorosilicateGlass"> <fractionmass fraction="0.70"/> </addmaterial>
     <addmaterial material="EpoxyResin">        <fractionmass fraction="0.30"/> </addmaterial>
     <real name="density" value="1.453" unit="g/cm^3"/>
   </composite>
-  <composite name="G10spider" comment="G10 at 1.85/1.457: target rings 0028, 0029 drawn without their holes">
+  <!-- G10spider: G10 at 1.85/1.457: target rings 0028, 0029 drawn without their holes -->
+  <composite name="G10spider">
     <addmaterial material="BorosilicateGlass"> <fractionmass fraction="0.70"/> </addmaterial>
     <addmaterial material="EpoxyResin">        <fractionmass fraction="0.30"/> </addmaterial>
     <real name="density" value="1.270" unit="g/cm^3"/>
   </composite>
-  <composite name="CFRP" comment="carbon fibre epoxy at the CAD density 1.43">
+  <!-- CFRP: carbon fibre epoxy at the CAD density 1.43 -->
+  <composite name="CFRP">
     <addmaterial material="CarbonFiber"> <fractionmass fraction="0.60"/> </addmaterial>
     <addmaterial material="EpoxyResin">  <fractionmass fraction="0.40"/> </addmaterial>
     <real name="density" value="1.43" unit="g/cm^3"/>
   </composite>
-  <composite name="Bronze" comment="tin bronze (CAD: Bronze, Soft Tin 8.874 g/cm3)">
+  <!-- Bronze: tin bronze (CAD: Bronze, Soft Tin 8.874 g/cm3) -->
+  <composite name="Bronze">
     <addmaterial material="Copper"> <fractionmass fraction="0.88"/> </addmaterial>
     <addmaterial material="Tin">    <fractionmass fraction="0.12"/> </addmaterial>
     <real name="density" value="8.874" unit="g/cm^3"/>
   </composite>
-  <composite name="BrassCAD" comment="brass at the CAD density 8.47 (HDDS Brass has no density)">
+  <!-- BrassCAD: brass at the CAD density 8.47 (HDDS Brass has no density) -->
+  <composite name="BrassCAD">
     <addmaterial material="Copper"> <fractionmass fraction="0.65"/> </addmaterial>
     <addmaterial material="Zinc">   <fractionmass fraction="0.35"/> </addmaterial>
     <real name="density" value="8.47" unit="g/cm^3"/>
@@ -1719,13 +1726,9 @@
     <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
     <real name="density" value="1.728" unit="g/cm^3"/>
   </composite>
-  <composite name="Aluminum_x072">
+  <composite name="Aluminum_x066">
     <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
-    <real name="density" value="1.944" unit="g/cm^3"/>
-  </composite>
-  <composite name="Aluminum_x074">
-    <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
-    <real name="density" value="1.998" unit="g/cm^3"/>
+    <real name="density" value="1.782" unit="g/cm^3"/>
   </composite>
   <composite name="Aluminum_x076">
     <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
@@ -1735,6 +1738,10 @@
     <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
     <real name="density" value="2.268" unit="g/cm^3"/>
   </composite>
+  <composite name="Aluminum_x088">
+    <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
+    <real name="density" value="2.376" unit="g/cm^3"/>
+  </composite>
   <composite name="Aluminum_x090">
     <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
     <real name="density" value="2.43" unit="g/cm^3"/>
@@ -1742,6 +1749,14 @@
   <composite name="Aluminum_x094">
     <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
     <real name="density" value="2.538" unit="g/cm^3"/>
+  </composite>
+  <composite name="Aluminum_x114">
+    <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
+    <real name="density" value="3.078" unit="g/cm^3"/>
+  </composite>
+  <composite name="Aluminum_x170">
+    <addmaterial material="Aluminum"> <fractionmass fraction="1.0"/> </addmaterial>
+    <real name="density" value="4.59" unit="g/cm^3"/>
   </composite>
   <composite name="Bronze_x078">
     <addmaterial material="Bronze"> <fractionmass fraction="1.0"/> </addmaterial>
@@ -1770,6 +1785,10 @@
   <composite name="Copper_x096">
     <addmaterial material="Copper"> <fractionmass fraction="1.0"/> </addmaterial>
     <real name="density" value="8.602" unit="g/cm^3"/>
+  </composite>
+  <composite name="Iron_x104">
+    <addmaterial material="Iron"> <fractionmass fraction="1.0"/> </addmaterial>
+    <real name="density" value="8.185" unit="g/cm^3"/>
   </composite>
   <composite name="StainlessSteel_x002">
     <addmaterial material="StainlessSteel"> <fractionmass fraction="1.0"/> </addmaterial>
