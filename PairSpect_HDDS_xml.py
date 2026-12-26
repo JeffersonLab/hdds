@@ -35,15 +35,16 @@ psmagpipe_radius = (2.8*inches/2, 2.9*inches/2)
 pspipe2_length = None            # set below (was 460.0)
 pspipe2_radius = (3.5 - 0.127, 3.5)   # KFM pipe: stainless, OD 7.0 cm, wall 1.27 mm (was iron 4.0"/4.2")
 pspipe2_wall_start = None        # set below (was 480.0)
-pspipe2_wall_size = (16.1, 300.0, 8*inches)    # take 6: 8" lead, 3 m square (was 240 x 240 x 60 cm)
+pspipe2_wall_size = (16.1, 24*inches, 8*inches)    # take 8: 2'x2'x8" lead (Tim's limit; take 6/7: 3 m square, take 5: 240 x 240 x 60 cm)
 pspipe2_pwall_size = (16.1, 300.0, 4*inches)   # take 6: 4" polyethylene, 3 m square (was 240 x 240 x 10 cm)
 pspipe2_wall_origin_thickness = 60.0 + 10.0    # take-5 lead + poly thickness: fixes the wall's upstream face below
 # take 6 (M. Bashkanov, rtj 2026-12-07, LEDGER.md): a second lead donut right after the PS
 # magnet, and a 4" lead wall, 3 m square, around the exit pipe, 10 cm upstream of DET5
-det5_wall_thickness = 4*inches
-det5_wall_size = 300.0
+det5_wall_thickness = 8*inches    # take 8: 2'x2'x8" (take 6/7: 3 m x 3 m x 4"); its downstream face stays (det5_wall_end)
+det5_wall_size = 24*inches
 det5_wall_gap = 10.0               # from the downstream face of that wall to the DET5 plane
 pspipe2_donut_size = (3.5, 15.0, 20.0)   # inner radius = OD of the pipe through it (was 3.0)
+take8_removed_lead = "Air"              # take 8 (light bracket, rtj 2026-12-25): the two LDAD donuts are removed (volume and name kept)
 
 # KFM relocation (M. Bashkanov, P. Degtiarenko, rtj 2026-11-21, LEDGER.md): the flux monitor
 # now sits between the PS magnet and the lead donut; the donut, lead wall and poly wall are
@@ -237,7 +238,7 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
   <tubs name="HPQ4" Rio_Z="0.0  {pspipe4_bore}  {pspipe4a_length}" material="Vacuum" /> 
   <tubs name="HPO4" Rio_Z="0.0  {pspipe3_radius[1]}  {pspipe3b_length}" material="Iron" comment="collimator, DET5 gap to the target entrance port" /> 
   <tubs name="HPI4" Rio_Z="0.0  {pspipe4_bore}  {pspipe3b_length}" material="Vacuum" /> 
-  <box name="LWD5" X_Y_Z="{det5_wall_size}  {det5_wall_size}  {det5_wall_thickness}" material="Lead" comment="take 6: lead wall 10 cm upstream of DET5, around the exit pipe (touching it)" />
+  <box name="LWD5" X_Y_Z="{det5_wall_size}  {det5_wall_size}  {det5_wall_thickness}" material="Lead" comment="take 6: lead wall 10 cm upstream of DET5, around the exit pipe (touching it); take 8: 2x2 ft x 8 in" />
   <tubs name="HPR4" Rio_Z="0.0  {pspipe3_radius[1]}  {pspipe4w_length}" material="Iron" comment="collimator, inside the DET5 lead wall" />
   <tubs name="HPT4" Rio_Z="0.0  {pspipe4_bore}  {pspipe4w_length}" material="Vacuum" />
   <tubs name="HPU4" Rio_Z="0.0  {pspipe3_radius[1]}  {pspipe4c_length}" material="Iron" comment="collimator, DET5 lead wall to the DET5 gap" />
@@ -252,7 +253,7 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
     <polyplane Rio_Z="{pspipe2_pwall_size[0]/2}  {pspipe2_pwall_size[1]/2}  {+pspipe2_pwall_size[2]/2}" />
   </pgon>
 
-  <tubs name="LDAD" Rio_Z="{pspipe2_donut_size[0]}  {pspipe2_donut_size[1]}  {pspipe2_donut_size[2]}" material="Lead" comment="lead donut around the KFM pipe" />
+  <tubs name="LDAD" Rio_Z="{pspipe2_donut_size[0]}  {pspipe2_donut_size[1]}  {pspipe2_donut_size[2]}" material="{take8_removed_lead}" comment="lead donut around the KFM pipe (take 8: removed, material Air)" />
 
 
 <!-- Hodoscope Counters -->

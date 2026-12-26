@@ -29,7 +29,7 @@
 
 <!-- Origin of the KLFKFMPizza composition: the former pizza-1 centre on the beam axis
      (global z -977.5); the flat layer is at +15.0 (former pizza 2, global -962.5), the
-     conical layer spans z +2.10 ... +14.44 (rim at r 36.9, tips at r 3.7).
+     conical layer spans z +2.10 (tips, r 3.7) ... +14.44 (rim, r 36.9), 0.41 cm upstream of the flat layer.
 -->
 
   <composition name="KLFKFMPizza">
@@ -38,9 +38,11 @@
 
   <composition name="ForwardWindowCounter" envelope="FWCM">
     <!-- layer 1: 24 flat trapezoid plates on a cone of half-angle 70 deg; each plate is
-         centred at r 20.2939, z 8.2694 - 8.5 and turned 110 deg about y, so that its +z axis
-         (narrow end -> wide end) points outward and upstream at 20 deg to the XY plane -->
-    <mposPhi volume="PZC1" ncopy="24" Phi0="0.0" R_Z="20.2939 -0.2306" impliedRot="true" rot="0 110 0">
+         centred at r 20.2939, z 8.2694 - 8.5 and turned 70 deg about y, so that its +z axis
+         (narrow end -> wide end) points outward and downstream at 20 deg to the XY plane:
+         the cone opens downstream, its rim (PMT end) next to the flat layer, like the PMTs of
+         layer 2 (take 8, Mikhail 2026-12-24; takes 6-7: 110 deg, opening upstream) -->
+    <mposPhi volume="PZC1" ncopy="24" Phi0="0.0" R_Z="20.2939 -0.2306" impliedRot="true" rot="0 70 0">
       <layer value="1" />
       <sector value="1" step="1" />
     </mposPhi>

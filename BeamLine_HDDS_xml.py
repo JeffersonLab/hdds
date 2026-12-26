@@ -64,6 +64,11 @@ exitwall_back_lead_thickness = 8*inches    # item 2: after the existing plates (
 exitwall_back_poly_thickness = 4*inches    # item 2: polyethylene after that lead
 exitwall_collimator_radius = (3.0, 8.0)    # item 3: thick iron pipe, exit wall to the hall, 6 cm bore
 caveexit_lead_thickness = 2*inches         # item 4: at the downstream end of the cave, around the pipe
+# take 8 (light bracket, rtj 2026-12-25): the lead of groups A (LW1B), B (SWFL, SWPL, SWBL) and C (CXLB)
+# is removed by giving it the material of its surroundings, and the three SWLB inserts become concrete like
+# the rest of the exit-wall core. Volumes, their iron pipe pieces and all names are kept.
+take8_removed_lead = "Air"
+take8_exitwall_insert = "Concrete"
 exitwall_end = exitwall_start + exitwall_thickness + exitwall_lead_thickness + 2*exitwall_steel_thickness
 
 # DET3 flux plane above the beam in the cave: starts where it always did, and now ends at
@@ -314,7 +319,7 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
     <posXYZ volume="LW1V" />
   </composition>
 
-  <box name="LW1B" X_Y_Z="{concrete_wall1_width}  {concrete_wall1_height}  {concrete_wall1_leadthick}" material="Lead"/>
+  <box name="LW1B" X_Y_Z="{concrete_wall1_width}  {concrete_wall1_height}  {concrete_wall1_leadthick}" material="{take8_removed_lead}"/>
   <box name="LW1H" X_Y_Z="{concrete_wall1_beamhole}  {concrete_wall1_beamhole}  {concrete_wall1_leadthick}" material="Iron"/>
   <tubs name="LW1P" Rio_Z="0.0  {presweep_piperadius[1]}  {concrete_wall1_leadthick}" material="Iron" />
   <tubs name="LW1V" Rio_Z="0.0  {presweep_piperadius[0]}  {concrete_wall1_leadthick}" material="Vacuum" />
@@ -435,7 +440,7 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
     <posXYZ volume="SWFV" />
   </composition>
 
-  <box name="SWFL" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_front_lead_thickness}" material="Lead" />
+  <box name="SWFL" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_front_lead_thickness}" material="{take8_removed_lead}" />
   <tubs name="SWFP" Rio_Z="0.0  {postsweep_piperadius[1]}  {exitwall_front_lead_thickness}" material="Iron" />
   <tubs name="SWFV" Rio_Z="0.0  {postsweep_piperadius[0]}  {exitwall_front_lead_thickness}" material="Vacuum" />
 
@@ -492,7 +497,7 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
   <box name="SWOB" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_thickness}" material="Concrete" />
   <box name="SWMB" X_Y_Z="{exitwall_middle_boxsize}  {exitwall_middle_boxsize}  {exitwall_thickness}" material="Concrete" />
   <box name="SWIB" X_Y_Z="{exitwall_inner_boxsize}  {exitwall_inner_boxsize}  {exitwall_thickness}" material="Concrete" />
-  <box name="SWLB" X_Y_Z="{exitwall_inner_boxsize}  {exitwall_inner_boxsize}  {exitwall_inner_boxlength}" material="Lead" />
+  <box name="SWLB" X_Y_Z="{exitwall_inner_boxsize}  {exitwall_inner_boxsize}  {exitwall_inner_boxlength}" material="{take8_exitwall_insert}" />
   <box name="SWLH" X_Y_Z="{exitwall_inner_beamhole}  {exitwall_inner_beamhole}  {exitwall_inner_boxlength}" material="Iron" />
   <tubs name="SWLP" Rio_Z="0.0  {postsweep_piperadius[1]}  {exitwall_inner_boxlength}" material="Iron" />
   <tubs name="SWLV" Rio_Z="0.0  {postsweep_piperadius[0]}  {exitwall_inner_boxlength}" material="Vacuum" />
@@ -536,7 +541,7 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
   <box name="SWSH" X_Y_Z="{exitwall_inner_beamhole}  {exitwall_inner_beamhole}  {exitwall_steel_thickness}" material="Iron" />
   <tubs name="SWSI" Rio_Z="0.0  {postsweep_piperadius[1]}  {exitwall_steel_thickness}" material="Iron" />
   <tubs name="SWSV" Rio_Z="0.0  {postsweep_piperadius[0]}  {exitwall_steel_thickness}" material="Vacuum" />
-  <box name="SWPL" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_lead_thickness}" material="Lead" />
+  <box name="SWPL" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_lead_thickness}" material="{take8_removed_lead}" />
   <box name="SWPH" X_Y_Z="{exitwall_inner_beamhole}  {exitwall_inner_beamhole}  {exitwall_lead_thickness}" material="Iron" />
   <tubs name="SWPP" Rio_Z="0  {postsweep_piperadius[1]}  {exitwall_lead_thickness}" material="Iron" />
   <tubs name="SWPV" Rio_Z="0  {postsweep_piperadius[0]}  {exitwall_lead_thickness}" material="Vacuum" />
@@ -568,7 +573,7 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
     <posXYZ volume="SWYV" />
   </composition>
 
-  <box name="SWBL" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_back_lead_thickness}" material="Lead" />
+  <box name="SWBL" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_back_lead_thickness}" material="{take8_removed_lead}" />
   <tubs name="SWBP" Rio_Z="0.0  {exitwall_collimator_radius[1]}  {exitwall_back_lead_thickness}" material="Iron" />
   <tubs name="SWBV" Rio_Z="0.0  {exitwall_collimator_radius[0]}  {exitwall_back_lead_thickness}" material="Vacuum" />
   <box name="SWBY" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_back_poly_thickness}" material="Polyethylene" />
@@ -606,7 +611,7 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
     <posXYZ volume="CXLV" />
   </composition>
 
-  <box name="CXLB" X_Y_Z="{cave_width}  {cave_height}  {caveexit_lead_thickness}" material="Lead" />
+  <box name="CXLB" X_Y_Z="{cave_width}  {cave_height}  {caveexit_lead_thickness}" material="{take8_removed_lead}" />
   <tubs name="CXLP" Rio_Z="0.0  {exitwall_collimator_radius[1]}  {caveexit_lead_thickness}" material="Iron" />
   <tubs name="CXLV" Rio_Z="0.0  {exitwall_collimator_radius[0]}  {caveexit_lead_thickness}" material="Vacuum" />
 
