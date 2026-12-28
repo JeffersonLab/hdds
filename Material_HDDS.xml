@@ -1090,14 +1090,14 @@
   </composite>
 
   <composite name="CarbonFiberEpoxy">
-        <addmaterial material="CarbonFiber">
+    <addmaterial material="CarbonFiber">
 		<fractionmass	fraction="0.60" />
 	</addmaterial>
-        <addmaterial material="EpoxyResin">
+    <addmaterial material="EpoxyResin">
 		<fractionmass	fraction="0.40" />
 	</addmaterial>
-        <addmaterial material="CarbonFiber">
-		<fractionmass	fraction="0.60" />
+    <addmaterial material="Air">
+		<fractionmass	fraction="0.00015" />
 	</addmaterial>
   </composite>
 
@@ -1598,6 +1598,23 @@
       <specify E="4.50" refindex="1.406" abslen="2.43" />
       <specify E="5.00" refindex="1.406" abslen="2.43" />
     </optical_properties>
+  </composite>
+
+  <composite name="Rubber">
+  <!-- Polydimethylsiloxane with n=10 (just a guess) -->
+    <addmaterial material="Silicon">
+      <natoms n="21"/>
+    </addmaterial>
+    <addmaterial material="Hydrogen">
+      <natoms n="72"/>
+    </addmaterial>
+    <addmaterial material="Carbon">
+      <natoms n="24"/>
+    </addmaterial>
+    <addmaterial material="Oxygen">
+      <natoms n="20"/>
+    </addmaterial>
+    <real name="density" value="1.105" unit="g/cm^3"/>
   </composite>
 
 </materials>
