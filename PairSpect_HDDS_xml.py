@@ -45,6 +45,7 @@ det5_wall_size = 24*inches
 det5_wall_gap = 10.0               # from the downstream face of that wall to the DET5 plane
 pspipe2_donut_size = (3.5, 15.0, 20.0)   # inner radius = OD of the pipe through it (was 3.0)
 take8_removed_lead = "Air"              # take 8 (light bracket, rtj 2026-12-25): the two LDAD donuts are removed (volume and name kept)
+take9_removed_tofwall = "Air"           # take 9 (rtj 2026-12-29): the TOF wall is removed, lead LWAD and poly LPAD (volumes and names kept; iron sleeve HPS3 stays)
 
 # KFM relocation (M. Bashkanov, P. Degtiarenko, rtj 2026-11-21, LEDGER.md): the flux monitor
 # now sits between the PS magnet and the lead donut; the donut, lead wall and poly wall are
@@ -244,11 +245,11 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
   <tubs name="HPU4" Rio_Z="0.0  {pspipe3_radius[1]}  {pspipe4c_length}" material="Iron" comment="collimator, DET5 lead wall to the DET5 gap" />
   <tubs name="HPV4" Rio_Z="0.0  {pspipe4_bore}  {pspipe4c_length}" material="Vacuum" />
 
-  <pgon name="LWAD" segments="4" profile="-45 360" material="Lead">
+  <pgon name="LWAD" segments="4" profile="-45 360" material="{take9_removed_tofwall}">
     <polyplane Rio_Z="{pspipe2_wall_size[0]/2}  {pspipe2_wall_size[1]/2}  {-pspipe2_wall_size[2]/2}" />
     <polyplane Rio_Z="{pspipe2_wall_size[0]/2}  {pspipe2_wall_size[1]/2}  {+pspipe2_wall_size[2]/2}" />
   </pgon>
-  <pgon name="LPAD" segments="4" profile="-45 360" material="Polyethylene">
+  <pgon name="LPAD" segments="4" profile="-45 360" material="{take9_removed_tofwall}">
     <polyplane Rio_Z="{pspipe2_pwall_size[0]/2}  {pspipe2_pwall_size[1]/2}  {-pspipe2_pwall_size[2]/2}" />
     <polyplane Rio_Z="{pspipe2_pwall_size[0]/2}  {pspipe2_pwall_size[1]/2}  {+pspipe2_pwall_size[2]/2}" />
   </pgon>

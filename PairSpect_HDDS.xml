@@ -148,11 +148,11 @@
   <tubs name="HPU4" Rio_Z="0.0  8.0  9.8" material="Iron" comment="collimator, DET5 lead wall to the DET5 gap" />
   <tubs name="HPV4" Rio_Z="0.0  3.0  9.8" material="Vacuum" />
 
-  <pgon name="LWAD" segments="4" profile="-45 360" material="Lead">
+  <pgon name="LWAD" segments="4" profile="-45 360" material="Air">
     <polyplane Rio_Z="8.05  30.48  -10.16" />
     <polyplane Rio_Z="8.05  30.48  10.16" />
   </pgon>
-  <pgon name="LPAD" segments="4" profile="-45 360" material="Polyethylene">
+  <pgon name="LPAD" segments="4" profile="-45 360" material="Air">
     <polyplane Rio_Z="8.05  150.0  -5.08" />
     <polyplane Rio_Z="8.05  150.0  5.08" />
   </pgon>

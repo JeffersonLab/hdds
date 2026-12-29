@@ -62,7 +62,9 @@
     <posXYZ volume="shieldingWallBackLead" X_Y_Z="0.0  0.0  1143.3300000000002" />
     <posXYZ volume="shieldingWallBackPoly" X_Y_Z="0.0  0.0  1158.57" />
     <posXYZ volume="BeamPipe5"     X_Y_Z="0.0  0.0  1163.65" />
-    <posXYZ volume="caveExitLead"  X_Y_Z="0.0  0.0  1247.46" />
+    <posXYZ volume="caveExitLead"  X_Y_Z="0.0  0.0  1247.36" />
+    <posXYZ volume="alcoveFillSides" X_Y_Z="0.0  0.0  1148.41" />
+    <posXYZ volume="DET6"          X_Y_Z="0.0  35.0  1249.9" />
   </composition>
   
 <!-- Beam Pipe 0 -->
@@ -465,10 +467,10 @@
     <posXYZ volume="SWYV" />
   </composition>
 
-  <box name="SWBL" X_Y_Z="274.3  269  20.32" material="Air" />
+  <box name="SWBL" X_Y_Z="274.3  269  20.32" material="Concrete" />
   <tubs name="SWBP" Rio_Z="0.0  8.0  20.32" material="Iron" />
   <tubs name="SWBV" Rio_Z="0.0  3.0  20.32" material="Vacuum" />
-  <box name="SWBY" X_Y_Z="274.3  269  10.16" material="Polyethylene" />
+  <box name="SWBY" X_Y_Z="274.3  269  10.16" material="Concrete" />
   <tubs name="SWYP" Rio_Z="0.0  8.0  10.16" material="Iron" />
   <tubs name="SWYV" Rio_Z="0.0  3.0  10.16" material="Vacuum" />
 
@@ -476,8 +478,27 @@
      from the polyethylene after the exit wall to the lead at the cave exit -->
 
   <composition name="BeamPipe5">
-    <posXYZ volume="BeamPipe5Tube" X_Y_Z="0.0  0.0  40.635000000000005" />
+    <posXYZ volume="alcoveFillMiddleBox" X_Y_Z="0.0  35.0  40.635000000000005" />
   </composition>
+
+  <composition name="alcoveFillMiddleBox" envelope="AXMB">
+    <posXYZ volume="BeamPipe5Tube" X_Y_Z="0.0  -35.0  0.0" />
+  </composition>
+
+  <box name="AXMB" X_Y_Z="450  270  81.27000000000001" material="Concrete"
+       comment="take 9: concrete filling the cave cross-section between the exit-wall polyethylene (now concrete) and the cave-exit block, around BeamPipe5" />
+
+<!-- Take 9: concrete beside and above SWBL+SWBY, so that the fill covers the whole cave cross-section
+     (the exit-wall layers are 274.3 x 269 cm, the cave 450 x 270 cm) -->
+
+  <composition name="alcoveFillSides">
+    <posXYZ volume="AXSB" X_Y_Z="-181.075  35.0  0.0" />
+    <posXYZ volume="AXSB" X_Y_Z="181.075  35.0  0.0" />
+    <posXYZ volume="AXTB" X_Y_Z="0.0  169.5  0.0" />
+  </composition>
+
+  <box name="AXSB" X_Y_Z="87.85  270  30.48" material="Concrete" />
+  <box name="AXTB" X_Y_Z="274.3  1  30.48" material="Concrete" />
 
   <composition name="BeamPipe5Tube" envelope="BP5O">
     <posXYZ volume="BP5I" />
@@ -503,9 +524,9 @@
     <posXYZ volume="CXLV" />
   </composition>
 
-  <box name="CXLB" X_Y_Z="450  270  5.08" material="Air" />
-  <tubs name="CXLP" Rio_Z="0.0  8.0  5.08" material="Iron" />
-  <tubs name="CXLV" Rio_Z="0.0  3.0  5.08" material="Vacuum" />
+  <box name="CXLB" X_Y_Z="450  270  4.88" material="Concrete" />
+  <tubs name="CXLP" Rio_Z="0.0  8.0  4.88" material="Iron" />
+  <tubs name="CXLV" Rio_Z="0.0  3.0  4.88" material="Vacuum" />
 
 <!-- Pseudo volumes for background studies -->
     
@@ -514,7 +535,7 @@
   <box name="DET3" X_Y_Z="450.0  2.0  833.82" material="Air" />
   <tubs name="DET4" Rio_Z="15.5  230.0  0.2" material="Air" comment="virtual plane 1.0 cm upstream of the KFM TOF bars (placed in main_HDDS.xml); ring outside the lead donut (r 15), which the TOF wall now sits beside" />
   <box name="DET5" X_Y_Z="1700.0  1198.0  0.2" material="Air" />
-  <tubs name="DET6" Rio_Z="3.52  60.0  0.2" material="Air" comment="virtual plane between KFM pizza 2 and straw module 1 (placed in main_HDDS.xml); ring around the 7 cm OD pipe" />
+  <box name="DET6" X_Y_Z="450  270  0.2" material="Air" comment="take 9: virtual plane at the alcove exit, the last 0.2 cm of the cave, whole cave cross-section (beam pipe interrupted, as at DET5); was a KFM plane between pizza 2 and straw module 1" />
   <box name="DET7" X_Y_Z="1700.0  1198.0  2.0" material="Air" />
   <!--tubs name="DET7" Rio_Z="0.0 1.7399  2.0" material="Vacuum"
         comment="disk detector inside beam pipe at target entrance" /-->

@@ -69,6 +69,12 @@ caveexit_lead_thickness = 2*inches         # item 4: at the downstream end of th
 # the rest of the exit-wall core. Volumes, their iron pipe pieces and all names are kept.
 take8_removed_lead = "Air"
 take8_exitwall_insert = "Concrete"
+# take 9 (rtj 2026-12-29): the alcove from the downstream exit-wall steel plate to the cave end is filled with concrete
+# over the whole cave cross-section (SWBL, SWBY, CXLB -> Concrete; new side/top pieces AXSB/AXTB beside SWBL+SWBY and
+# the middle block AXMB around BeamPipe5); the 5 cm SWPL gap between the steel plates stays Air.
+# DET6 (moved from the flux monitor) is the last det6_thickness of the cave: the concrete ends there.
+take9_alcove_fill = "Concrete"
+det6_thickness = 0.2
 exitwall_end = exitwall_start + exitwall_thickness + exitwall_lead_thickness + 2*exitwall_steel_thickness
 
 # DET3 flux plane above the beam in the cave: starts where it always did, and now ends at
@@ -166,7 +172,9 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
     <posXYZ volume="shieldingWallBackLead" X_Y_Z="0.0  0.0  {exitwall_end + exitwall_back_lead_thickness/2}" />
     <posXYZ volume="shieldingWallBackPoly" X_Y_Z="0.0  0.0  {exitwall_end + exitwall_back_lead_thickness + exitwall_back_poly_thickness/2}" />
     <posXYZ volume="BeamPipe5"     X_Y_Z="0.0  0.0  {exitwall_end + exitwall_back_lead_thickness + exitwall_back_poly_thickness}" />
-    <posXYZ volume="caveExitLead"  X_Y_Z="0.0  0.0  {cave_length - caveexit_lead_thickness/2}" />
+    <posXYZ volume="caveExitLead"  X_Y_Z="0.0  0.0  {round(cave_length - det6_thickness - (caveexit_lead_thickness - det6_thickness)/2, 6)}" />
+    <posXYZ volume="alcoveFillSides" X_Y_Z="0.0  0.0  {exitwall_end + (exitwall_back_lead_thickness + exitwall_back_poly_thickness)/2}" />
+    <posXYZ volume="DET6"          X_Y_Z="0.0  {cave_height/2 - beam_to_floor}  {cave_length - det6_thickness/2}" />
   </composition>
   
 <!-- Beam Pipe 0 -->
@@ -573,10 +581,10 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
     <posXYZ volume="SWYV" />
   </composition>
 
-  <box name="SWBL" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_back_lead_thickness}" material="{take8_removed_lead}" />
+  <box name="SWBL" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_back_lead_thickness}" material="{take9_alcove_fill}" />
   <tubs name="SWBP" Rio_Z="0.0  {exitwall_collimator_radius[1]}  {exitwall_back_lead_thickness}" material="Iron" />
   <tubs name="SWBV" Rio_Z="0.0  {exitwall_collimator_radius[0]}  {exitwall_back_lead_thickness}" material="Vacuum" />
-  <box name="SWBY" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_back_poly_thickness}" material="Polyethylene" />
+  <box name="SWBY" X_Y_Z="{exitwall_outer_width}  {exitwall_outer_height}  {exitwall_back_poly_thickness}" material="{take9_alcove_fill}" />
   <tubs name="SWYP" Rio_Z="0.0  {exitwall_collimator_radius[1]}  {exitwall_back_poly_thickness}" material="Iron" />
   <tubs name="SWYV" Rio_Z="0.0  {exitwall_collimator_radius[0]}  {exitwall_back_poly_thickness}" material="Vacuum" />
 
@@ -584,8 +592,27 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
      from the polyethylene after the exit wall to the lead at the cave exit -->
 
   <composition name="BeamPipe5">
-    <posXYZ volume="BeamPipe5Tube" X_Y_Z="0.0  0.0  {(cave_length - caveexit_lead_thickness - exitwall_end - exitwall_back_lead_thickness - exitwall_back_poly_thickness)/2}" />
+    <posXYZ volume="alcoveFillMiddleBox" X_Y_Z="0.0  {cave_height/2 - beam_to_floor}  {(cave_length - caveexit_lead_thickness - exitwall_end - exitwall_back_lead_thickness - exitwall_back_poly_thickness)/2}" />
   </composition>
+
+  <composition name="alcoveFillMiddleBox" envelope="AXMB">
+    <posXYZ volume="BeamPipe5Tube" X_Y_Z="0.0  {beam_to_floor - cave_height/2}  0.0" />
+  </composition>
+
+  <box name="AXMB" X_Y_Z="{cave_width}  {cave_height}  {cave_length - caveexit_lead_thickness - exitwall_end - exitwall_back_lead_thickness - exitwall_back_poly_thickness}" material="{take9_alcove_fill}"
+       comment="take 9: concrete filling the cave cross-section between the exit-wall polyethylene (now concrete) and the cave-exit block, around BeamPipe5" />
+
+<!-- Take 9: concrete beside and above SWBL+SWBY, so that the fill covers the whole cave cross-section
+     (the exit-wall layers are 274.3 x 269 cm, the cave 450 x 270 cm) -->
+
+  <composition name="alcoveFillSides">
+    <posXYZ volume="AXSB" X_Y_Z="{-(cave_width/4 + exitwall_outer_width/4)}  {cave_height/2 - beam_to_floor}  0.0" />
+    <posXYZ volume="AXSB" X_Y_Z="{+(cave_width/4 + exitwall_outer_width/4)}  {cave_height/2 - beam_to_floor}  0.0" />
+    <posXYZ volume="AXTB" X_Y_Z="0.0  {cave_height - beam_to_floor - (cave_height - exitwall_outer_height)/2}  0.0" />
+  </composition>
+
+  <box name="AXSB" X_Y_Z="{cave_width/2 - exitwall_outer_width/2}  {cave_height}  {exitwall_back_lead_thickness + exitwall_back_poly_thickness}" material="{take9_alcove_fill}" />
+  <box name="AXTB" X_Y_Z="{exitwall_outer_width}  {cave_height - exitwall_outer_height}  {exitwall_back_lead_thickness + exitwall_back_poly_thickness}" material="{take9_alcove_fill}" />
 
   <composition name="BeamPipe5Tube" envelope="BP5O">
     <posXYZ volume="BP5I" />
@@ -611,9 +638,9 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
     <posXYZ volume="CXLV" />
   </composition>
 
-  <box name="CXLB" X_Y_Z="{cave_width}  {cave_height}  {caveexit_lead_thickness}" material="{take8_removed_lead}" />
-  <tubs name="CXLP" Rio_Z="0.0  {exitwall_collimator_radius[1]}  {caveexit_lead_thickness}" material="Iron" />
-  <tubs name="CXLV" Rio_Z="0.0  {exitwall_collimator_radius[0]}  {caveexit_lead_thickness}" material="Vacuum" />
+  <box name="CXLB" X_Y_Z="{cave_width}  {cave_height}  {round(caveexit_lead_thickness - det6_thickness, 6)}" material="{take9_alcove_fill}" />
+  <tubs name="CXLP" Rio_Z="0.0  {exitwall_collimator_radius[1]}  {round(caveexit_lead_thickness - det6_thickness, 6)}" material="Iron" />
+  <tubs name="CXLV" Rio_Z="0.0  {exitwall_collimator_radius[0]}  {round(caveexit_lead_thickness - det6_thickness, 6)}" material="Vacuum" />
 
 <!-- Pseudo volumes for background studies -->
     
@@ -622,7 +649,7 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
   <box name="DET3" X_Y_Z="450.0  2.0  {round(det3_end - det3_start, 6)}" material="Air" />
   <tubs name="DET4" Rio_Z="15.5  230.0  0.2" material="Air" comment="virtual plane 1.0 cm upstream of the KFM TOF bars (placed in main_HDDS.xml); ring outside the lead donut (r 15), which the TOF wall now sits beside" />
   <box name="DET5" X_Y_Z="1700.0  1198.0  0.2" material="Air" />
-  <tubs name="DET6" Rio_Z="3.52  60.0  0.2" material="Air" comment="virtual plane between KFM pizza 2 and straw module 1 (placed in main_HDDS.xml); ring around the 7 cm OD pipe" />
+  <box name="DET6" X_Y_Z="{cave_width}  {cave_height}  {det6_thickness}" material="Air" comment="take 9: virtual plane at the alcove exit, the last 0.2 cm of the cave, whole cave cross-section (beam pipe interrupted, as at DET5); was a KFM plane between pizza 2 and straw module 1" />
   <box name="DET7" X_Y_Z="1700.0  1198.0  2.0" material="Air" />
   <!--tubs name="DET7" Rio_Z="0.0 1.7399  2.0" material="Vacuum"
         comment="disk detector inside beam pipe at target entrance" /-->
