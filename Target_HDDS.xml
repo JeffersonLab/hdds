@@ -45,6 +45,7 @@
     <posXYZ volume="TGB3" X_Y_Z="0.0 0.0 0.0"/>
     <posXYZ volume="TGRV" X_Y_Z="0.0 0.0 0.0"/>
     <posXYZ volume="TGXW" X_Y_Z="0.0 0.0 32.90435"/>
+    <posXYZ volume="DET8" X_Y_Z="0.0 0.0 -11.25"/> <!-- take 10: bgprofiles plane at the target entrance, 0.2 cm upstream of the cell dome tip (-10.952) -->
     <posXYZ volume="cellBase" X_Y_Z="0.0 0.0 0.0"/>
     <posXYZ volume="targetCell" X_Y_Z="0.0 0.0 0.0"/>
     <posXYZ volume="ringTGG1" X_Y_Z="0.0 0.0 0.0"/>

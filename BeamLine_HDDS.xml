@@ -114,7 +114,7 @@
   <composition name="KLFtargetAssy" envelope="KLFA">
     <posXYZ volume="KLFtargetEnclosure" X_Y_Z="0.0  0.0  0.0" />
     <posXYZ volume="KLFE" X_Y_Z="0.0  0.0  -76.2" />
-    <posXYZ volume="KLFE" X_Y_Z="0.0  0.0  76.2" />
+    <posXYZ volume="KLFO" X_Y_Z="0.0  0.0  76.2" />
   </composition>
 
   <composition name="KLFtargetEnclosure" envelope="KLFB">
@@ -139,14 +139,14 @@
                           15.2
                           85.5"
        material="Air" />
-  <box name="KLFD" X_Y_Z="7.6 
-                          7.6
+  <tubs name="KLFD" Rio_Z="0.0 3.5
                           56.74000000000001"
        material="Air" />
   <box name="KLFE" X_Y_Z="7.6 
                           7.6
                           10.16"
        material="Air" />
+  <tubs name="KLFO" Rio_Z="0.0 3.5 10.16" material="Air" />
   <tubs name="KLFT" Rio_Z="0.0 3.5 40" material="Beryllium" />
   <tubs name="KLFW" Rio_Z="0.0 7.5 10" material="SofterTungsten" />
   <box name="KLFP" X_Y_Z="10  10  7" material="Lead"
@@ -539,7 +539,7 @@
   <box name="DET7" X_Y_Z="1700.0  1198.0  2.0" material="Air" />
   <!--tubs name="DET7" Rio_Z="0.0 1.7399  2.0" material="Vacuum"
         comment="disk detector inside beam pipe at target entrance" /-->
-  <tubs name="DET8" Rio_Z="3.52  80.0  0.2" material="Air" comment="virtual plane between KFM straw module 4 and the FRI (placed in main_HDDS.xml); ring around the 7 cm OD pipe" />
+  <tubs name="DET8" Rio_Z="0.0  6.0  0.2" material="Vacuum" comment="take 10: virtual plane at the target entrance, in the target vacuum 0.2 cm upstream of the tip of the cell's upstream dome, inside the r 6.34 chamber cone (placed in Target_HDDS.xml); was a KFM plane between straw module 4 and the FRI" />
 
 <!-- Approximation for the beam profiler -->
 

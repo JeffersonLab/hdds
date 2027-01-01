@@ -93,6 +93,7 @@ klftarget_be_length = 40
 klftarget_be_radius = 3.5
 klftarget_uphole_size = 15.2
 klftarget_downhole_size = 7.6
+klftarget_downhole_radius = 3.5   # round 7 cm opening after the W plug (take 10, Pavel; was the 7.6 cm square)
 klftarget_w_gap = 0.5
 klftarget_w_slot = 14      # space for the W plug inside the target cavity (sets the cavity length)
 klftarget_w_length = 10    # W plug, upstream face at klftarget_w_gap after the Be target (was 14)
@@ -224,7 +225,7 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
   <composition name="KLFtargetAssy" envelope="KLFA">
     <posXYZ volume="KLFtargetEnclosure" X_Y_Z="0.0  0.0  0.0" />
     <posXYZ volume="KLFE" X_Y_Z="0.0  0.0  {-(klftarget_full_length - klftarget_poly_thickness)/2}" />
-    <posXYZ volume="KLFE" X_Y_Z="0.0  0.0  {+(klftarget_full_length - klftarget_poly_thickness)/2}" />
+    <posXYZ volume="KLFO" X_Y_Z="0.0  0.0  {+(klftarget_full_length - klftarget_poly_thickness)/2}" />
   </composition>
 
   <composition name="KLFtargetEnclosure" envelope="KLFB">
@@ -250,14 +251,14 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
                           {klftarget_uphole_size}
                           {klftarget_be_start - klftarget_poly_thickness + klftarget_be_length + klftarget_w_gap + klftarget_w_slot + 1}"
        material="Air" />
-  <box name="KLFD" X_Y_Z="{klftarget_downhole_size} 
-                          {klftarget_downhole_size}
+  <tubs name="KLFD" Rio_Z="0.0 {klftarget_downhole_radius}
                           {klftarget_full_length - klftarget_poly_thickness - klftarget_be_start - klftarget_be_length - klftarget_w_gap - klftarget_w_slot - 1}"
        material="Air" />
   <box name="KLFE" X_Y_Z="{klftarget_downhole_size} 
                           {klftarget_downhole_size}
                           {klftarget_poly_thickness}"
        material="Air" />
+  <tubs name="KLFO" Rio_Z="0.0 {klftarget_downhole_radius} {klftarget_poly_thickness}" material="Air" />
   <tubs name="KLFT" Rio_Z="0.0 {klftarget_be_radius} {klftarget_be_length}" material="Beryllium" />
   <tubs name="KLFW" Rio_Z="0.0 {klftarget_w_radius} {klftarget_w_length}" material="SofterTungsten" />
   <box name="KLFP" X_Y_Z="{klftarget_pb_size}  {klftarget_pb_size}  {klftarget_pb_thickness}" material="Lead"
@@ -653,7 +654,7 @@ xml_source = f"""<?xml version="1.0" encoding="UTF-8"?>
   <box name="DET7" X_Y_Z="1700.0  1198.0  2.0" material="Air" />
   <!--tubs name="DET7" Rio_Z="0.0 1.7399  2.0" material="Vacuum"
         comment="disk detector inside beam pipe at target entrance" /-->
-  <tubs name="DET8" Rio_Z="3.52  80.0  0.2" material="Air" comment="virtual plane between KFM straw module 4 and the FRI (placed in main_HDDS.xml); ring around the 7 cm OD pipe" />
+  <tubs name="DET8" Rio_Z="0.0  6.0  0.2" material="Vacuum" comment="take 10: virtual plane at the target entrance, in the target vacuum 0.2 cm upstream of the tip of the cell's upstream dome, inside the r 6.34 chamber cone (placed in Target_HDDS.xml); was a KFM plane between straw module 4 and the FRI" />
 
 <!-- Approximation for the beam profiler -->
 

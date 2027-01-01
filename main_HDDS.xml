@@ -127,10 +127,10 @@
   <!-- KFM layout (M. Bashkanov 2026-11, LEDGER.md 2026-11-21), global z: pizza 1/2 at -977.5/-962.5,
        tracker modules -955/-945/-935/-925, FRI layers -917.5/-912.5, TOF wall -735.05 (beside the donut, bars clear of its r 15, bar centre 5.5 cm before the Pb wall face for the supports, M. Bashkanov);
        virtual planes for background profiles (hdgeant4 bgprofiles): DET2 at -980.0,
-       DET8 at -920.5, DET4 at -737.05 (take 9: DET6 moved to the alcove exit, BeamLine_HDDS) -->
+       DET4 at -737.05 (take 9: DET6 moved to the alcove exit, BeamLine_HDDS; take 10: DET8 moved to the
+       target entrance, Target_HDDS) -->
   <composition name="KLFFluxMonitor">
     <posXYZ volume="DET2" X_Y_Z="0.0 0.0 -2.5" />
-    <posXYZ volume="DET8" X_Y_Z="0.0 0.0 57.0" />
     <posXYZ volume="DET4" X_Y_Z="0.0 0.0 240.45" />
     <posXYZ volume="KLFKFMTOF" X_Y_Z="0.0 0.0 242.45" />
     <posXYZ volume="KLFKFMPizza" X_Y_Z="0 0 0" />
